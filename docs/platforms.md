@@ -829,3 +829,15 @@ and 243 that answer 404 for every label.
   Units API is keyed (401 without `apikey`), `robots.txt` is `User-agent: *` /
   `Disallow: /`, and keyless requests get a Cloudflare challenge (403), so there
   is no verifiable signal
+- [ ] Google Search profile — 🔌 — ruled out: `profile.google.com/@<handle>` only
+  exists after claiming, and the handle is copied from the most-followed linked
+  YouTube/Instagram/X/TikTok account (falling back to the next platform's handle
+  when that is taken), so it is a derivative namespace rather than a new one;
+  unclaimed profiles are addressed by an opaque `/cp/<base64
+  Knowledge-Graph-ID>` token, so a free handle does not mean no profile exists.
+  Probed 2026-12-06: every label answers 200 — a claimed one with `og:title`
+  "<Name> | Search profile", a missing one with an empty `<title>` and
+  `og:title` "Google" — on a 1.7–1.9 MB `no-store` page that took 1–20s+ per
+  request, so there is no status-only check either. Claiming is also gated at
+  10,000 followers on one supported platform, 18+, and identity verification,
+  so "free" would not mean "claimable"
