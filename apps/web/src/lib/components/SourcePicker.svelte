@@ -81,6 +81,10 @@
 	function openPanel() {
 		pinned = new Set(selectedIds);
 		confirming = false;
+		// The panel unmounts its scroller, so the next element starts at 0. The
+		// state has to follow it, or the virtual window keeps the last session's
+		// offset and the first rows are never rendered behind the top spacer.
+		resetScroll();
 		open = true;
 	}
 
