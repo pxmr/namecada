@@ -5,7 +5,7 @@ verdict.
 
 | Source    | Request                                                        | Verdict                   |
 | --------- | -------------------------------------------------------------- | ------------------------- |
-| Domains   | RDAP registry via IANA bootstrap                               | 200 registered / 404 free |
+| Domains   | RDAP `domain/{name}.{tld}`, one row per TLD                    | 200 registered / 404 free |
 | ENS       | `api.ensideas.com/ens/resolve/{name}.eth`                     | non-null `address` taken / `null` free |
 | SNS       | `sdk-proxy.sns.id/resolve/{name}.sol`                          | `"s":"ok"` taken / `"s":"error"` free |
 | HNS       | `hnsscan.com/api/names/{name}/details`                         | `info.state` `CLOSED` taken / `AVAILABLE`/`UNKNOWN` free |
@@ -505,9 +505,12 @@ verdict.
 Credential-gated sources (Discogs, Companies House, OpenCorporates) are not
 currently included.
 
-Domains run once per TLD (`.com`, `.net`, `.org`, `.dev`, `.io`, `.ai`, `.app`), each a
-separate provider. Each TLD uses its registry's RDAP endpoint; the live IANA
-bootstrap lookup is not wired into the core yet. Domains are **paid**
+Domains run once per TLD (`.com`, `.net`, `.org`, `.dev`, `.app`, `.io`, `.ai`,
+`.me`, `.xyz`, `.info`, `.tv`, `.club`, `.online`, `.site`, `.store`, `.tech`,
+`.uk`, `.ca`, `.au`, `.fr`, `.us`), each a separate provider. Each TLD uses its
+registry's RDAP endpoint from a hand-verified table; the live IANA bootstrap is
+deliberately not wired in, because it would add a second request and a runtime
+failure mode to every domain check. Domains are **paid**
 sources: a registration costs money, and the amount varies (premium names cost
 more). ENS
 (`.eth`) is likewise paid — registering costs ETH. SNS (`.sol`) is paid too —

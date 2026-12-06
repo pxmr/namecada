@@ -25,7 +25,7 @@ nothing, and a source that answers the same for every name is out either way.
 
 ## Providers
 
-- [x] Domains (RDAP TLDs) — ✅ — `.com .net .org .dev .io .ai .app` (`.io` via fallback) + any TLD in the IANA bootstrap
+- [x] Domains (RDAP TLDs) — ✅ — one row per TLD, each with a hand-verified RDAP base: `.com .net .org .dev .app .io .ai .me .xyz .info .tv .club .online .site .store .tech .uk .ca .au .fr .us` (200 registered / 404 free)
 - [x] ENS (`.eth`) — ✅ — `api.ensideas.com/ens/resolve/{name}.eth` (200 always; non-null `address` = taken, `null` = free; third-party resolver — a follow-up could query a public Ethereum RPC against the ENS registry directly)
 - [x] Handshake (HNS) — ✅ — `hnsscan.com/api/names/{name}/details` (200 for a known name; `info.state` `CLOSED` = taken, `AVAILABLE`/`UNKNOWN` = free — never use the historical `info.registered` flag alone; the ICANN special-use names — `example`, `test`, `invalid`, `localhost`, `local` — answer 502 and are reported unavailable without a request; any other 502 degrades to unknown; third-party explorer with an undocumented API)
 - [x] Namecoin (`.bit`) — ✅ — `explorer.namecoin.co/api/name/d%2F{name}` (the `d/` namespace backs `.bit`; 404 = never registered/free, 200 with `expired:false` = taken, `expired:true` = lapsed/free; third-party explorer with an undocumented API)
@@ -598,7 +598,12 @@ and 243 that answer 404 for every label.
   429 behind Cloudflare for every request from the server IP, so a 404 cannot
   be read as free (probed 2026-11-30)
 
-- [ ] ccTLDs / new gTLDs — 🔌 — ruled out: not a distinct source — the IANA RDAP bootstrap only covers some TLDs, and any TLD it lists is already checked by the Domains provider
+- [ ] ccTLDs / new gTLDs — 🔌 — ruled out as a single source: each TLD is its own
+  row with its own RDAP base, and only registries that answer a registered name
+  with 200 and a free one with 404 are added (`.uk .ca .au .fr .us` and the
+  gTLDs above are in). `.de`, `.eu`, `.it`, `.es`, `.ch`, `.at`, `.be`, `.dk`,
+  `.se`, `.jp`, `.cn` and `.ru` publish no RDAP; `.nl` and `.shop` answer 429;
+  `.co` has no discoverable endpoint
 - [ ] Unstoppable Domains — 🔑 — deferred: the resolver API is keyed (401 unauthenticated)
 - [ ] Packagist — 🔌 — composite `vendor/name`, no single-label namespace
 - [ ] Maven Central — 🔌 — composite `group:artifact`, no single-label namespace

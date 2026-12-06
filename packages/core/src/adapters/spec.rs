@@ -159,6 +159,62 @@ pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
         check: check_domain,
     },
     CustomSpec {
+        id: "domain.me",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.xyz",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.info",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.tv",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.club",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.online",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.site",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.store",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.tech",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.uk",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.ca",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.au",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.fr",
+        check: check_domain,
+    },
+    CustomSpec {
+        id: "domain.us",
+        check: check_domain,
+    },
+    CustomSpec {
         id: "tiktok",
         check: check_tiktok,
     },
