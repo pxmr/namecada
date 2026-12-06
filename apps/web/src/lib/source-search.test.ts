@@ -74,7 +74,7 @@ describe('orderSources', () => {
 		expect(orderSources(ALL, new Set()).map((s) => s.id)).toEqual(ALPHABETICAL);
 	});
 
-	it('puts letters first, then digits, then the TLD rows', () => {
+	it('ignores punctuation and digits, so a TLD sorts with its letters', () => {
 		const mixed: SourceChoice[] = [
 			{ id: 'domain.org', platformName: '.org', host: 'org' },
 			{ id: '9gag', platformName: '9GAG' },
@@ -82,12 +82,23 @@ describe('orderSources', () => {
 			{ id: 'domain.com', platformName: '.com' }
 		];
 
+		// aboutme, com, gag, org.
 		expect(orderSources(mixed, new Set()).map((s) => s.id)).toEqual([
 			'about-me',
-			'9gag',
 			'domain.com',
+			'9gag',
 			'domain.org'
 		]);
+	});
+
+	it('keeps equal keys in a stable order', () => {
+		const mixed: SourceChoice[] = [
+			{ id: 'ai-domain', platformName: '.ai' },
+			{ id: 'ai-plain', platformName: 'AI' }
+		];
+
+		// Both keys are "ai"; the raw display name breaks the tie.
+		expect(orderSources(mixed, new Set()).map((s) => s.id)).toEqual(['ai-domain', 'ai-plain']);
 	});
 
 	it('ignores ids the list does not carry', () => {

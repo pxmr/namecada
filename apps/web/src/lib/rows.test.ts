@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toLabel } from './rows';
+import { byPlatformName, toLabel, type Row } from './rows';
 
 describe('toLabel', () => {
 	it('accepts a bare label', () => {
@@ -18,5 +18,46 @@ describe('toLabel', () => {
 		expect(toLabel('@acema')).toBe('@acema');
 		expect(toLabel('')).toBeNull();
 		expect(toLabel('   ')).toBeNull();
+	});
+});
+
+describe('byPlatformName', () => {
+	const row = (platformName: string, url = `https://${platformName.toLowerCase()}`): Row => ({
+		id: platformName,
+		platform: 'example',
+		platformName,
+		name: 'acema',
+		url,
+		status: 'taken',
+		paid: false
+	});
+
+	it('ignores punctuation and digits', () => {
+		const rows = [row('9GAG'), row('GitHub'), row('.ai'), row('About.me')];
+		expect(rows.sort(byPlatformName).map((r) => r.platformName)).toEqual([
+			'About.me',
+			'.ai',
+			'9GAG',
+			'GitHub'
+		]);
+	});
+
+	it('folds case so a lowercase name sorts under its letter', () => {
+		const rows = [row('Zenn'), row('npm'), row('GitHub')];
+		expect(rows.sort(byPlatformName).map((r) => r.platformName)).toEqual(['GitHub', 'npm', 'Zenn']);
+	});
+
+	it('breaks equal keys on the display name, then on the URL', () => {
+		const sameName = [
+			row('Hex', 'https://hex.pm/users/acema'),
+			row('Hex', 'https://hex.pm/packages/acema')
+		];
+		expect(sameName.sort(byPlatformName).map((r) => r.url)).toEqual([
+			'https://hex.pm/packages/acema',
+			'https://hex.pm/users/acema'
+		]);
+
+		const sameKey = [row('ai'), row('.ai')];
+		expect(sameKey.sort(byPlatformName).map((r) => r.platformName)).toEqual(['.ai', 'ai']);
 	});
 });

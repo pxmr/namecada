@@ -1,3 +1,5 @@
+import { sortKey } from './order';
+
 export type Status = 'available' | 'taken' | 'unknown' | 'invalid';
 
 export interface ProviderResult {
@@ -64,10 +66,16 @@ export function validate(input: string): string | null {
 export const DEFAULT_FILTER: Filter = ['available', 'taken', 'unknown', 'unsupported'];
 
 // Order rows alphabetically by their display name, independent of status, so
-// the list stays stable as results stream in. Ties break on the provider URL so
-// the order is deterministic regardless of arrival order — domains sort by TLD
-// (.ai .app .com .dev .io .org) and Hex sorts packages/ before users/.
+// the list stays stable as results stream in. The name is compared on its
+// sort key, so punctuation and digits do not move a row: ".ai" sorts with
+// "ai" and "9GAG" with "gag". Ties break on the raw display name and then the
+// provider URL, so the order is deterministic regardless of arrival order —
+// e.g. Hex sorts packages/ before users/.
 export function byPlatformName(a: Row, b: Row): number {
+	const left = sortKey(a.platformName);
+	const right = sortKey(b.platformName);
+	if (left < right) return -1;
+	if (left > right) return 1;
 	if (a.platformName < b.platformName) return -1;
 	if (a.platformName > b.platformName) return 1;
 	if (a.url < b.url) return -1;

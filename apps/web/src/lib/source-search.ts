@@ -3,6 +3,7 @@
 // all count, and punctuation is ignored on a second pass.
 
 import type { SourceChoice } from './selection';
+import { sortKey } from './order';
 
 const fold = (value: string) => value.trim().toLowerCase();
 
@@ -34,25 +35,17 @@ export function filterSources(sources: SourceChoice[], query: string): SourceCho
 	return sources.filter((source) => matchesSource(source, query));
 }
 
-// groupOf keeps the list opening on "A": letters first, digits next, and the
-// punctuation-led names — the TLD rows — last, where a leading dot reads as
-// "not a platform" rather than as a sorting accident.
-function groupOf(name: string): number {
-	const first = name.charAt(0);
-	if (first === '.') return 2;
-	if (first >= '0' && first <= '9') return 1;
-	return 0;
-}
-
-// byName sorts on the display name, ignoring case, with the id as a tie
-// breaker so two equal names keep a stable position.
+// byName sorts on the sort key, so punctuation and digits never move a row
+// (".ai" sorts with "ai", "9GAG" with "gag"), with the raw display name and the
+// id as tie breakers so two equal keys keep a stable position.
 function byName(a: SourceChoice, b: SourceChoice): number {
-	const group = groupOf(a.platformName) - groupOf(b.platformName);
-	if (group !== 0) return group;
-
-	const left = a.platformName.toLowerCase();
-	const right = b.platformName.toLowerCase();
+	const left = sortKey(a.platformName);
+	const right = sortKey(b.platformName);
 	if (left !== right) return left < right ? -1 : 1;
+
+	if (a.platformName !== b.platformName) {
+		return a.platformName < b.platformName ? -1 : 1;
+	}
 	if (a.id === b.id) return 0;
 	return a.id < b.id ? -1 : 1;
 }
