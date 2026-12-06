@@ -81,6 +81,7 @@ nothing, and a source that answers the same for every name is out either way.
 - [x] Replicate — ✅ — `replicate.com/{name}` (keyless profile: 200 taken / 404 free; the API has no arbitrary-username lookup, so the profile page is the signal)
 - [x] TikTok — ✅ — `www.tiktok.com/oembed?url=https://www.tiktok.com/@{name}` (keyless oEmbed: 200 JSON with `author_url` taken / 400 free; the profile page itself is an always-200 shell)
 - [x] Threads — ✅ — `threads.net/@{name}` (keyless: the server-rendered `<title>` names the profile, after a display name or alone — `Sofyan (@sofyan) • Threads` and `@acema • Threads` taken / `Threads • Log in` free)
+- [x] Discord — ✅ — `discord.com/api/v9/unique-username/username-attempt-unauthed` (POST `{"username"}` → 200 `{"taken":true|false}`; no public username API, and `discord.com/users/{name}` is an always-200 shell — `google`, a real snowflake id and a made-up id all answer the same page — so the unauthenticated endpoint the signup form calls is the only signal; it answers `true` for reserved names too, so a taken row means "cannot be claimed", not "an account holds it"; 2–32 characters, `a-z 0-9 . _`, no `..`; a spelling it refuses answers 400 with an `errors.username` code and is reported invalid, and a 429 degrades to unknown. The row's page is `discord.com/register?username={name}`, the one surface where the username field checks live — profiles are id-addressed, so there is no `/{name}` page to open for a manual look. The query is only there so the link names the handle: Discord ignores it, and the form starts empty)
 - [x] Duolingo — ✅ — `duolingo.com/profile/{name}` (keyless `og:title`: `Google on Duolingo` taken / `Learn a language for free` free; the page `<title>` is just `Duolingo`)
 - [x] Telegram — ✅ — `t.me/{name}` (keyless HTML: a `tgme_page_title` profile
   card or a `tgme_page_context_link` channel preview is taken; the bare
@@ -613,7 +614,6 @@ and 243 that answer 404 for every label.
 - [ ] Fandom — 🕸 — re-checked server-side (2026-11): `{name}.fandom.com` is wildcard DNS and every host answers 403 (Cloudflare) for real and fake names alike, so there is no signal
 - [ ] Bilibili — 🔌 — profile URLs are numeric user ids, not a claimable label
   (the API also returns 412)
-- [ ] Discord — 🕸 — usernames have no public API
 
 - [ ] Hashnode — 🕸 — the GraphQL host 301s (reads now paid) and `hashnode.com/{name}` is an always-200 SPA, so no signal
 - [ ] Product Hunt — 🔑 — deferred: the GraphQL API is keyed

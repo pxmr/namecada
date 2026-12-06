@@ -1684,13 +1684,13 @@
       "platformName": "Discord",
       "name": "google",
       "nameTemplate": "%s",
-      "url": "https://discord.com/users/google",
-      "urlTemplate": "https://discord.com/users/%s",
+      "url": "https://discord.com/register?username=google",
+      "urlTemplate": "https://discord.com/register?username=%s",
       "paid": false,
-      "minLength": 0,
-      "maxLength": 0,
+      "minLength": 2,
+      "maxLength": 32,
       "keyed": false,
-      "note": "no public API"
+      "chars": "handle"
     },
     {
       "id": "linkedin",

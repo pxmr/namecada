@@ -513,6 +513,47 @@ pub(crate) fn check_tiktok(
     }
 }
 
+/// Discord publishes no username API, and `discord.com/users/{name}` answers
+/// the same 200 shell for every name, claimed or not. The signup page calls
+/// this unauthenticated endpoint instead, which answers a plain `taken`
+/// boolean. It counts the names Discord reserves as taken too, so `true` means
+/// "cannot be claimed" rather than "an account holds it".
+pub(crate) fn check_discord(
+    _: &Source,
+    transport: &dyn Transport,
+    label: &str,
+) -> Result<Outcome, Error> {
+    let body = json!({ "username": label });
+    let response = post_json(
+        transport,
+        "https://discord.com/api/v9/unique-username/username-attempt-unauthed",
+        &body,
+    )?;
+
+    // A spelling Discord refuses is invalid there rather than unanswered;
+    // every other failure stays unknown so a cached verdict cannot stick.
+    if response.status != 200 {
+        let rejected = json_body(&response)
+            .as_ref()
+            .and_then(|value| value.get("errors"))
+            .and_then(|errors| errors.get("username"))
+            .is_some();
+        if rejected {
+            return Ok(Outcome::new(Status::Invalid));
+        }
+        return Ok(unknown_response(&response));
+    }
+
+    let Some(value) = json_body(&response) else {
+        return Ok(unknown());
+    };
+    match value.get("taken").and_then(Value::as_bool) {
+        Some(true) => Ok(taken()),
+        Some(false) => Ok(available()),
+        None => Ok(unknown()),
+    }
+}
+
 /// hnsscan answers 502 for the ICANN special-use names (probed 2026-11).
 /// Nobody can register them, so they report unavailable rather than unknown.
 pub(crate) const HNS_RESERVED: &[&str] = &["example", "invalid", "local", "localhost", "test"];
@@ -650,5 +691,61 @@ mod tests {
             let outcome = check_hns(&source, &transport, label).expect("check");
             assert_eq!(outcome.status, Status::Taken, "{label}");
         }
+    }
+
+    fn discord_outcome(status: u16, body: &str) -> Outcome {
+        let fixture: Fixture = serde_json::from_value(serde_json::json!({
+            "source": "discord",
+            "platform": "discord",
+            "label": "zqxj",
+            "name": "zqxj",
+            "url": "https://discord.com/register",
+            "requests": [{
+                "method": "POST",
+                "url": "https://discord.com/api/v9/unique-username/username-attempt-unauthed",
+                "body": "{\"username\":\"zqxj\"}",
+                "response": { "status": status, "body": body }
+            }]
+        }))
+        .expect("fixture");
+        let transport = ReplayTransport::new(&fixture);
+        let source = Manifest::embedded()
+            .expect("manifest")
+            .source("discord")
+            .expect("discord source")
+            .clone();
+        check_discord(&source, &transport, "zqxj").expect("check")
+    }
+
+    #[test]
+    fn discord_reads_the_signup_attempt() {
+        assert_eq!(
+            discord_outcome(200, r#"{"taken":true}"#).status,
+            Status::Taken
+        );
+        assert_eq!(
+            discord_outcome(200, r#"{"taken":false}"#).status,
+            Status::Available
+        );
+        // A spelling Discord refuses is invalid there, never free.
+        assert_eq!(
+            discord_outcome(
+                400,
+                r#"{"message":"Invalid Form Body","code":50035,"errors":{"username":{"_errors":[{"code":"USERNAME_INVALID_CHARS"}]}}}"#
+            )
+            .status,
+            Status::Invalid
+        );
+        // A rate limit and an unparseable body must not read as taken or free.
+        let limited = discord_outcome(
+            429,
+            r#"{"message":"The resource is being rate limited.","retry_after":30.0,"global":false}"#,
+        );
+        assert_eq!(limited.status, Status::Unknown);
+        assert_eq!(limited.detail, "rate limited");
+        assert_eq!(
+            discord_outcome(200, "<html>Just a moment…</html>").status,
+            Status::Unknown
+        );
     }
 }

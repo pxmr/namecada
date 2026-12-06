@@ -72,6 +72,7 @@ verdict.
 | Swift Package Index | `swiftpackageindex.com/{name}` (publisher)            | 200 taken / 404 free; publishing nothing also 404s |
 | TikTok | `tiktok.com/oembed?url=…/@{name}` | 200 `author_url` taken / 400 free |
 | Threads | `threads.net/@{name}` | `(@name)` in title taken / `Threads • Log in` free |
+| Discord | `discord.com/api/v9/unique-username/username-attempt-unauthed` (POST `{"username"}`) | 200 `taken:true` taken / `false` free; a refused spelling (400 with `errors.username`) invalid; 429 unknown. Undocumented: the signup form's endpoint, not a published API |
 | Twitch | `twitch.tv/{name}` | `{name} - Twitch` taken / `Twitch` free |
 | Duolingo | `duolingo.com/profile/{name}` | og:title `on Duolingo` taken / `Learn a language` free |
 | Telegram | `t.me/{name}` | profile card or channel preview taken / contact stub free; refused handle (letter-first, 4–32, single interior underscores) redirected → invalid |
@@ -540,6 +541,11 @@ Ordered by preference when adding one:
 4. Headless-browser scraping — avoid; slow, brittle, usually bot-blocked. Never
    scrape behind a login.
 
+An endpoint a site's own front end calls but its documentation never publishes
+sits just behind (1): prefer it to a page scrape when the platform deliberately
+exposes no API, and say in the table that it is undocumented, because nothing
+promises the route survives.
+
 ## Semantics
 
 - Domain rows report **registry state**, not registrability: a name may be
@@ -548,7 +554,15 @@ Ordered by preference when adding one:
   are always shown as unavailable, since some registries reserve them without
   creating an RDAP record.
 - Handle and package rows mean "the name exists", not legal or brand
-  availability.
+  availability. Discord is the one exception: its signup endpoint answers
+  `taken` for a name it withholds from registration as well as for one an
+  account holds, so that row means "cannot be claimed". Every four-character
+  spelling sampled (24 of 24, random ones included, two confirmed by hand in
+  the client) came back taken, while four five-character spellings all came
+  back free — a cliff at four, whether from saturation of a small space or
+  from Discord holding the short names back. The endpoint agrees with the
+  client's own username field, so the verdict is real even though the cause
+  cannot be read from outside.
 - Some platforms enforce a minimum name length (Chess.com 3, Lichess 2); shorter
   names are shown as **unavailable** (not registrable) rather than free.
 

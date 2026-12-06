@@ -171,6 +171,10 @@ pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
         check: check_threads,
     },
     CustomSpec {
+        id: "discord",
+        check: check_discord,
+    },
+    CustomSpec {
         id: "twitch",
         check: check_twitch,
     },
