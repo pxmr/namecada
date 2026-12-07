@@ -185,7 +185,6 @@ lives in `apps/site/`: static files, an nginx image and a compose file for the
 edge host.
 
 That compose file follows the host's convention: CI publishes
-`ghcr.io/pxmr/namecada-site`, and the opt-in `deploy` profile runs
-freshdock, which pulls a new image and recreates the service once its
-healthcheck passes. A page change ships by pushing to `main`, with no SSH and
-no manual pull.
+`ghcr.io/pxmr/namecada-site`, and the edge host's `edge-apps` timer pulls a new
+image and recreates the service once its healthcheck passes. A page change ships
+by pushing to `main`, with no SSH and no manual pull.
