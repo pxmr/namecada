@@ -2052,7 +2052,7 @@
       "maxLength": 0,
       "keyed": false,
       "chars": "underscore",
-      "note": "always 200"
+      "note": "bot wall"
     },
     {
       "id": "tiktok",
