@@ -192,9 +192,11 @@ promotion is the cheapest possible source. Probed today:
 | Figma Community                                                                                                                | 200 / 404            | **A**                                     |
 | itch.io                                                                                                                        | 200 / 404            | **A**                                     |
 | PyPI users                                                                                                                     | 200 / 200            | needs a body check                        |
-| Reddit, Facebook, Pinterest                                                                                                    | 301 / 301            | redirect to login; needs OAuth            |
+| Reddit                                                                                                                         | 403 / 200            | JSON 403, page is a reCAPTCHA shell; `about.json` 200/404 is IP-gated — see `platforms.md` |
+| Pinterest                                                                                                                      | 200 / 400            | **A**, promoted: keyless oEmbed split — see `sources.md` |
+| Facebook                                                                                                                       | 302 / 302            | login wall both ways; a `facebookexternalhit` UA resolves public Pages only, so taken-only — see `platforms.md` |
 | OpenSea, Product Hunt, Tumblr, Genius, Medium, Patreon, Kickstarter, CodeSandbox, npm users, Fandom, Epic, Etsy, eBay, CodePen | 403 / 403            | Cloudflare/Akamai                         |
-| LinkedIn                                                                                                                       | 999 / 999            | hard-blocked                              |
+| LinkedIn                                                                                                                       | 200 / 999            | public profile 200; free/private/blocked 999; IPv4-only — taken-only, see `platforms.md` |
 | Trakt, Last.fm, Lemon Squeezy, Unstoppable, Etsy-adjacent                                                                      | same code both names | no usable signal                          |
 
 ~14 of 29 are bot-walled. Promote the four that work; do not chase the rest

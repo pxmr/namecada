@@ -1883,10 +1883,10 @@
       "url": "https://www.linkedin.com/in/google",
       "urlTemplate": "https://www.linkedin.com/in/%s",
       "paid": false,
-      "minLength": 0,
-      "maxLength": 0,
+      "minLength": 3,
+      "maxLength": 100,
       "keyed": false,
-      "note": "login wall"
+      "note": "public profiles only; 999/404 cannot prove free"
     },
     {
       "id": "figma",
@@ -2048,11 +2048,11 @@
       "url": "https://www.reddit.com/user/google",
       "urlTemplate": "https://www.reddit.com/user/%s",
       "paid": false,
-      "minLength": 0,
-      "maxLength": 0,
+      "minLength": 3,
+      "maxLength": 20,
       "keyed": false,
       "chars": "underscore",
-      "note": "bot wall"
+      "note": "captcha on the page, 403 on about.json"
     },
     {
       "id": "tiktok",
@@ -2121,7 +2121,7 @@
       "minLength": 0,
       "maxLength": 0,
       "keyed": false,
-      "note": "login redirect"
+      "note": "public Page/profile only; login wall cannot prove free"
     },
     {
       "id": "snapchat",
@@ -2146,11 +2146,10 @@
       "url": "https://www.pinterest.com/google",
       "urlTemplate": "https://www.pinterest.com/%s",
       "paid": false,
-      "minLength": 0,
-      "maxLength": 0,
+      "minLength": 3,
+      "maxLength": 30,
       "keyed": false,
-      "chars": "underscore",
-      "note": "always 200"
+      "chars": "underscore"
     },
     {
       "id": "9gag",

@@ -239,6 +239,10 @@ pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
         check: check_duolingo,
     },
     CustomSpec {
+        id: "pinterest",
+        check: check_pinterest,
+    },
+    CustomSpec {
         id: "telegram",
         check: check_telegram,
     },

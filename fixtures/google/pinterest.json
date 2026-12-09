@@ -1,0 +1,30 @@
+{
+  "source": "pinterest",
+  "platform": "pinterest",
+  "platformName": "Pinterest",
+  "label": "google",
+  "name": "google",
+  "url": "https://www.pinterest.com/google",
+  "paid": false,
+  "status": "taken",
+  "durationMs": 571,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/google/",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en-US,en;q=0.9",
+        "User-Agent": "namecada/1.0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": "{\"version\":\"1.0\",\"type\":\"rich\",\"provider_name\":\"Pinterest\",\"provider_url\":\"https://www.pinterest.com\",\"width\":450,\"height\":900,\"title\":\"Google\",\"author_name\":\"Google\",\"author_url\":\"https://www.pinterest.com/google/\",\"html\":\"<iframe src=\\\"https://assets.pinterest.com/ext/embed.html?grid=google&src=oembed\\\" height=\\\"900\\\" width=\\\"450\\\" frameborder=\\\"0\\\" scrolling=\\\"no\\\" ></iframe>\"}",
+        "bodyEncoding": "utf8"
+      }
+    }
+  ]
+}

@@ -71,6 +71,7 @@ verdict.
 | Strava    | `strava.com/athletes/{name}` (profile)                         | 200 taken / 404 free      |
 | Swift Package Index | `swiftpackageindex.com/{name}` (publisher)            | 200 taken / 404 free; publishing nothing also 404s |
 | TikTok | `tiktok.com/oembed?url=…/@{name}` | 200 `author_url` taken / 400 free |
+| Pinterest | `pinterest.com/oembed.json?url=…/{name}/` | 200 taken / 400 `Url was not found` free; `_` names read the profile page (`"@type":"ProfilePage"` taken / `User not found` free) |
 | Threads | `threads.net/@{name}` | `(@name)` in title taken / `Threads • Log in` free |
 | Discord | `discord.com/api/v9/unique-username/username-attempt-unauthed` (POST `{"username"}`) | 200 `taken:true` taken / `false` free; a refused spelling (400 with `errors.username`) invalid; 429 unknown. Undocumented: the signup form's endpoint, not a published API |
 | Twitch | `twitch.tv/{name}` | `{name} - Twitch` taken / `Twitch` free |

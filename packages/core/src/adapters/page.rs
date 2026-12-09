@@ -114,6 +114,68 @@ pub(crate) fn check_duolingo(
     Ok(unknown())
 }
 
+/// Pinterest's oEmbed lookup answers 200 for an existing profile and 400 with
+/// `Url was not found` for a free one. The endpoint refuses underscores in the
+/// URL, so those names fall back to the profile page: a real profile carries a
+/// `ProfilePage` JSON-LD type, a free one renders `User not found.`.
+pub(crate) fn check_pinterest(
+    _: &Source,
+    transport: &dyn Transport,
+    label: &str,
+) -> Result<Outcome, Error> {
+    // 3–30 characters of letters, numbers and underscores; at least one letter.
+    let mut has_letter = false;
+    for ch in label.chars() {
+        if ch.is_ascii_alphabetic() {
+            has_letter = true;
+        } else if !ch.is_ascii_digit() && ch != '_' {
+            return Ok(Outcome::new(Status::Invalid));
+        }
+    }
+    if !(3..=30).contains(&label.len()) || !has_letter {
+        return Ok(Outcome::new(Status::Invalid));
+    }
+
+    if label.contains('_') {
+        return check_pinterest_page(transport, label);
+    }
+
+    let url =
+        format!("https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/{label}/");
+    let response = get(transport, &url, DEFAULT_ACCEPT)?;
+    if response.status == 200 {
+        return Ok(taken());
+    }
+    if response.status == 400 {
+        let body = text_body(&response);
+        if body.contains("Url was not found") {
+            return Ok(available());
+        }
+        if body.contains("Does not support this url") {
+            return Ok(Outcome::new(Status::Invalid));
+        }
+    }
+    Ok(unknown_response(&response))
+}
+
+fn check_pinterest_page(transport: &dyn Transport, label: &str) -> Result<Outcome, Error> {
+    let url = format!("https://www.pinterest.com/{label}/");
+    let response = get(transport, &url, HTML_ANY_ACCEPT)?;
+    if response.status != 200 {
+        return Ok(unknown_response(&response));
+    }
+    let body = text_body(&response);
+    if body.contains("\"@type\":\"ProfilePage\"")
+        || body.contains(&format!("\"username\":\"{label}\",\"type\":\"user\""))
+    {
+        return Ok(taken());
+    }
+    if body.contains("User not found") {
+        return Ok(available());
+    }
+    Ok(unknown())
+}
+
 pub(crate) fn check_telegram(
     _: &Source,
     transport: &dyn Transport,
@@ -531,5 +593,98 @@ mod tests {
                 .status,
             Status::Invalid
         );
+    }
+
+    /// Pinterest's oEmbed lookup is the availability oracle: 200 is a live
+    /// profile, 400 "Url was not found" is free, and 400 "Does not support"
+    /// is a spelling Pinterest refuses. A 401 (the `/settings` route) is no
+    /// signal.
+    #[test]
+    fn pinterest_oembed_splits_taken_and_free() {
+        fn outcome(status: u16, body: &str) -> Status {
+            let url = "https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/acema/";
+            let fixture: Fixture = serde_json::from_value(serde_json::json!({
+                "source": "pinterest",
+                "platform": "pinterest",
+                "label": "acema",
+                "name": "acema",
+                "url": url,
+                "requests": [{
+                    "method": "GET",
+                    "url": url,
+                    "response": { "status": status, "body": body }
+                }]
+            }))
+            .expect("fixture");
+            let transport = ReplayTransport::new(&fixture);
+            let source = Manifest::embedded()
+                .expect("manifest")
+                .source("pinterest")
+                .expect("pinterest source")
+                .clone();
+            check_pinterest(&source, &transport, "acema")
+                .expect("check")
+                .status
+        }
+
+        assert_eq!(outcome(200, r#"{"version":"1.0"}"#), Status::Taken);
+        assert_eq!(
+            outcome(
+                400,
+                r#"{"error":"Url was not found: https://www.pinterest.com/acema/"}"#
+            ),
+            Status::Available
+        );
+        assert_eq!(
+            outcome(
+                400,
+                r#"{"error":"Does not support this url: https://www.pinterest.com/ace-ma/"}"#
+            ),
+            Status::Invalid
+        );
+        assert_eq!(outcome(401, ""), Status::Unknown);
+    }
+
+    /// oEmbed refuses underscores, so those names read the page. A real
+    /// profile carries the ProfilePage JSON-LD type (or its username in the
+    /// embedded user object); a free one says "User not found.".
+    #[test]
+    fn pinterest_page_reads_underscore_names() {
+        fn outcome(body: &str) -> Status {
+            let url = "https://www.pinterest.com/ace_ma/";
+            let fixture: Fixture = serde_json::from_value(serde_json::json!({
+                "source": "pinterest",
+                "platform": "pinterest",
+                "label": "ace_ma",
+                "name": "ace_ma",
+                "url": url,
+                "requests": [{
+                    "method": "GET",
+                    "url": url,
+                    "response": { "status": 200, "body": body }
+                }]
+            }))
+            .expect("fixture");
+            let transport = ReplayTransport::new(&fixture);
+            let source = Manifest::embedded()
+                .expect("manifest")
+                .source("pinterest")
+                .expect("pinterest source")
+                .clone();
+            check_pinterest(&source, &transport, "ace_ma")
+                .expect("check")
+                .status
+        }
+
+        assert_eq!(
+            outcome(r#"<script type="application/ld+json">{"@type":"ProfilePage"}</script>"#),
+            Status::Taken
+        );
+        assert_eq!(
+            outcome(r#"{"username":"ace_ma","type":"user"}"#),
+            Status::Taken
+        );
+        assert_eq!(outcome("User not found."), Status::Available);
+        assert_eq!(outcome("<html>something else</html>"), Status::Unknown);
     }
 }
