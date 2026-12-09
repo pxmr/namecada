@@ -100,7 +100,7 @@ nothing, and a source that answers the same for every name is out either way.
     as collectibles on Fragment, so a free four-character name answers "can
     this exist", not "can I register it" — the same line the availability
     caveat draws.
-- [x] Snapchat — ✅ — `snapchat.com/add/{name}` (keyless profile: 200 taken / 404 free; the old note probed a URL shape that no longer exists)
+- [x] Snapchat — ✅ — `snapchat.com/@{name}` (keyless profile: 200 taken / 404 free; `/add/{name}` also answers but redirects here, so the canonical shape is used for both the probe and the link)
 - [x] Strava — ✅ — `strava.com/athletes/{name}` (keyless public athlete page: 200 taken / 404 free; previously listed as keyed — the profile route needs no token; no documented length rule found, so the row stays unbounded rather than guessing)
 - [x] Swift Package Index — ✅ — `swiftpackageindex.com/{name}` (keyless publisher page: 200 taken / 404 free; the page lists packages, so an account that publishes none 404s and reads as free)
 - [ ] Companies House UK — 🔑 — `api.company-information.service.gov.uk/search/companies?q={name}` (key; Basic auth; exact company-name hit taken / else free) — deferred, not ported: no keyless signal

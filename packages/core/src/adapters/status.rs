@@ -187,7 +187,7 @@ static SPECS: &[StatusSpec] = &[
     spec("behance", "https://www.behance.net/%s"),
     spec("replicate", "https://replicate.com/%s"),
     spec("x", "https://x.com/%s"),
-    spec("snapchat", "https://www.snapchat.com/add/%s"),
+    spec("snapchat", "https://www.snapchat.com/@%s"),
     spec("strava", "https://www.strava.com/athletes/%s"),
     spec("swift-package-index", "https://swiftpackageindex.com/%s"),
     spec("lemmy", "https://lemmy.world/api/v3/user?username=%s"),
