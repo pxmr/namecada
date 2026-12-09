@@ -1,6 +1,6 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
-    <style name="Theme.namecada_app" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.namecada_app" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Matches the web app's background; the status bar strip and the
              launch window show this colour. -->
         <item name="android:windowBackground">@color/app_background</item>

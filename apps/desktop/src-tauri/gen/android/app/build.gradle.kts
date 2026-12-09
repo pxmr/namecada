@@ -58,6 +58,21 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    // The UI is English-only; restricting resources to `en` drops the AndroidX
+    // translations from resources.arsc and res/. Add a locale here when the app
+    // starts shipping one.
+    androidResources {
+        localeFilters += listOf("en")
+    }
+    // Keep the .so uncompressed so the package manager maps it straight from the
+    // APK: the modern layout with the smaller installed footprint and
+    // incremental updates. This is the default; stating it prevents a future
+    // `useLegacyPackaging = true` from silently regressing it.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
 }
 
 kotlin {
@@ -74,7 +89,6 @@ dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.activity:activity-ktx:1.10.1")
-    implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.4")

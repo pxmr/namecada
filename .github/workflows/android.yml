@@ -110,7 +110,10 @@ jobs:
               arm64) abi=arm64-v8a ;;
             esac
             target="$out/namecada-$VERSION-$abi.apk"
-            "$apksigner" sign --ks "$keystore" --ks-key-alias namecada \
+            # minSdk 24 verifies v2 signatures, so v1 only adds its ~150 KB
+            # META-INF manifest. Keep v2/v3 and drop v1.
+            "$apksigner" sign --v1-signing-enabled false \
+              --ks "$keystore" --ks-key-alias namecada \
               --ks-pass "env:STORE_PASS" --key-pass "env:KEY_PASS" \
               --out "$target" "$apk"
             "$apksigner" verify --print-certs "$target" | head -1
