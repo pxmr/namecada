@@ -18,4 +18,4 @@ RUN npm run build
 FROM nginx:1.29-alpine
 
 COPY apps/site/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /site/dist/ /usr/share/nginx/html/
+COPY --from=build /site/build/ /usr/share/nginx/html/

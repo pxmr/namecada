@@ -217,10 +217,10 @@ local hostname; a phone reaches the same URL through one `adb reverse`. The Rust
 The site is a separate, smaller project: `npm --prefix apps/site install` once,
 then `npm run site:dev` (hot reload on `:5222`) or `npm run site:dev:host`
 (loopback, so a dev proxy can route a hostname to it). `npm run site:build`
-writes `apps/site/dist`, which is the only thing the nginx image copies; the
-HTML and CSS stay framework-free. Pages are generated from
-`fixtures/sources.json` and `fixtures/inventory.json` (the provider ids;
-`npm run inventory` rewrites it), so the counts cannot drift from the registry.
+writes `apps/site/build`, which is the only thing the nginx image copies; the
+routes are prerendered by SvelteKit and hydrated by the client router. Pages
+load their data from `fixtures/` (the provider ids in `inventory.json`, the
+status table and the CORS audit), so the counts cannot drift from the registry.
 The footer links every page: home, the six surfaces, about, privacy and legal.
 With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are

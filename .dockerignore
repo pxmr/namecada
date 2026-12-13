@@ -2,6 +2,8 @@
 # keeps the context small. No other Dockerfile uses this context.
 **/node_modules
 **/dist
+**/build
+**/.svelte-kit
 target
 .git
 .husky
