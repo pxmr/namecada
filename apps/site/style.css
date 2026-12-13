@@ -138,14 +138,17 @@ h2 {
 	color: var(--muted);
 }
 
-main a {
+/* Links inherit the surrounding colour; buttons keep their own. Without the
+   :not(.button), the hover rule outranks `.button` and paints the primary
+   button's label teal on its teal background. */
+main a:not(.button) {
 	color: inherit;
 	text-decoration: underline;
 	text-underline-offset: 2px;
 	text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
 }
 
-main a:hover {
+main a:not(.button):hover {
 	color: var(--primary);
 	text-decoration-color: currentColor;
 }
