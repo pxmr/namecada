@@ -12,6 +12,9 @@
 	--line: oklch(0.91 0.006 85);
 	--card: oklch(1 0 0);
 	--font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+	/* One column for header, content and footer. 44rem ≈ 70 characters of
+	   body text: wide enough for the product cards, narrow enough to read. */
+	--page: 44rem;
 	color-scheme: light;
 }
 
@@ -42,7 +45,7 @@ body {
 }
 
 .site-header {
-	max-width: 64rem;
+	max-width: var(--page);
 	margin: 0 auto;
 	padding: 2rem 1.25rem 0;
 }
@@ -65,7 +68,7 @@ body {
 }
 
 main {
-	max-width: 40rem;
+	max-width: var(--page);
 	margin: 0 auto;
 	padding: 3rem 1.25rem 4rem;
 }
@@ -240,7 +243,7 @@ pre {
 }
 
 footer {
-	max-width: 64rem;
+	max-width: var(--page);
 	margin: 0 auto;
 	padding: 0 1.25rem 3rem;
 	display: flex;
