@@ -19,6 +19,17 @@ export function home(data) {
 		sources.
 	</p>
 
+	<div class="actions">
+		<a class="button" href="${data.release.universal}">Download for Android</a>
+		<a class="button secondary" href="#platforms">See all downloads</a>
+	</div>
+	<p class="note">
+		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
+		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
+		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
+	</p>
+
+	<h2 id="platforms">All downloads</h2>
 	<div class="products">
 		<a class="product" href="/mobile/">
 			<strong>Mobile</strong>

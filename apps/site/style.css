@@ -176,7 +176,7 @@ pre {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 	gap: 1rem;
-	margin: 2.5rem 0 0;
+	margin: 1rem 0 0;
 }
 
 .product {
