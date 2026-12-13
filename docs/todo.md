@@ -5,6 +5,11 @@ a paragraph belongs in the issue tracker.
 
 ## Surfaces
 
+- **Deploy the web app at `app.namecada.com`.** The host split is in
+  [Architecture](architecture.md#hosts): one repository, two deployables.
+  Reuse `apps/web`, keep it `noindex`, point its API at
+  `app.namecada.com/v1` if it uses one, and carry the name over in `?q=`.
+  `namecada.com` stays the indexable site.
 - **Keep the web checker honest.** It runs 99 of 520 (status + RDAP, CORS
   readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`
   and re-check the count; do not silently grow the fetch set.

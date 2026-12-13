@@ -150,7 +150,8 @@ row that never answers.
   by `apps/desktop/package.json`. On desktop it also registers the updater and
   process plugins; Android updates come from Obtainium, so they are compiled
   and registered there only.
-- `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte (maia) app.
+- `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte (maia) app, and the
+  source for the web app at `app.namecada.com` (see [Hosts](#hosts)).
   - `src/lib/platforms.ts` — the result types (`Status`, `ProviderResult`),
     `toLabel`, and `suggestLabel`. The display name in `platformName` and the
     `paid` flag come from the manifest stream; the report renders one
@@ -163,13 +164,13 @@ row that never answers.
     (case-insensitively deduped, newest first) and separate from the engine's
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
-- `apps/site/` — the static site for `namecada.com`: a landing page, one page
-  per surface (Android, Linux, macOS, Windows, extension, web), a downloads
-  index, the home checker, an about page, a privacy page and a legal notice,
-  plain HTML/CSS bundled by Vite into `dist/`, an nginx image and the compose
-  file for the host stack. The footer links every page. Counts come from `fixtures/`; there is no
-  backend. It is its own
-  package (`apps/site/package.json`, its own lockfile, not a root workspace),
+- `apps/site/` — the SvelteKit site for `namecada.com`: a landing page with the
+  home checker, one page per surface (Android, Linux, macOS, Windows, extension,
+  web), a downloads index, an about page, a privacy page and a legal notice.
+  `adapter-static` prerenders every route into `build/`; the client router takes
+  over after the first load. The footer links every page. Counts come from
+  `fixtures/`; there is no backend. It is its own package
+  (`apps/site/package.json`, its own lockfile, not a root workspace),
   so the image build installs Vite and nothing from `apps/web` or Tauri.
 - `apps/extension/` — a Chrome MV3 prototype. `npm run extension:build` reads
   `fixtures/sources.json` and `fixtures/status-specs.json` and writes a
@@ -177,6 +178,58 @@ row that never answers.
   no provider rule is duplicated. See `docs/extension.md`.
 - `fixtures/` — captured source inventory and raw HTTP snapshots; see
   [Fixtures](#fixtures).
+
+## Hosts
+
+The public product is one repository with two deployables. They are separate
+builds and release pipelines, not separate codebases.
+
+```
+namecada.com                     app.namecada.com
+SSG site + home checker      →   web app
+        ↑                                  │
+        └────────── logo / back ───────────┘
+```
+
+- `namecada.com` is `apps/site`: prerendered HTML, every page that should rank,
+  the downloads and legal pages, and the home checker as the front door. It is
+  the canonical host and has no backend. Its nginx image is the site deployment.
+- `app.namecada.com` is the web app: the `apps/web` client, whether it checks in
+  the browser, calls `/v1`, or does both. How many sources it can check is a
+  capability decision, not part of the host boundary. It is not an indexable
+  surface.
+
+One repository, two deployables. Share the result types and the `CheckClient`
+seam (`apps/web/src/lib/api.ts`), fixtures and design tokens. Keep builds and
+releases independent, so a copy change on the site does not redeploy the app.
+
+The handoff runs both ways. The home checker sends the name it already has to
+`https://app.namecada.com/?q=<name>` and says what the app adds. The app links
+back to `https://namecada.com/`. Neither embeds the other.
+
+SEO is deliberately one-sided: every page that should rank lives on
+`namecada.com`. `app.namecada.com` is `noindex`, absent from `sitemap.xml`, and
+does not carry marketing or source-catalogue content. Subdomains do not
+consolidate authority like subdirectories do, so splitting indexable content
+across them would only weaken the main site.
+
+Each origin owns its policy:
+
+- If the app uses the API, keep it same-origin at `app.namecada.com/v1`; a
+  separate `api.` host would add CORS and another certificate for no benefit.
+- A checker that fetches sources directly needs `connect-src` for those
+  origins; an app that only calls `/v1` needs `'self'`. Keep those policies on
+  their own host instead of widening one for both.
+- The app owns its storage, service worker and, if accounts arrive, its
+  host-only cookies. The site keeps its own CSP and none of that state.
+- The app may be a SPA; that is fine because it is not an indexable surface.
+  The site stays SSG with a client router for navigation.
+- `search.namecada.com` is not used: it names one action and would age badly.
+  A separate brand domain is also out; it starts from zero and splits the
+  brand.
+
+The home checker is part of the site, not a second app: it is the zero-friction
+entry point and hands off to the app for the complete report.
 
 ## Development
 

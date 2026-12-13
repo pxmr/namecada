@@ -4,6 +4,10 @@ Guidance for agents working in this repo. See `docs/architecture.md` for
 architecture and `docs/sources.md` for the source catalogue; this file covers
 commands and conventions.
 
+The public product has two hosts: `namecada.com` is the indexable site and
+`app.namecada.com` is the web app. They are separate deployables in one
+repository; see `docs/architecture.md#hosts`.
+
 ## Layout
 
 - `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte app. A thin client of the
