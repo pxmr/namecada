@@ -1,8 +1,6 @@
 // One function per page. Each returns a full document description: the head
 // meta plus the `main` markup; the layout adds the chrome.
 
-import { readFileSync } from 'node:fs';
-
 import { REPO } from './data.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
@@ -222,11 +220,12 @@ export function legal() {
 		${esc(LEGAL.hostPhone)}
 	</p>
 
-	<h2>Content and license</h2>
+	<h2>License and content</h2>
 	<p>
-		Namecada is free software, licensed under MIT or Apache-2.0, at your option. The full
-		texts are on the <a href="/license/">license page</a>; the source is at
-		<a href="${REPO}">${REPO.replace('https://', '')}</a>.
+		Namecada is free software, licensed under
+		<a href="${REPO}/blob/main/LICENSE-MIT">MIT</a> or
+		<a href="${REPO}/blob/main/LICENSE-APACHE">Apache-2.0</a>, at your option. The source
+		is at <a href="${REPO}">${REPO.replace('https://', '')}</a>.
 	</p>
 	<p>
 		The site's text and design are © 2026 ${esc(LEGAL.copyright)}. The names, logos and
@@ -241,37 +240,6 @@ export function legal() {
 	</p>
 </main>`
 	};
-}
-
-export function license() {
-	return {
-		path: '/license/',
-		title: 'License | Namecada',
-		description: 'Namecada is free software under MIT or Apache-2.0, at your option.',
-		main: `<main class="prose">
-	<h1>License</h1>
-	<p class="lede">
-		Namecada is free software. You may use it under the MIT license or the Apache License
-		2.0, at your option. The release binaries carry the same terms; if a copy is missing,
-		ask.
-	</p>
-
-	<h2>MIT</h2>
-	<pre>${esc(readLicense('LICENSE-MIT'))}</pre>
-
-	<h2>Apache License 2.0</h2>
-	<pre>${esc(readLicense('LICENSE-APACHE'))}</pre>
-</main>`
-	};
-}
-
-// readLicense keeps the page in step with the repository's license files.
-function readLicense(name) {
-	try {
-		return readFileSync(new URL(`../../../${name}`, import.meta.url), 'utf8').trim();
-	} catch {
-		return `See ${REPO}/blob/main/${name}.`;
-	}
 }
 
 export function notFound() {

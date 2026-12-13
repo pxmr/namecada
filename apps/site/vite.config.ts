@@ -17,7 +17,6 @@ const PAGES = [
 	'download/index.html',
 	'privacy/index.html',
 	'legal/index.html',
-	'license/index.html',
 	'404.html'
 ];
 
