@@ -164,7 +164,7 @@ row that never answers.
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
 - `apps/site/` — the static site for `namecada.com`: a landing page, one page
-  per surface (mobile, Linux, macOS, Windows, extension, web), a downloads
+  per surface (Android, Linux, macOS, Windows, extension, web), a downloads
   index, an about page, a privacy page and a legal notice, plain HTML/CSS
   bundled by Vite into `dist/`, an nginx image and the compose file for the host
   stack. The footer links every page. Counts come from `fixtures/`; there is no

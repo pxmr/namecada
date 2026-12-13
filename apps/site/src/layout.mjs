@@ -36,7 +36,7 @@ export function header() {
 const FOOTER = `<footer>
 	<a href="/">Home</a>
 	<a href="/download/">Downloads</a>
-	<a href="/mobile/">Mobile</a>
+	<a href="/android/">Android</a>
 	<a href="/linux/">Linux</a>
 	<a href="/macos/">macOS</a>
 	<a href="/windows/">Windows</a>

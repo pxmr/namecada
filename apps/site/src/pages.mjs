@@ -22,7 +22,7 @@ export function home(data) {
 
 	<ul class="platforms" aria-label="Choose a platform">
 		<li>
-			<a href="/mobile/">
+			<a href="/android/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.android}" /></svg>
 				<span>Android</span>
 			</a>
@@ -104,8 +104,8 @@ export function download(data) {
 	</p>
 
 	<div class="products">
-		<a class="product" href="/mobile/">
-			<strong>Mobile</strong>
+		<a class="product" href="/android/">
+			<strong>Android</strong>
 			<span>Android app, all ${data.checked} sources</span>
 		</a>
 		<a class="product" href="/linux/">
@@ -136,10 +136,10 @@ export function download(data) {
 	};
 }
 
-export function mobile(data) {
+export function android(data) {
 	return {
-		path: '/mobile/',
-		title: 'Mobile | Namecada',
+		path: '/android/',
+		title: 'Namecada for Android',
 		description:
 			'Namecada for Android: every check on the phone, no account and no server in between.',
 		main: `<main>
@@ -350,7 +350,7 @@ export function web(data) {
 	<h2>What to use instead</h2>
 	<p>
 		The <a href="/extension/">extension prototype</a> checks the status-only sources from
-		the browser; the <a href="/mobile/">app</a> checks everything.
+		the browser; the <a href="/android/">app</a> checks everything.
 	</p>
 
 	<p class="note">
@@ -539,7 +539,7 @@ export function notFound() {
 	<p class="lede">That page does not exist.</p>
 	<div class="actions">
 		<a class="button" href="/">Home</a>
-		<a class="button secondary" href="/mobile/">Mobile</a>
+		<a class="button secondary" href="/android/">Android</a>
 	</div>
 </main>`
 	};

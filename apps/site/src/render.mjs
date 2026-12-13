@@ -11,7 +11,7 @@ import {
 	legal,
 	linux,
 	macos,
-	mobile,
+	android,
 	notFound,
 	privacy,
 	web,
@@ -21,7 +21,7 @@ import {
 export const STATIC_PATHS = [
 	'/',
 	'/download/',
-	'/mobile/',
+	'/android/',
 	'/linux/',
 	'/macos/',
 	'/windows/',
@@ -36,7 +36,7 @@ export const STATIC_PATHS = [
 const STATIC = {
 	home,
 	download,
-	mobile,
+	android,
 	linux,
 	macos,
 	windows,
