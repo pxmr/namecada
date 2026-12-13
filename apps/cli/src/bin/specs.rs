@@ -30,7 +30,17 @@ fn run() -> Result<(), Box<dyn Error>> {
             })
         })
         .collect();
-    let document = json!({ "specs": specs });
+    let rdap: Vec<_> = namecada_core::adapters::rdap_bases()
+        .iter()
+        .map(|(tld, base)| {
+            json!({
+                "id": format!("domain.{tld}"),
+                "tld": tld,
+                "base": base,
+            })
+        })
+        .collect();
+    let document = json!({ "specs": specs, "rdap": rdap });
     let json = serde_json::to_string_pretty(&document)? + "\n";
     match flags.value("out") {
         Some(path) => std::fs::write(path, json)?,

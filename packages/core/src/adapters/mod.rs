@@ -10,4 +10,5 @@ mod shared;
 mod spec;
 pub mod status;
 
+pub use domains::rdap_bases;
 pub use spec::{build_custom_provider, custom_specs};

@@ -13,6 +13,14 @@ fn status_specs_fixture_is_current() {
                 "taken": spec.codes.taken,
                 "accept": spec.accept,
             }))
+            .collect::<Vec<_>>(),
+        "rdap": namecada_core::adapters::rdap_bases()
+            .iter()
+            .map(|(tld, base)| serde_json::json!({
+                "id": format!("domain.{tld}"),
+                "tld": tld,
+                "base": base,
+            }))
             .collect::<Vec<_>>()
     });
 

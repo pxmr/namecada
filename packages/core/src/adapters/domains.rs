@@ -58,6 +58,12 @@ pub(crate) const RDAP_BASES: &[(&str, &str)] = &[
     ("us", "https://rdap.nic.us/"),
 ];
 
+/// rdap_bases exposes the table to the dev tools that generate the browser
+/// checker; providers keep using `rdap_base`.
+pub fn rdap_bases() -> &'static [(&'static str, &'static str)] {
+    RDAP_BASES
+}
+
 pub(crate) fn rdap_base(tld: &str) -> Option<&'static str> {
     RDAP_BASES
         .iter()

@@ -1,4 +1,111 @@
 {
+  "rdap": [
+    {
+      "base": "https://rdap.verisign.com/com/v1/",
+      "id": "domain.com",
+      "tld": "com"
+    },
+    {
+      "base": "https://rdap.verisign.com/net/v1/",
+      "id": "domain.net",
+      "tld": "net"
+    },
+    {
+      "base": "https://rdap.publicinterestregistry.org/rdap/",
+      "id": "domain.org",
+      "tld": "org"
+    },
+    {
+      "base": "https://pubapi.registry.google/rdap/",
+      "id": "domain.dev",
+      "tld": "dev"
+    },
+    {
+      "base": "https://pubapi.registry.google/rdap/",
+      "id": "domain.app",
+      "tld": "app"
+    },
+    {
+      "base": "https://rdap.identitydigital.services/rdap/",
+      "id": "domain.io",
+      "tld": "io"
+    },
+    {
+      "base": "https://rdap.identitydigital.services/rdap/",
+      "id": "domain.ai",
+      "tld": "ai"
+    },
+    {
+      "base": "https://rdap.identitydigital.services/rdap/",
+      "id": "domain.me",
+      "tld": "me"
+    },
+    {
+      "base": "https://rdap.centralnic.com/xyz/",
+      "id": "domain.xyz",
+      "tld": "xyz"
+    },
+    {
+      "base": "https://rdap.identitydigital.services/rdap/",
+      "id": "domain.info",
+      "tld": "info"
+    },
+    {
+      "base": "https://rdap.nic.tv/",
+      "id": "domain.tv",
+      "tld": "tv"
+    },
+    {
+      "base": "https://rdap.nic.club/",
+      "id": "domain.club",
+      "tld": "club"
+    },
+    {
+      "base": "https://rdap.radix.host/rdap/",
+      "id": "domain.online",
+      "tld": "online"
+    },
+    {
+      "base": "https://rdap.radix.host/rdap/",
+      "id": "domain.site",
+      "tld": "site"
+    },
+    {
+      "base": "https://rdap.radix.host/rdap/",
+      "id": "domain.store",
+      "tld": "store"
+    },
+    {
+      "base": "https://rdap.radix.host/rdap/",
+      "id": "domain.tech",
+      "tld": "tech"
+    },
+    {
+      "base": "https://rdap.nominet.uk/uk/",
+      "id": "domain.uk",
+      "tld": "uk"
+    },
+    {
+      "base": "https://rdap.ca.fury.ca/rdap/",
+      "id": "domain.ca",
+      "tld": "ca"
+    },
+    {
+      "base": "https://rdap.cctld.au/rdap/",
+      "id": "domain.au",
+      "tld": "au"
+    },
+    {
+      "base": "https://rdap.nic.fr/",
+      "id": "domain.fr",
+      "tld": "fr"
+    },
+    {
+      "base": "https://rdap.nic.us/",
+      "id": "domain.us",
+      "tld": "us"
+    }
+  ],
   "specs": [
     {
       "accept": "application/json",
