@@ -14,22 +14,11 @@ export function home(data) {
 			'Check one name across domains, package registries and handles. Every source, its request and the rule behind its verdict are documented.',
 		main: `<main class="home">
 	<h1>Check a name across the open web.</h1>
-	<p class="lede">One name, every source. Checked in a single pass.</p>
-
-	<ul class="benefits">
-		<li>
-			<strong>${data.checked} sources</strong>
-			<span>Domains, package registries and handles, in one pass.</span>
-		</li>
-		<li>
-			<strong>On your device</strong>
-			<span>No account, no server, no tracking.</span>
-		</li>
-		<li>
-			<strong>Open source</strong>
-			<span>MIT or Apache-2.0; every rule is public.</span>
-		</li>
-	</ul>
+	<p class="lede">
+		Check one name across ${data.checked} sources — domains, package registries and
+		handles — in one pass on your device. No account, no server, no tracking. Open
+		source, for Android, Linux, macOS, Windows and Chrome.
+	</p>
 
 	<form id="web-check" class="web-check">
 		<label class="sr-only" for="web-name">Name to check</label>
