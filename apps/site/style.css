@@ -95,6 +95,26 @@ h2 {
 	text-wrap: pretty;
 }
 
+/* The home hero is centered; the prose pages and the cards stay left-aligned. */
+main.home {
+	text-align: center;
+}
+
+main.home .lede,
+main.home .note {
+	margin-inline: auto;
+	max-width: 38rem;
+}
+
+main.home .actions,
+main.home .platforms {
+	justify-content: center;
+}
+
+main.home .points {
+	text-align: left;
+}
+
 .actions {
 	display: flex;
 	flex-wrap: wrap;

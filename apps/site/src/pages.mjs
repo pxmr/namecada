@@ -12,7 +12,7 @@ export function home(data) {
 		title: 'Namecada | Check a name across the open web',
 		description:
 			'Check one name across domains, package registries and handles. Every source, its request and the rule behind its verdict are documented.',
-		main: `<main>
+		main: `<main class="home">
 	<h1>Check a name across the open web.</h1>
 	<p class="lede">
 		Domains, package registries and handles, checked in one pass by a single engine that
