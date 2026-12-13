@@ -11,6 +11,21 @@ export const SITE = {
 	name: 'Namecada'
 };
 
+export const REPO = 'https://github.com/pxmr/namecada';
+
+// release is filled by the build plugin before any page renders; its fallback
+// points at the release page so a failed lookup still links somewhere useful.
+let release = {
+	version: null,
+	page: `${REPO}/releases/latest`,
+	universal: `${REPO}/releases/latest`,
+	arm64: `${REPO}/releases/latest`
+};
+
+export function setRelease(resolved) {
+	if (resolved) release = resolved;
+}
+
 function readJson(name) {
 	return JSON.parse(readFileSync(new URL(name, FIXTURES), 'utf8'));
 }
@@ -30,6 +45,7 @@ export function load() {
 		total: rows.length,
 		checked: count((row) => row.checked),
 		keyed: count((row) => !row.checked && row.keyed),
-		missing: count((row) => !row.checked && !row.keyed)
+		missing: count((row) => !row.checked && !row.keyed),
+		release
 	};
 }

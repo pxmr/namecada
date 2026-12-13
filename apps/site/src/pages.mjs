@@ -1,9 +1,7 @@
 // One function per page. Each returns a full document description: the head
 // meta plus the `main` markup; the layout adds the chrome.
 
-const REPO = 'https://github.com/pxmr/namecada';
-const RELEASES = `${REPO}/releases`;
-const LATEST = `${RELEASES}/latest`;
+import { REPO } from './data.mjs';
 
 export function home(data) {
 	return {
@@ -20,13 +18,14 @@ export function home(data) {
 	</p>
 
 	<div class="actions">
-		<a class="button" href="${LATEST}">Download for Android</a>
+		<a class="button" href="${data.release.universal}">Download for Android</a>
 		<a class="button secondary" href="/download/">All downloads</a>
 	</div>
 
 	<p class="note">
-		Signed APK: <code>arm64-v8a</code> is the small one, <code>universal</code> runs on any
-		device.
+		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
+		<a href="${data.release.arm64}">arm64</a> is the small one for almost every phone made
+		since 2017.
 	</p>
 	<p class="note">
 		Updates come from the repository itself: add it once in
@@ -78,23 +77,29 @@ export function download(data) {
 
 	<h2>Android</h2>
 	<p>
-		Signed APKs are attached to every release.
-		<a href="${LATEST}">Download the latest</a> and pick one:
+		Signed APKs, direct from the latest release${data.release.version ? ` (v${data.release.version})` : ''}:
 	</p>
 	<ul class="downloads">
-		<li><code>namecada-&lt;version&gt;-arm64-v8a.apk</code> — phones, the small one.</li>
-		<li><code>namecada-&lt;version&gt;-universal.apk</code> — runs on any device.</li>
+		<li><a href="${data.release.universal}">Universal APK</a> — runs on any device, about 24 MB.</li>
+		<li><a href="${data.release.arm64}">arm64 APK</a> — phones since 2017, about 7 MB.</li>
 	</ul>
 	<p class="note">
-		Updates come from the repository: add <a href="${REPO}">pxmr/namecada</a> in
+		Every asset ships with a <code>.sha256</code> file; the
+		<a href="${data.release.page}">release page</a> lists them all. Updates come from the
+		repository: add <a href="${REPO}">pxmr/namecada</a> in
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> and every new tag installs
-		itself. Each asset ships with a <code>.sha256</code> file.
+		itself.
 	</p>
 
 	<h2>Desktop</h2>
 	<p>
-		The desktop shell runs the same registry as the app. There is no installer yet, so
-		build it from source:
+		Desktop builds ship with each release: an <code>.AppImage</code> for Linux, a universal
+		<code>.dmg</code> for macOS and a <code>.exe</code> for Windows, all running the same
+		registry as the app.
+	</p>
+	<p class="note">
+		If the latest release predates the desktop pipeline,
+		<a href="${data.release.page}">check the release</a> or build from source below.
 	</p>
 	<pre><code>npm install
 npm run tauri:build</code></pre>
@@ -141,6 +146,11 @@ export function privacy() {
 		between. Recent names and verdicts stay in local storage, and deleting the app deletes
 		them.
 	</p>
+	<p>
+		The desktop app asks GitHub for a new release when it starts. That request carries no
+		name, verdict or history. The Android app does not check for updates itself; Obtainium
+		reads the release page.
+	</p>
 
 	<h2>This site</h2>
 	<p>
@@ -151,7 +161,9 @@ export function privacy() {
 	<h2>Downloads</h2>
 	<p>
 		Releases are served by GitHub, so downloading one follows GitHub's own privacy policy.
-		The source is public at <a href="${REPO}">${REPO.replace('https://', '')}</a>.
+		The download URLs are resolved when this site is built; the page itself makes no request
+		to GitHub until you click a link. The source is public at
+		<a href="${REPO}">${REPO.replace('https://', '')}</a>.
 	</p>
 </main>`
 	};

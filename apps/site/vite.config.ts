@@ -5,14 +5,33 @@ import { defineConfig, type Plugin } from 'vite';
 
 // @ts-expect-error -- the generator is plain ESM without type declarations.
 import { pageBody, pageForFile, pageHead, robots, sitemap } from './src/render.mjs';
+// @ts-expect-error -- see above.
+import { setRelease } from './src/data.mjs';
+// @ts-expect-error -- see above.
+import { resolveRelease } from './src/release.mjs';
 
 const PAGES = ['index.html', 'download/index.html', 'privacy/index.html', '404.html'];
+
+let releaseResolved = false;
+
+// The direct APK links are baked in: the latest tag is looked up once, before
+// the first page renders, and a failure leaves the release-page fallback.
+async function ensureRelease() {
+	if (releaseResolved) return;
+	releaseResolved = true;
+	// @ts-expect-error -- see above.
+	setRelease(await resolveRelease());
+}
 
 // The site is generated from the source inventory: Vite supplies the
 // stylesheet and the build, the plugin supplies every page.
 function site(): Plugin {
 	return {
 		name: 'namecada-site',
+
+		async buildStart() {
+			await ensureRelease();
+		},
 
 		transformIndexHtml: {
 			order: 'pre',
