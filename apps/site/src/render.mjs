@@ -6,6 +6,7 @@ import { body, head } from './layout.mjs';
 import {
 	about,
 	desktop,
+	download,
 	extension,
 	home,
 	legal,
@@ -17,6 +18,7 @@ import {
 
 export const STATIC_PATHS = [
 	'/',
+	'/download/',
 	'/mobile/',
 	'/desktop/',
 	'/extension/',
@@ -29,6 +31,7 @@ export const STATIC_PATHS = [
 
 const STATIC = {
 	home,
+	download,
 	mobile,
 	desktop,
 	extension,

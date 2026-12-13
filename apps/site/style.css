@@ -194,6 +194,10 @@ pre {
 	border-color: var(--primary);
 }
 
+.products .product {
+	text-decoration: none;
+}
+
 .product strong {
 	display: block;
 	font-weight: 600;

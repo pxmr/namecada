@@ -14,6 +14,7 @@ import { resolveRelease } from './src/release.mjs';
 
 const PAGES = [
 	'index.html',
+	'download/index.html',
 	'mobile/index.html',
 	'desktop/index.html',
 	'extension/index.html',

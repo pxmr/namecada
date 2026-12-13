@@ -20,10 +20,10 @@ commands and conventions.
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
 - `apps/site/` — the static site served at `namecada.com`: a landing page, one
-  page per surface (mobile, desktop, extension, web), an about page, a privacy
-  page and a legal notice, plain HTML/CSS bundled by Vite, plus its nginx
-  config, image and the compose file for the host stack. The counts are
-  generated at build time from `fixtures/`; `npm run inventory` and
+  page per surface (mobile, desktop, extension, web), a downloads index, an
+  about page, a privacy page and a legal notice, plain HTML/CSS bundled by Vite,
+  plus its nginx config, image and the compose file for the host stack. The
+  counts are generated at build time from `fixtures/`; `npm run inventory` and
   `npm run specs` refresh the generated files and a core test fails on drift.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No

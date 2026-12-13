@@ -21,33 +21,13 @@ export function home(data) {
 
 	<div class="actions">
 		<a class="button" href="${data.release.universal}">Download for Android</a>
-		<a class="button secondary" href="#platforms">See all downloads</a>
+		<a class="button secondary" href="/download/">See all downloads</a>
 	</div>
 	<p class="note">
 		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
 		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
 	</p>
-
-	<h2 id="platforms">All downloads</h2>
-	<div class="products">
-		<a class="product" href="/mobile/">
-			<strong>Mobile</strong>
-			<span>Android app, all ${data.checked} sources</span>
-		</a>
-		<a class="product" href="/desktop/">
-			<strong>Desktop</strong>
-			<span>Linux, macOS and Windows</span>
-		</a>
-		<a class="product" href="/extension/">
-			<strong>Extension</strong>
-			<span>${data.status} sources in the browser, prototype</span>
-		</a>
-		<a class="product" href="/web/">
-			<strong>Web</strong>
-			<span>What a page can check, and what it cannot</span>
-		</a>
-	</div>
 
 	<ul class="points">
 		<li>
@@ -68,6 +48,46 @@ export function home(data) {
 		${data.total - data.checked} sources are not checked yet (${data.missing} without a
 		keyless signal, ${data.keyed} keyed), and a verdict is a snapshot, not a promise.
 		<a href="/about/">What a verdict means</a>.
+	</p>
+</main>`
+	};
+}
+
+export function download(data) {
+	return {
+		path: '/download/',
+		title: 'Downloads | Namecada',
+		description: 'Every Namecada surface: Android, desktop, the browser extension and the web.',
+		main: `<main>
+	<h1>Downloads</h1>
+	<p class="lede">
+		One engine across four surfaces. The app is the only complete checker; the extension
+		covers the status-only sources; the web page checks nothing.
+	</p>
+
+	<div class="products">
+		<a class="product" href="/mobile/">
+			<strong>Mobile</strong>
+			<span>Android app, all ${data.checked} sources</span>
+		</a>
+		<a class="product" href="/desktop/">
+			<strong>Desktop</strong>
+			<span>Linux, macOS and Windows</span>
+		</a>
+		<a class="product" href="/extension/">
+			<strong>Extension</strong>
+			<span>${data.status} sources in the browser, prototype</span>
+		</a>
+		<a class="product" href="/web/">
+			<strong>Web</strong>
+			<span>What a page can check, and what it cannot</span>
+		</a>
+	</div>
+
+	<p class="note">
+		Android APKs: <a href="${data.release.universal}">universal</a> or
+		<a href="${data.release.arm64}">arm64</a>, direct from the latest release. Desktop
+		installers are attached to each release. The extension is not published yet.
 	</p>
 </main>`
 	};
