@@ -25,6 +25,10 @@ path = "src/bin/inventory.rs"
 name = "cors"
 path = "src/bin/cors.rs"
 
+[[bin]]
+name = "specs"
+path = "src/bin/specs.rs"
+
 [dependencies]
 namecada-core = { path = "../../packages/core" }
 serde = { version = "1", features = ["derive"] }

@@ -1,0 +1,40 @@
+//! specs prints the status-only provider table as JSON.
+//!
+//! The browser extension executes this data generically (`fetch`, then the
+//! code map), so it needs the table, not a second implementation of the rules.
+//! A core test keeps `fixtures/status-specs.json` current with the code.
+
+use std::error::Error;
+
+use namecada::{run_or_exit, Flags};
+use namecada_core::status_specs;
+use serde_json::json;
+
+fn main() {
+    run_or_exit(run());
+}
+
+fn run() -> Result<(), Box<dyn Error>> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let flags = Flags::parse(&args, &[("out", true)])?;
+
+    let specs: Vec<_> = status_specs()
+        .iter()
+        .map(|spec| {
+            json!({
+                "id": spec.id,
+                "request": spec.request,
+                "available": spec.codes.available,
+                "taken": spec.codes.taken,
+                "accept": spec.accept,
+            })
+        })
+        .collect();
+    let document = json!({ "specs": specs });
+    let json = serde_json::to_string_pretty(&document)? + "\n";
+    match flags.value("out") {
+        Some(path) => std::fs::write(path, json)?,
+        None => print!("{json}"),
+    }
+    Ok(())
+}

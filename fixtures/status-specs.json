@@ -1,0 +1,4972 @@
+{
+  "specs": [
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "npm",
+      "request": "https://registry.npmjs.org/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pypi",
+      "request": "https://pypi.org/pypi/%s/json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "crates",
+      "request": "https://crates.io/api/v1/crates/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "nuget",
+      "request": "https://api.nuget.org/v3-flatcontainer/%s/index.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "rubygems",
+      "request": "https://rubygems.org/api/v1/gems/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hex",
+      "request": "https://hex.pm/api/packages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hex-user",
+      "request": "https://hex.pm/api/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pub",
+      "request": "https://pub.dev/api/packages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "homebrew",
+      "request": "https://formulae.brew.sh/api/formula/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hackage",
+      "request": "https://hackage.haskell.org/package/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "clojars",
+      "request": "https://clojars.org/api/artifacts/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "chocolatey",
+      "request": "https://community.chocolatey.org/packages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "aur",
+      "request": "https://aur.archlinux.org/packages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "cocoapods",
+      "request": "https://cocoapods.org/pods/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "cpan",
+      "request": "https://fastapi.metacpan.org/v1/module/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lobsters",
+      "request": "https://lobste.rs/~%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "blogger",
+      "request": "https://%s.blogspot.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "flickr",
+      "request": "https://www.flickr.com/people/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "stackblitz",
+      "request": "https://stackblitz.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "slack",
+      "request": "https://%s.slack.com/",
+      "taken": [
+        200,
+        403
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "chef-supermarket",
+      "request": "https://supermarket.chef.io/api/v1/cookbooks/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "sourceforge",
+      "request": "https://sourceforge.net/projects/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "liberapay",
+      "request": "https://liberapay.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "minecraft",
+      "request": "https://api.mojang.com/users/profiles/minecraft/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "firefox",
+      "request": "https://addons.mozilla.org/api/v5/addons/addon/%s/",
+      "taken": [
+        200,
+        401
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "jsr",
+      "request": "https://jsr.io/api/scopes/%s",
+      "taken": [
+        200,
+        400
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "openvsx",
+      "request": "https://open-vsx.org/api/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hackernoon",
+      "request": "https://hackernoon.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "paragraph",
+      "request": "https://paragraph.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "*/*",
+      "available": [
+        200
+      ],
+      "id": "github",
+      "request": "https://github.com/signup_check_new/username?value=%s",
+      "taken": [
+        422
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "bitbucket",
+      "request": "https://api.bitbucket.org/2.0/workspaces/%s",
+      "taken": [
+        200,
+        403
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "farcaster",
+      "request": "https://fnames.farcaster.xyz/transfers/current?name=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lichess",
+      "request": "https://lichess.org/api/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "chesscom",
+      "request": "https://api.chess.com/pub/player/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "huggingface",
+      "request": "https://huggingface.co/api/users/%s/overview",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "dailymotion",
+      "request": "https://api.dailymotion.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "mixcloud",
+      "request": "https://api.mixcloud.com/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "soundcloud",
+      "request": "https://soundcloud.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mastodon",
+      "request": "https://mastodon.social/@%s",
+      "taken": [
+        200,
+        410
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "youtube",
+      "request": "https://www.youtube.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "kaggle",
+      "request": "https://www.kaggle.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "skills",
+      "request": "https://www.skills.sh/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "behance",
+      "request": "https://www.behance.net/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "replicate",
+      "request": "https://replicate.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "x",
+      "request": "https://x.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "opensea",
+      "request": "https://opensea.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "snapchat",
+      "request": "https://www.snapchat.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "strava",
+      "request": "https://www.strava.com/athletes/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "swift-package-index",
+      "request": "https://swiftpackageindex.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lemmy",
+      "request": "https://lemmy.world/api/v3/user?username=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "vercel",
+      "request": "https://%s.vercel.app/",
+      "taken": [
+        200,
+        401,
+        302
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "netlify",
+      "request": "https://%s.netlify.app/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "surge",
+      "request": "https://%s.surge.sh/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "firebase",
+      "request": "https://%s.web.app/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "neocities",
+      "request": "https://%s.neocities.org/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "render",
+      "request": "https://%s.onrender.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "railway",
+      "request": "https://%s.up.railway.app/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "heroku",
+      "request": "https://%s.herokuapp.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "readthedocs",
+      "request": "https://%s.readthedocs.io/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "gumroad",
+      "request": "https://%s.gumroad.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "substack",
+      "request": "https://%s.substack.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "shopify",
+      "request": "https://%s.myshopify.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "weebly",
+      "request": "https://%s.weebly.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "framer",
+      "request": "https://%s.framer.ai/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "9gag",
+      "request": "https://9gag.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "about-me",
+      "request": "https://about.me/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "clubhouse",
+      "request": "https://clubhouse.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "codewars",
+      "request": "https://codewars.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "gravatar",
+      "request": "https://gravatar.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "launchpad",
+      "request": "https://launchpad.net/~%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lichess-team",
+      "request": "https://lichess.org/team/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "angellist",
+      "request": "https://angel.co/company/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "buttondown",
+      "request": "https://buttondown.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "built-in",
+      "request": "https://builtin.com/company/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "disqus",
+      "request": "https://disqus.com/by/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "donorbox",
+      "request": "https://donorbox.org/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "douyu",
+      "request": "https://douyu.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "drupal-org-modules",
+      "request": "https://drupal.org/project/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "experts-exchange",
+      "request": "https://experts-exchange.com/members/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "gab",
+      "request": "https://gab.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "gitea",
+      "request": "https://gitea.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "gitee",
+      "request": "https://gitee.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "gog",
+      "request": "https://gog.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "goodreads",
+      "request": "https://goodreads.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "house-mixes",
+      "request": "https://house-mixes.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hype-machine",
+      "request": "https://hypem.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "indie-hackers",
+      "request": "https://indiehackers.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "kick",
+      "request": "https://kick.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "komoot",
+      "request": "https://komoot.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "kongregate",
+      "request": "https://kongregate.com/accounts/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "libib",
+      "request": "https://libib.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "linkedin-company",
+      "request": "https://linkedin.com/company/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "loops",
+      "request": "https://loops.video/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "lyricstranslate",
+      "request": "https://lyricstranslate.com/en/translator/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mixlr",
+      "request": "https://mixlr.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "moj",
+      "request": "https://mojapp.in/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "musicbrainz",
+      "request": "https://musicbrainz.org/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "musixmatch",
+      "request": "https://musixmatch.com/artist/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mydramalist",
+      "request": "https://mydramalist.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "naver-blog",
+      "request": "https://blog.naver.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "nuget-profiles",
+      "request": "https://nuget.org/profiles/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "open-library",
+      "request": "https://openlibrary.org/people/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "owler",
+      "request": "https://owler.com/company/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pillowfort",
+      "request": "https://pillowfort.social/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pixelfed",
+      "request": "https://pixelfed.social/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "playcode",
+      "request": "https://playcode.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "poshmark",
+      "request": "https://poshmark.com/closet/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "racket-packages",
+      "request": "https://pkgs.racket-lang.org/package/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "reverbnation",
+      "request": "https://reverbnation.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "rubygems-profiles",
+      "request": "https://rubygems.org/profiles/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "skool",
+      "request": "https://skool.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "slashdot",
+      "request": "https://slashdot.org/~%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "spotify",
+      "request": "https://open.spotify.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "stats-fm",
+      "request": "https://stats.fm/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "steemit",
+      "request": "https://steemit.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "streamlabs",
+      "request": "https://streamlabs.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "superrare",
+      "request": "https://superrare.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tildes",
+      "request": "https://tildes.net/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tipeee",
+      "request": "https://tipeee.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "v2ex",
+      "request": "https://v2ex.com/member/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "visual-studio-marketplace",
+      "request": "https://marketplace.visualstudio.com/publishers/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wattpad",
+      "request": "https://wattpad.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wellfound",
+      "request": "https://wellfound.com/company/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "whatnot",
+      "request": "https://whatnot.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "whop",
+      "request": "https://whop.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "write-as",
+      "request": "https://write.as/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "docker-hub",
+      "request": "https://hub.docker.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "npm-orgs",
+      "request": "https://registry.npmjs.org/-/org/%s/user",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pypi-orgs",
+      "request": "https://pypi.org/org/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "artstation",
+      "request": "https://www.artstation.com/api/v2/user_profiles/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "atcoder",
+      "request": "https://atcoder.jp/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "bugcrowd",
+      "request": "https://bugcrowd.com/profile-service/v1/profiles/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "carrd",
+      "request": "https://%s.carrd.co",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "crowdin",
+      "request": "https://crowdin.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "freesound",
+      "request": "https://freesound.org/people/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hackerrank",
+      "request": "https://www.hackerrank.com/rest/contests/master/hackers/%s/profile",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "itchio",
+      "request": "https://itch.io/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "linktree",
+      "request": "https://linktr.ee/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "monkeytype",
+      "request": "https://api.monkeytype.com/users/%s/profile",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "myanimelist",
+      "request": "https://myanimelist.net/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "osu",
+      "request": "https://osu.ppy.sh/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pastebin",
+      "request": "https://pastebin.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "tradingview",
+      "request": "https://www.tradingview.com/u/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "trello",
+      "request": "https://trello.com/1/Members/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "venmo",
+      "request": "https://venmo.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "vimeo",
+      "request": "https://vimeo.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "wakatime",
+      "request": "https://wakatime.com/api/v1/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "35photo",
+      "request": "https://35photo.pro/@%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "7dach",
+      "request": "https://7dach.ru/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "addons-wago-io",
+      "request": "https://addons.wago.io/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "airbit",
+      "request": "https://airbit.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "alik",
+      "request": "https://www.alik.cz/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "americanthinker",
+      "request": "https://www.americanthinker.com/author/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "aparat",
+      "request": "https://www.aparat.com/api/fa/v1/user/user/information/username/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "arduino-forum",
+      "request": "https://forum.arduino.cc/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "artbreeder",
+      "request": "https://www.artbreeder.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "asciinema",
+      "request": "https://asciinema.org/~%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "audiojungle",
+      "request": "https://audiojungle.net/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bandlab",
+      "request": "https://www.bandlab.com/api/v1.3/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "bezuzyteczna",
+      "request": "https://bezuzyteczna.pl/uzytkownicy/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bimpos",
+      "request": "https://ask.bimpos.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bio-site",
+      "request": "https://bio.site/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "biohacking",
+      "request": "https://forum.dangerousthings.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "blipfoto",
+      "request": "https://www.blipfoto.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "blitz-tactics",
+      "request": "https://blitztactics.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "boosty",
+      "request": "https://api.boosty.to/v1/blog/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bunpro",
+      "request": "https://community.bunpro.jp/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "buzzfeed",
+      "request": "https://www.buzzfeed.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "caddy-community",
+      "request": "https://caddy.community/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "calendy",
+      "request": "https://calendly.com/api/booking/profiles/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "car-talk-community",
+      "request": "https://community.cartalk.com/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "carbonmade",
+      "request": "https://%s.carbonmade.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "career-habr",
+      "request": "https://career.habr.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cfx-re",
+      "request": "https://forum.cfx.re/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "championat",
+      "request": "https://www.championat.com/user/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "chatujme-cz",
+      "request": "https://profil.chatujme.cz/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "choice-community",
+      "request": "https://choice.community/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "choko-link",
+      "request": "https://choko.link/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cnet",
+      "request": "https://www.cnet.com/profiles/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "coda",
+      "request": "https://coda.io/@%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        400
+      ],
+      "id": "codeforces",
+      "request": "https://codeforces.com/api/user.info?handles=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "codementor",
+      "request": "https://www.codementor.io/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "commudle",
+      "request": "https://json.commudle.com/api/v2/users?username=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "coub",
+      "request": "https://coub.com/api/v2/channels/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "credly",
+      "request": "https://www.credly.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cropty",
+      "request": "https://api.cropty.io/v1/auth/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "cryptomator-forum",
+      "request": "https://community.cryptomator.org/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cytoid",
+      "request": "https://cytoid.io/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "daily-kos",
+      "request": "https://www.dailykos.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "dcinside",
+      "request": "https://gallog.dcinside.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "destream",
+      "request": "https://api.destream.net/siteapi/v2/live/details/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        400
+      ],
+      "id": "devrant",
+      "request": "https://devrant.com/api/get-user-id?app=3&username=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "diablo",
+      "request": "https://diablo2.io/member/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "dibiz",
+      "request": "https://www.dibiz.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "discourse",
+      "request": "https://meta.discourse.org/u/%s/summary.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "discuss-elastic-co",
+      "request": "https://discuss.elastic.co/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "dojoverse",
+      "request": "https://dojoverse.com/members/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "donatello",
+      "request": "https://donatello.to/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "etoro",
+      "request": "https://www.etoro.com/api/logininfo/v1.1/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "fixya",
+      "request": "https://www.fixya.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "flipboard",
+      "request": "https://flipboard.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "flowcode",
+      "request": "https://www.flow.page/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "football",
+      "request": "https://www.rusfootball.info/user/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "freecodecamp",
+      "request": "https://api.freecodecamp.org/users/get-public-profile?username=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "freelance-ru",
+      "request": "https://freelance.ru/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "freelance-ua",
+      "request": "https://freelance.ua/user/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "game-jolt",
+      "request": "https://gamejolt.com/site-api/web/profile/@%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "geocaching",
+      "request": "https://www.geocaching.com/p/?u=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "gradle",
+      "request": "https://plugins.gradle.org/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "habtium",
+      "request": "https://habtium.es/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hackaday-io",
+      "request": "https://hackaday.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hackmd",
+      "request": "https://hackmd.io/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hackster",
+      "request": "https://www.hackster.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hihello",
+      "request": "https://www.hihello.com/author/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hoo-be",
+      "request": "https://hoo.be/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "houzz",
+      "request": "https://www.houzz.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "icons8-community",
+      "request": "https://community.icons8.com/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "icq-chat",
+      "request": "https://icq.icqchat.co/members/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ilgm-growers-forum",
+      "request": "https://ilgmforum.com/u/%s/summary.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "imageshack",
+      "request": "https://imageshack.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "inaturalist",
+      "request": "https://api.inaturalist.org/v1/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "instructables",
+      "request": "https://www.instructables.com/json-api/showAuthorExists?screenName=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "intigriti",
+      "request": "https://app.intigriti.com/api/user/public/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ionic-forum",
+      "request": "https://forum.ionicframework.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "issuu",
+      "request": "https://issuu.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "joplin-forum",
+      "request": "https://discourse.joplinapp.org/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "jupyter-community-forum",
+      "request": "https://discourse.jupyter.org/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "komi",
+      "request": "https://api.komi.io/api/talent/usernames/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "laracast",
+      "request": "https://laracasts.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "leasehackr",
+      "request": "https://forum.leasehackr.com/u/%s/summary/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lesswrong",
+      "request": "https://www.lesswrong.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "linux-org-ru",
+      "request": "https://www.linux.org.ru/people/%s/profile",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "livejournal",
+      "request": "https://%s.livejournal.com",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lottiefiles",
+      "request": "https://lottiefiles.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "magnific",
+      "request": "https://www.magnific.com/app/api/community/creator-info-by-name?creator_name=%s&lang=en_US",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "martech",
+      "request": "https://martech.org/author/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "max",
+      "request": "https://max.ru/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mintme",
+      "request": "https://www.mintme.com/token/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mssg-me",
+      "request": "https://%s.mssg.me/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mylot",
+      "request": "https://www.mylot.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "myspace",
+      "request": "https://myspace.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "n8n-community",
+      "request": "https://community.n8n.io/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "needrom",
+      "request": "https://www.needrom.com/author/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "nicommunityforum",
+      "request": "https://community.native-instruments.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        400
+      ],
+      "id": "nifty-gateway",
+      "request": "https://api.niftygateway.com/user/profile-and-offchain-nifties-by-url/?profile_url=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "nightbot",
+      "request": "https://api.nightbot.tv/1/channels/t/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "nih-buat-jajan",
+      "request": "https://www.nihbuatjajan.com/manifest/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "note",
+      "request": "https://note.com/api/v2/creators/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "nothing-community",
+      "request": "https://nothing.community/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "oglaszamy24h-pl",
+      "request": "https://oglaszamy24h.pl/profil,%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ok-ru",
+      "request": "https://ok.ru/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "omg-lol",
+      "request": "https://api.omg.lol/address/%s/info",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "opengameart",
+      "request": "https://opengameart.org/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "opensource",
+      "request": "https://opensource.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "openstreetmap",
+      "request": "https://www.openstreetmap.org/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "patronite",
+      "request": "https://patronite.pl/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "planoly",
+      "request": "https://planoly.store/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "platzi",
+      "request": "https://platzi.com/p/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "playstrategy",
+      "request": "https://playstrategy.org/@/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pokec",
+      "request": "https://pokec.azet.sk/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pr0gramm",
+      "request": "https://pr0gramm.com/api/profile/info?name=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pravda-me",
+      "request": "https://pravda.me/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "privacy-guides",
+      "request": "https://discuss.privacyguides.net/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pronouns-page",
+      "request": "https://pronouns.page/api/profile/get/%s?version=2",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pychess",
+      "request": "https://www.pychess.org/@/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "python-org-discussions",
+      "request": "https://discuss.python.org/u/%s/summary",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "rclone-forum",
+      "request": "https://forum.rclone.org/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "refsheet",
+      "request": "https://refsheet.net/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "revolut",
+      "request": "https://revolut.me/api/web-profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "risk-ru",
+      "request": "https://risk.ru/people/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "roberts-space-industries",
+      "request": "https://robertsspaceindustries.com/community-hub/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "seoclerks",
+      "request": "https://www.seoclerks.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "seoforum",
+      "request": "https://seoforum.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "sessionize",
+      "request": "https://sessionize.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "shikimori",
+      "request": "https://shikimori.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "shitpostbot5000",
+      "request": "https://www.shitpostbot.com/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "signal",
+      "request": "https://community.signalusers.org/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "slides",
+      "request": "https://slides.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "smashrun",
+      "request": "https://smashrun.com/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "smugmug",
+      "request": "https://%s.smugmug.com",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "social-bund-de",
+      "request": "https://social.bund.de/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "spacehey",
+      "request": "https://spacehey.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "speaker-deck",
+      "request": "https://speakerdeck.com/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "spells8",
+      "request": "https://forum.spells8.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "spletnik",
+      "request": "https://spletnik.ru/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "status-cafe",
+      "request": "https://status.cafe/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "streamelements",
+      "request": "https://api.streamelements.com/kappa/v2/channels/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "sublimeforum",
+      "request": "https://forum.sublimetext.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "suzuri",
+      "request": "https://suzuri.jp/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "swapd",
+      "request": "https://swapd.co/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tanuki-pl",
+      "request": "https://tanuki.pl/profil/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tenor",
+      "request": "https://tenor.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tetr-io",
+      "request": "https://ch.tetr.io/api/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "theguardian",
+      "request": "https://www.theguardian.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "themeforest",
+      "request": "https://themeforest.net/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tipeeestream",
+      "request": "https://www.tipeeestream.com/v3.0/pages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "traktrain",
+      "request": "https://traktrain.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "trawelling",
+      "request": "https://traewelling.de/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "twitcast",
+      "request": "https://frontendapi.twitcasting.tv/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "twpro",
+      "request": "https://twpro.jp/%s/q-data.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "uwu-ai",
+      "request": "https://%s.uwu.ai/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "uwumarket",
+      "request": "https://uwumarket.us/collections/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "valorant-forums",
+      "request": "https://valorantforums.com/u/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "velog",
+      "request": "https://velog.io/@%s/posts",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "vero",
+      "request": "https://vero.co/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "vibilagare",
+      "request": "https://www.vibilagare.se/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "vivino",
+      "request": "https://api.vivino.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "vlr",
+      "request": "https://www.vlr.gg/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "vsetop",
+      "request": "https://vsetop.org/user/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "warmerise",
+      "request": "https://warmerise.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "webnode",
+      "request": "https://%s.webnode.cz/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wetransfer",
+      "request": "https://wepresent.wetransfer.com/artists/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wimkin-publicprofile",
+      "request": "https://wimkin.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wowhead",
+      "request": "https://www.wowhead.com/user=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "wykop",
+      "request": "https://wykop.pl/ludzie/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "xakep-ru",
+      "request": "https://xakep.ru/author/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "xing",
+      "request": "https://www.xing.com/profile/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "yeswehack",
+      "request": "https://api.yeswehack.com/hunters/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "youpic",
+      "request": "https://youpic.com/photographer/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "zenn",
+      "request": "https://zenn.dev/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "zhihu",
+      "request": "https://api.zhihu.com/books/people/%s/publications?offset=0&limit=5",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "zomato",
+      "request": "https://www.zomato.com/%s/reviews",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "algorand-nfd",
+      "request": "https://api.nf.domains/nfd/%s.algo",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ansible-galaxy",
+      "request": "https://galaxy.ansible.com/api/v3/namespaces/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "artifacthub-org",
+      "request": "https://artifacthub.io/api/v1/orgs/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cran",
+      "request": "https://cran.r-project.org/web/packages/%s/index.html",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ctan",
+      "request": "https://ctan.org/pkg/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "factorio-mods",
+      "request": "https://mods.factorio.com/api/mods/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "grafana-plugins",
+      "request": "https://grafana.com/api/plugins/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "homebrew-cask",
+      "request": "https://formulae.brew.sh/api/cask/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "jenkins-plugins",
+      "request": "https://plugins.jenkins.io/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "luarocks-user",
+      "request": "https://luarocks.org/modules/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "modrinth",
+      "request": "https://api.modrinth.com/v2/project/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "opam",
+      "request": "https://opam.ocaml.org/packages/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "packagecloud",
+      "request": "https://packagecloud.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "packagecontrol",
+      "request": "https://packagecontrol.io/packages/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pecl",
+      "request": "https://pecl.php.net/package/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "puppet-forge",
+      "request": "https://forgeapi.puppet.com/v3/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "quay-org",
+      "request": "https://quay.io/api/v1/organization/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "scoop",
+      "request": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "zenodo-communities",
+      "request": "https://zenodo.org/api/communities/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "zora",
+      "request": "https://zora.co/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bear-blog",
+      "request": "https://%s.bearblog.dev",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bigcartel",
+      "request": "https://%s.bigcartel.com",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bookwyrm",
+      "request": "https://bookwyrm.social/user/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "brunch",
+      "request": "https://brunch.co.kr/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "dnd-beyond",
+      "request": "https://www.dndbeyond.com/members/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "fiverr",
+      "request": "https://www.fiverr.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hatena-profile",
+      "request": "https://profile.hatena.ne.jp/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "inkitt",
+      "request": "https://www.inkitt.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ko-fi",
+      "request": "https://ko-fi.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "kompasiana",
+      "request": "https://www.kompasiana.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "qiita",
+      "request": "https://qiita.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tabnews",
+      "request": "https://www.tabnews.com.br/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tapas",
+      "request": "https://tapas.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cashapp",
+      "request": "https://cash.app/$%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        400
+      ],
+      "id": "geeksforgeeks",
+      "request": "https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "hackadvisor",
+      "request": "https://hackadvisor.io/api/v2/profile/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "imood",
+      "request": "https://www.imood.com/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tistory",
+      "request": "https://%s.tistory.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "baserow-community",
+      "request": "https://community.baserow.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "bitwarden-community",
+      "request": "https://community.bitwarden.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "e-foundation-community",
+      "request": "https://community.e.foundation/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "home-assistant-community",
+      "request": "https://community.home-assistant.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "community-influxdata-com",
+      "request": "https://community.influxdata.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lets-encrypt-community",
+      "request": "https://community.letsencrypt.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "nocodb-community",
+      "request": "https://community.nocodb.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "octoprint-community",
+      "request": "https://community.octoprint.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "openai-community",
+      "request": "https://community.openai.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "openhab-community",
+      "request": "https://community.openhab.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "traefik-community",
+      "request": "https://community.traefik.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "vercel-community",
+      "request": "https://community.vercel.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "kotlin-discussions",
+      "request": "https://discuss.kotlinlang.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "kubernetes-discuss",
+      "request": "https://discuss.kubernetes.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "logseq-forum",
+      "request": "https://discuss.logseq.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pytorch-discuss",
+      "request": "https://discuss.pytorch.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ruby-on-rails-discussions",
+      "request": "https://discuss.rubyonrails.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "celo-forum",
+      "request": "https://forum.celo.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "cosmos-forum",
+      "request": "https://forum.cosmos.network/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "crystal-forum",
+      "request": "https://forum.crystal-lang.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "cursor-forum",
+      "request": "https://forum.cursor.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "elixir-forum",
+      "request": "https://forum.elixirforum.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "endeavouros-forum",
+      "request": "https://forum.endeavouros.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "garuda-linux-forum",
+      "request": "https://forum.garudalinux.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ghost-forum",
+      "request": "https://forum.ghost.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "mattermost-community",
+      "request": "https://forum.mattermost.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "obsidian-forum",
+      "request": "https://forum.obsidian.md/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "openzeppelin-forum",
+      "request": "https://forum.openzeppelin.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "polkadot-forum",
+      "request": "https://forum.polkadot.network/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "rasa-community",
+      "request": "https://forum.rasa.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "solana-forum",
+      "request": "https://forum.solana.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "rust-internals-lang",
+      "request": "https://internals.rust-lang.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "rust-users",
+      "request": "https://users.rust-lang.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ameblo",
+      "request": "https://ameblo.jp/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ghost",
+      "request": "https://%s.ghost.io/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hatena-blog",
+      "request": "https://%s.hatenablog.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "livedoor-blog",
+      "request": "https://%s.livedoor.blog/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "softr",
+      "request": "https://%s.softr.app/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "tumblr",
+      "request": "https://%s.tumblr.com/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "blender-video",
+      "request": "https://video.blender.org/api/v1/accounts/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "lemmy-ml",
+      "request": "https://lemmy.ml/api/v3/user?username=%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "tilvids",
+      "request": "https://tilvids.com/api/v1/accounts/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ton-dns",
+      "request": "https://tonapi.io/v2/dns/%s.ton",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "alire",
+      "request": "https://alire.ada.dev/crates/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bioconductor",
+      "request": "https://bioconductor.org/packages/release/bioc/html/%s.html",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "conan-center",
+      "request": "https://conan.io/center/recipes/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "fedora-rpms",
+      "request": "https://src.fedoraproject.org/rpms/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "gnu-elpa",
+      "request": "https://elpa.gnu.org/packages/%s.html",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "haxe-lib",
+      "request": "https://lib.haxe.org/p/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "hugo-themes",
+      "request": "https://themes.gohugo.io/themes/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "keybase",
+      "request": "https://keybase.io/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "macports",
+      "request": "https://ports.macports.org/api/v1/ports/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "node-red",
+      "request": "https://flows.nodered.org/node/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "nongnu-elpa",
+      "request": "https://elpa.nongnu.org/nongnu/%s.html",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "shopify-apps",
+      "request": "https://apps.shopify.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "stackage",
+      "request": "https://www.stackage.org/package/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "zapier-apps",
+      "request": "https://zapier.com/apps/%s/integrations",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "apollo-graphql-community",
+      "request": "https://community.apollographql.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "plotly-community",
+      "request": "https://community.plotly.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "julia-discourse",
+      "request": "https://discourse.julialang.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "audacity-forum",
+      "request": "https://forum.audacityteam.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "django-forum",
+      "request": "https://forum.djangoproject.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "godot-forum",
+      "request": "https://forum.godotengine.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "golang-bridge-forum",
+      "request": "https://forum.golangbridge.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "qiime-2-forum",
+      "request": "https://forum.qiime2.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "shotcut-forum",
+      "request": "https://forum.shotcut.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "zorin-forum",
+      "request": "https://forum.zorin.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "fast-ai-forums",
+      "request": "https://forums.fast.ai/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "krita-artists",
+      "request": "https://krita-artists.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cargo-site",
+      "request": "https://%s.cargo.site/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "audius",
+      "request": "https://api.audius.co/v1/users/handle/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "bionluk",
+      "request": "https://bionluk.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "blockdit",
+      "request": "https://www.blockdit.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "cnblogs",
+      "request": "https://www.cnblogs.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "douban-people",
+      "request": "https://www.douban.com/people/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "exblog",
+      "request": "https://%s.exblog.jp",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "instamojo",
+      "request": "https://www.instamojo.com/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "kakuyomu",
+      "request": "https://kakuyomu.jp/users/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "mataroa",
+      "request": "https://%s.mataroa.blog",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "pensador",
+      "request": "https://www.pensador.com/autor/%s/",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "postype",
+      "request": "https://www.postype.com/@%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "ruby-china",
+      "request": "https://ruby-china.org/%s",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "text/html",
+      "available": [
+        404
+      ],
+      "id": "teachable",
+      "request": "https://%s.teachable.com",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "perplexity-community",
+      "request": "https://community.perplexity.ai/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "pinecone-community",
+      "request": "https://community.pinecone.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "ultralytics-community",
+      "request": "https://community.ultralytics.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "defold-forum",
+      "request": "https://forum.defold.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "gdevelop-forum",
+      "request": "https://forum.gdevelop.io/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "langchain-forum",
+      "request": "https://forum.langchain.com/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "opencv-forum",
+      "request": "https://forum.opencv.org/u/%s.json",
+      "taken": [
+        200
+      ]
+    },
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "google-ai-developers",
+      "request": "https://discuss.ai.google.dev/u/%s.json",
+      "taken": [
+        200
+      ]
+    }
+  ]
+}
