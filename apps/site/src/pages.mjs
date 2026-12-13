@@ -20,6 +20,40 @@ export function home(data) {
 		sources.
 	</p>
 
+	<form id="web-check" class="web-check">
+		<label class="sr-only" for="web-name">Name to check</label>
+		<input
+			id="web-name"
+			name="name"
+			type="text"
+			placeholder="your name"
+			autocomplete="off"
+			autocapitalize="none"
+			spellcheck="false"
+		/>
+		<button type="submit" class="button">Check</button>
+	</form>
+	<p class="note" id="web-scope">
+		This page checks the sources a browser can read; the app checks the rest.
+	</p>
+
+	<section id="web-report" class="web-report" hidden aria-live="polite">
+		<p id="web-summary" class="web-summary"></p>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Source</th>
+						<th scope="col">Status</th>
+						<th scope="col">Detail</th>
+					</tr>
+				</thead>
+				<tbody id="web-results"></tbody>
+			</table>
+		</div>
+		<p id="web-note" class="note"></p>
+	</section>
+
 	<ul class="platforms" aria-label="Choose a platform">
 		<li>
 			<a href="/android/">
@@ -62,11 +96,6 @@ export function home(data) {
 		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
 	</p>
-	<p class="note">
-		No install? There is no online checker yet;
-		<a href="/web/">see what a page can check</a>.
-	</p>
-
 	<ul class="points">
 		<li>
 			<strong>On your device.</strong> Every check runs locally, so there is no server to log
@@ -99,8 +128,8 @@ export function download(data) {
 		main: `<main>
 	<h1>Downloads</h1>
 	<p class="lede">
-		Install the app on your platform. It is the only complete checker; the extension covers
-		the status-only sources, and there is no online checker yet.
+		Install the app on your platform. It is the only complete checker; the home page checks
+		what a browser can read, and the extension covers the status-only sources.
 	</p>
 
 	<div class="products">
@@ -130,7 +159,7 @@ export function download(data) {
 		Android APKs: <a href="${data.release.universal}">universal</a> or
 		<a href="${data.release.arm64}">arm64</a>, direct from the latest release. Desktop
 		installers are attached to each release. The extension is not published yet.
-		No install? <a href="/web/">See what a page can check</a>.
+		No install? <a href="/">Try the web check</a>.
 	</p>
 </main>`
 	};
@@ -315,8 +344,8 @@ export function extension(data) {
 
 	<h2>Why it exists</h2>
 	<p>
-		A page can read about 110 sources; host permissions lift the CORS limit. The measurement,
-		the build and the limits are in
+		The home page runs the readable subset; host permissions lift the CORS limit for every
+		status source. The build and the limits are in
 		<a href="${REPO}/blob/main/docs/extension.md">docs/extension.md</a>.
 	</p>
 </main>`
@@ -332,15 +361,21 @@ export function web(data) {
 		main: `<main>
 	<h1>Web</h1>
 	<p class="lede">
-		There is no web checker. A page can read about 110 of the ${data.checked}
-		checked sources; the rest need the app or the extension.
+		The home page checks the sources a browser is allowed to read: the status table and the
+		RDAP domain registries that send CORS headers. It is a subset of the app's
+		${data.checked} sources; the rest need the app or the extension.
 	</p>
 
-	<h2>Why</h2>
+	<div class="actions">
+		<a class="button" href="/">Run a check</a>
+		<a class="button secondary" href="/extension/">Extension</a>
+	</div>
+
+	<h2>Why a subset</h2>
 	<p>
 		A page cannot read a cross-origin response without CORS headers, and JavaScript cannot
 		resolve DNS. The wildcard hosts and bot-walled sites are exactly the ones that stay
-		out of reach.
+		out of reach; the exact count is on the home page.
 	</p>
 	<p class="note">
 		The measurement and the reasoning are in
@@ -349,7 +384,7 @@ export function web(data) {
 
 	<h2>What to use instead</h2>
 	<p>
-		The <a href="/extension/">extension prototype</a> checks the status-only sources from
+		The <a href="/extension/">extension prototype</a> checks every status-only source from
 		the browser; the <a href="/android/">app</a> checks everything.
 	</p>
 
@@ -461,8 +496,13 @@ export function privacy() {
 
 	<h2>This site</h2>
 	<p>
-		This site is static. It sets no cookies, loads no analytics, no advertising and no
-		third-party fonts or scripts. The fonts are served from this host.
+		This site is static and sets no cookies, analytics, advertising, third-party fonts or
+		scripts. The fonts are served from this host. Until you run a check, the page makes no
+		third-party request.
+	</p>
+	<p>
+		A web check sends the name directly from your browser to the sources, with no cookies and
+		no referrer. There is no Namecada server in between.
 	</p>
 	<p>
 		The host, ${esc(LEGAL.hostName)}, keeps standard access logs (IP address, user agent,

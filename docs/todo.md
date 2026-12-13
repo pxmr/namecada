@@ -5,10 +5,9 @@ a paragraph belongs in the issue tracker.
 
 ## Surfaces
 
-- **No browser page for now.** `npm run cors` measured 110 of the 520 checked
-  sources as readable from a page (3 more need a preflight, 14 DNS rows need
-  DoH). That is not enough to justify a second engine. The site's checker slot
-  stays empty; re-run the audit if the ceiling could have changed.
+- **Keep the web checker honest.** It runs 99 of 520 (status + RDAP, CORS
+  readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`
+  and re-check the count; do not silently grow the fetch set.
 - **Decide whether to ship the extension prototype.** `apps/extension` checks
   the 451 status-only sources from the generated table, with no server and no
   duplicated rules. Shipping needs scoped host permissions (the prototype asks

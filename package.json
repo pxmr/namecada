@@ -51,6 +51,7 @@
 		"probe": "cargo run -p namecada --bin probe --",
 		"inventory": "cargo run -p namecada --bin inventory -- --out fixtures/inventory.json",
 		"cors": "cargo run -p namecada --bin cors --",
+		"cors:json": "cargo run -p namecada --bin cors -- --json > fixtures/cors.json",
 		"specs": "cargo run -p namecada --bin specs -- --out fixtures/status-specs.json",
 		"extension:build": "npm --prefix apps/extension run build",
 		"capture": "cargo run -p namecada --bin capture",

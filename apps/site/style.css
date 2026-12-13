@@ -161,6 +161,123 @@ main.home .points {
 	color: var(--muted);
 }
 
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.web-check {
+	display: flex;
+	gap: 0.6rem;
+	justify-content: center;
+	margin: 2rem 0 0;
+}
+
+.web-check input {
+	flex: 1 1 18rem;
+	max-width: 24rem;
+	padding: 0.8rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+	background: var(--card);
+	color: inherit;
+	font: inherit;
+}
+
+.web-check input:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.web-check button {
+	font: inherit;
+	cursor: pointer;
+}
+
+.web-check button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.web-report {
+	margin: 1.75rem 0 0;
+	text-align: left;
+}
+
+.web-report[hidden] {
+	display: none;
+}
+
+.web-summary {
+	margin: 0 0 0.75rem;
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+.table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--card);
+}
+
+.web-report table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+}
+
+.web-report th,
+.web-report td {
+	padding: 0.55rem 0.9rem;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--line);
+}
+
+.web-report tr:last-child td {
+	border-bottom: none;
+}
+
+.web-report th {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--muted);
+}
+
+.web-report td a {
+	color: inherit;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.web-report td a:hover {
+	color: var(--primary);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.web-report td:last-child {
+	color: var(--muted);
+}
+
+.web-report .status-available td:nth-child(2) {
+	color: var(--primary);
+}
+
+.web-report .status-unknown td:nth-child(2),
+.web-report .status-invalid td:nth-child(2) {
+	color: var(--muted);
+}
+
 /* Links inherit the surrounding colour; buttons keep their own. Without the
    :not(.button), the hover rule outranks `.button` and paints the primary
    button's label teal on its teal background. */

@@ -34,9 +34,9 @@ about the rest.
 
 | verdict | count |
 | --- | --- |
-| readable from a browser | 110 |
+| readable from a browser | 111 |
 | needs a preflight (not simulated) | 3 |
-| blocked (a hop has no CORS header) | 389 |
+| blocked (a hop has no CORS header) | 388 |
 | transport error | 4 |
 | DNS (readable via DoH) | 14 |
 
@@ -47,13 +47,14 @@ more (GitHub's API sends CORS, the page request it uses today does not), but
 only by duplicating rules per surface. Re-run the command before acting on the
 number.
 
-That is not enough for a web page: a browser tier would be a visibly smaller
-product, and the blocked rows are the app's reason to exist. The extension is
-different. Host permissions bypass CORS, and the status table is data, so one
-generic executor covers every status-only source without restating a rule in
-another language. That is the one browser surface worth having; the prototype
-in `apps/extension` checks 451 of 520, with the custom 56 and the DNS 14 left
-to the app.
+That is enough for a limited web checker, and not for a full one. The home page
+runs the status table and the RDAP domains a browser can read: 99 of the 520
+checked sources (78 status + 21 domains). The blocked rows are the wildcard
+hosts and bot-walled sites the app exists for. The extension is different:
+host permissions bypass CORS, and the status table is data, so one generic
+executor covers every status-only source without restating a rule in another
+language. The prototype in `apps/extension` checks 451 of 520, with the custom
+56 and the DNS 14 left to the app.
 
 ## Requirements, not per-surface source lists
 
@@ -90,7 +91,8 @@ the app, so the same source can legitimately answer differently. Rules:
 ## Order
 
 0. **Measure the ceiling.** Done: `npm run cors` and the table above.
-1. **Web page.** Deferred at 110 of 520. Revisit only if the ceiling moves.
+1. **Web page.** Live on the home page at 99 of 520 (status + RDAP, CORS
+   readable). Re-run `npm run cors` when the ceiling might have moved.
 2. **Extension.** The prototype in `apps/extension` executes the generated
    status table and covers 451 sources. If it ships, the next steps are DoH for
    the DNS rows, the RDAP domains, scoped host permissions, a Firefox manifest
@@ -101,9 +103,8 @@ the app, so the same source can legitimately answer differently. Rules:
    today the app is the only full client and the extension is a separate
    status-only tool.
 
-The site carries the landing, download and privacy pages; its checker slot stays
-empty until the browser tier (or the API) can answer something. A search box
-that errors is worse than no box.
+The site checks the readable subset on the home page, one page per surface, and
+the legal pages. The report names what it cannot check instead of hiding it.
 
 The app stays the answer on mobile: Chrome Android has no extensions, Firefox
 Android a subset, and iOS Safari extensions cannot resolve DNS or run a long

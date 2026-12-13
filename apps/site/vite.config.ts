@@ -116,6 +116,11 @@ export default defineConfig({
 			input: PAGES.map((file) => path.resolve(import.meta.dirname, file))
 		}
 	},
-	server: { port: 5222, strictPort: true },
+	server: {
+		port: 5222,
+		strictPort: true,
+		// The checker imports the generated fixtures from the repository root.
+		fs: { allow: [path.resolve(import.meta.dirname, '../..')] }
+	},
 	preview: { port: 5222, strictPort: true }
 });

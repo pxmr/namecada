@@ -1,0 +1,3122 @@
+[
+  {
+    "id": "algorand-nfd",
+    "platform": "Algorand NFD",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "alire",
+    "platform": "Alire (Ada)",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "arduino-forum",
+    "platform": "Arduino (Forum)",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "audius",
+    "platform": "Audius",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "bitbucket",
+    "platform": "Bitbucket",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "blender-video",
+    "platform": "Blender Video",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "blockdit",
+    "platform": "Blockdit",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "bluesky",
+    "platform": "Bluesky",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "buttondown",
+    "platform": "Buttondown",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "cfx-re",
+    "platform": "Cfx.Re",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "chesscom",
+    "platform": "Chess.com",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "codeberg",
+    "platform": "Codeberg",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "codeforces",
+    "platform": "Codeforces",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "codementor",
+    "platform": "Codementor",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "commudle",
+    "platform": "Commudle",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "cpan",
+    "platform": "CPAN",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "crates",
+    "platform": "crates.io",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "cropty",
+    "platform": "Cropty",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "dailymotion",
+    "platform": "Dailymotion",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "destream",
+    "platform": "Destream",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "devrant",
+    "platform": "DevRant",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "devto",
+    "platform": "DEV",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "dibiz",
+    "platform": "DIBIZ",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.ai",
+    "platform": ".ai",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.app",
+    "platform": ".app",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.au",
+    "platform": ".au",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.ca",
+    "platform": ".ca",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.club",
+    "platform": ".club",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.com",
+    "platform": ".com",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.dev",
+    "platform": ".dev",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.fr",
+    "platform": ".fr",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.info",
+    "platform": ".info",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.io",
+    "platform": ".io",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.me",
+    "platform": ".me",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.net",
+    "platform": ".net",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.online",
+    "platform": ".online",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.org",
+    "platform": ".org",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.site",
+    "platform": ".site",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.store",
+    "platform": ".store",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.tech",
+    "platform": ".tech",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.tv",
+    "platform": ".tv",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.uk",
+    "platform": ".uk",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.us",
+    "platform": ".us",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "domain.xyz",
+    "platform": ".xyz",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "donatello",
+    "platform": "Donatello",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "ens",
+    "platform": "ENS",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "farcaster",
+    "platform": "Farcaster",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "firefox",
+    "platform": "Firefox Add-ons",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "freesound",
+    "platform": "Freesound",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "game-jolt",
+    "platform": "Game Jolt",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "gitlab",
+    "platform": "GitLab",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "hackernews",
+    "platform": "Hacker News",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "hackster",
+    "platform": "Hackster",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "hex",
+    "platform": "Hex",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "hex-user",
+    "platform": "Hex",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "homebrew",
+    "platform": "Homebrew",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "homebrew-cask",
+    "platform": "Homebrew Cask",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "huggingface",
+    "platform": "Hugging Face",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "inaturalist",
+    "platform": "Inaturalist",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "instructables",
+    "platform": "Instructables",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "jenkins-plugins",
+    "platform": "Jenkins Plugins",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "jsr",
+    "platform": "JSR",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "komi",
+    "platform": "Komi",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "kompasiana",
+    "platform": "Kompasiana",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "lemmy",
+    "platform": "Lemmy",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "lemmy-ml",
+    "platform": "Lemmy.ml",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "lichess",
+    "platform": "Lichess",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "macports",
+    "platform": "MacPorts",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "mastodon",
+    "platform": "Mastodon",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "minehut",
+    "platform": "Minehut",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "mixcloud",
+    "platform": "Mixcloud",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "modrinth",
+    "platform": "Modrinth",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "monkeytype",
+    "platform": "Monkeytype",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "nightbot",
+    "platform": "Nightbot",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "nothing-community",
+    "platform": "Nothing Community",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "npm",
+    "platform": "npm",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "nuget",
+    "platform": "NuGet",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "omg-lol",
+    "platform": "omg.lol",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "opencollective",
+    "platform": "Open Collective",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "openvsx",
+    "platform": "Open VSX",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "peertube",
+    "platform": "PeerTube",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "playcode",
+    "platform": "PlayCode",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "pravda-me",
+    "platform": "Pravda.Me",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "privacy-guides",
+    "platform": "Privacy Guides",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "pub",
+    "platform": "pub.dev",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "pypi",
+    "platform": "PyPI",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "pypi-orgs",
+    "platform": "PyPI orgs",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "quay-org",
+    "platform": "Quay.io",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "racket-packages",
+    "platform": "Racket Packages",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "scoop",
+    "platform": "Scoop",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "shikimori",
+    "platform": "Shikimori",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "sns",
+    "platform": "Solana Name Service",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "social-bund-de",
+    "platform": "Social.Bund.De",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "softr",
+    "platform": "Softr",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "spletnik",
+    "platform": "Spletnik",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "streamelements",
+    "platform": "StreamElements",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "teachable",
+    "platform": "Teachable",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "tilvids",
+    "platform": "TILvids",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "tipeeestream",
+    "platform": "TipeeeStream",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "ton-dns",
+    "platform": "TON DNS",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "traktrain",
+    "platform": "TRAKTRAIN",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "trello",
+    "platform": "Trello",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "velog",
+    "platform": "Velog",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "visual-studio-marketplace",
+    "platform": "Visual Studio Marketplace",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "warmerise",
+    "platform": "Warmerise",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "wikipedia",
+    "platform": "Wikipedia",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "wimkin-publicprofile",
+    "platform": "Wimkin-PublicProfile",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "wordpress",
+    "platform": "WordPress.org",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "wykop",
+    "platform": "Wykop",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "x",
+    "platform": "X / Twitter",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "zenodo-communities",
+    "platform": "Zenodo Communities",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
+    "id": "anilist",
+    "platform": "AniList",
+    "verdict": "preflight",
+    "detail": "POST content-type"
+  },
+  {
+    "id": "discord",
+    "platform": "Discord",
+    "verdict": "preflight",
+    "detail": "POST content-type"
+  },
+  {
+    "id": "lens",
+    "platform": "Lens",
+    "verdict": "preflight",
+    "detail": "POST content-type"
+  },
+  {
+    "id": "35photo",
+    "platform": "35photo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from 35photo.pro"
+  },
+  {
+    "id": "7dach",
+    "platform": "7dach",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from 7dach.ru"
+  },
+  {
+    "id": "9gag",
+    "platform": "9GAG",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from 9gag.com"
+  },
+  {
+    "id": "about-me",
+    "platform": "About.me",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from about.me"
+  },
+  {
+    "id": "addons-wago-io",
+    "platform": "Wago Addons",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from addons.wago.io"
+  },
+  {
+    "id": "airbit",
+    "platform": "Airbit",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from airbit.com"
+  },
+  {
+    "id": "ameblo",
+    "platform": "Ameba Blog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ameblo.jp"
+  },
+  {
+    "id": "americanthinker",
+    "platform": "AmericanThinker",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.americanthinker.com"
+  },
+  {
+    "id": "angellist",
+    "platform": "AngelList",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from angel.co"
+  },
+  {
+    "id": "ansible-galaxy",
+    "platform": "Ansible Galaxy",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from galaxy.ansible.com"
+  },
+  {
+    "id": "aparat",
+    "platform": "Aparat",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.aparat.com"
+  },
+  {
+    "id": "apollo-graphql-community",
+    "platform": "Apollo GraphQL Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.apollographql.com"
+  },
+  {
+    "id": "artbreeder",
+    "platform": "Artbreeder",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.artbreeder.com"
+  },
+  {
+    "id": "artifacthub-org",
+    "platform": "ArtifactHub",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from artifacthub.io"
+  },
+  {
+    "id": "artstation",
+    "platform": "ArtStation",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.artstation.com"
+  },
+  {
+    "id": "asciinema",
+    "platform": "Asciinema",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from asciinema.org"
+  },
+  {
+    "id": "atcoder",
+    "platform": "AtCoder",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from atcoder.jp"
+  },
+  {
+    "id": "audacity-forum",
+    "platform": "Audacity Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.audacityteam.org"
+  },
+  {
+    "id": "audiojungle",
+    "platform": "Audiojungle",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from audiojungle.net"
+  },
+  {
+    "id": "aur",
+    "platform": "AUR",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from aur.archlinux.org"
+  },
+  {
+    "id": "bandcamp",
+    "platform": "Bandcamp",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.bandcamp.com"
+  },
+  {
+    "id": "bandlab",
+    "platform": "Bandlab",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.bandlab.com"
+  },
+  {
+    "id": "baserow-community",
+    "platform": "Baserow Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.baserow.io"
+  },
+  {
+    "id": "bear-blog",
+    "platform": "Bear Blog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.bearblog.dev"
+  },
+  {
+    "id": "behance",
+    "platform": "Behance",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.behance.net"
+  },
+  {
+    "id": "bezuzyteczna",
+    "platform": "Bezuzyteczna",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from bezuzyteczna.pl"
+  },
+  {
+    "id": "bigcartel",
+    "platform": "Big Cartel",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.bigcartel.com"
+  },
+  {
+    "id": "bimpos",
+    "platform": "Bimpos",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ask.bimpos.com"
+  },
+  {
+    "id": "bio-site",
+    "platform": "Bio Site",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from bio.site"
+  },
+  {
+    "id": "bioconductor",
+    "platform": "Bioconductor",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from bioconductor.org"
+  },
+  {
+    "id": "biohacking",
+    "platform": "BioHacking",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.dangerousthings.com"
+  },
+  {
+    "id": "bionluk",
+    "platform": "Bionluk",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from bionluk.com"
+  },
+  {
+    "id": "bitwarden-community",
+    "platform": "Bitwarden Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.bitwarden.com"
+  },
+  {
+    "id": "blipfoto",
+    "platform": "Blipfoto",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.blipfoto.com"
+  },
+  {
+    "id": "blitz-tactics",
+    "platform": "Blitz Tactics",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from blitztactics.com"
+  },
+  {
+    "id": "blogger",
+    "platform": "Blogger",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.blogspot.com"
+  },
+  {
+    "id": "boosty",
+    "platform": "Boosty",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.boosty.to"
+  },
+  {
+    "id": "brunch",
+    "platform": "Brunch",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from brunch.co.kr"
+  },
+  {
+    "id": "bugcrowd",
+    "platform": "Bugcrowd",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from bugcrowd.com"
+  },
+  {
+    "id": "built-in",
+    "platform": "Built In",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from builtin.com"
+  },
+  {
+    "id": "bunpro",
+    "platform": "Bunpro",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.bunpro.jp"
+  },
+  {
+    "id": "buzzfeed",
+    "platform": "BuzzFeed",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.buzzfeed.com"
+  },
+  {
+    "id": "caddy-community",
+    "platform": "Caddy Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from caddy.community"
+  },
+  {
+    "id": "calendy",
+    "platform": "Calendy",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from calendly.com"
+  },
+  {
+    "id": "car-talk-community",
+    "platform": "Car Talk Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.cartalk.com"
+  },
+  {
+    "id": "carbonmade",
+    "platform": "Carbonmade",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.carbonmade.com"
+  },
+  {
+    "id": "career-habr",
+    "platform": "Career.Habr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from career.habr.com"
+  },
+  {
+    "id": "cargo-site",
+    "platform": "Cargo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.cargo.site"
+  },
+  {
+    "id": "carrd",
+    "platform": "Carrd",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.carrd.co"
+  },
+  {
+    "id": "cashapp",
+    "platform": "Cash App",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from cash.app"
+  },
+  {
+    "id": "celo-forum",
+    "platform": "Celo Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.celo.org"
+  },
+  {
+    "id": "championat",
+    "platform": "Championat",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.championat.com"
+  },
+  {
+    "id": "chatujme-cz",
+    "platform": "Chatujme.Cz",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from profil.chatujme.cz"
+  },
+  {
+    "id": "chef-supermarket",
+    "platform": "Chef Supermarket",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from supermarket.chef.io"
+  },
+  {
+    "id": "chocolatey",
+    "platform": "Chocolatey",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.chocolatey.org"
+  },
+  {
+    "id": "choice-community",
+    "platform": "Choice Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from choice.community"
+  },
+  {
+    "id": "choko-link",
+    "platform": "Choko.Link",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from choko.link"
+  },
+  {
+    "id": "clojars",
+    "platform": "Clojars",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from clojars.org"
+  },
+  {
+    "id": "clubhouse",
+    "platform": "Clubhouse",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from clubhouse.com"
+  },
+  {
+    "id": "cnblogs",
+    "platform": "Cnblogs",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.cnblogs.com"
+  },
+  {
+    "id": "cnet",
+    "platform": "Cnet",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.cnet.com"
+  },
+  {
+    "id": "cocoapods",
+    "platform": "CocoaPods",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from cocoapods.org"
+  },
+  {
+    "id": "coda",
+    "platform": "Coda",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from coda.io"
+  },
+  {
+    "id": "codewars",
+    "platform": "Codewars",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from codewars.com"
+  },
+  {
+    "id": "community-influxdata-com",
+    "platform": "community.influxdata.com",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.influxdata.com"
+  },
+  {
+    "id": "conan-center",
+    "platform": "ConanCenter",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from conan.io"
+  },
+  {
+    "id": "cosmos-forum",
+    "platform": "Cosmos Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.cosmos.network"
+  },
+  {
+    "id": "coub",
+    "platform": "Coub",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from coub.com"
+  },
+  {
+    "id": "cran",
+    "platform": "CRAN",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from cran.r-project.org"
+  },
+  {
+    "id": "credly",
+    "platform": "Credly",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.credly.com"
+  },
+  {
+    "id": "crowdin",
+    "platform": "Crowdin",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from crowdin.com"
+  },
+  {
+    "id": "cryptomator-forum",
+    "platform": "Cryptomator Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.cryptomator.org"
+  },
+  {
+    "id": "crystal-forum",
+    "platform": "Crystal Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.crystal-lang.org"
+  },
+  {
+    "id": "ctan",
+    "platform": "CTAN",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ctan.org"
+  },
+  {
+    "id": "cursor-forum",
+    "platform": "Cursor Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.cursor.com"
+  },
+  {
+    "id": "cytoid",
+    "platform": "Cytoid",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from cytoid.io"
+  },
+  {
+    "id": "daily-kos",
+    "platform": "Daily Kos",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.dailykos.com"
+  },
+  {
+    "id": "dcinside",
+    "platform": "DC Inside",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gallog.dcinside.com"
+  },
+  {
+    "id": "defold-forum",
+    "platform": "Defold Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.defold.com"
+  },
+  {
+    "id": "diablo",
+    "platform": "Diablo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from diablo2.io"
+  },
+  {
+    "id": "discourse",
+    "platform": "Discourse",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from meta.discourse.org"
+  },
+  {
+    "id": "discuss-elastic-co",
+    "platform": "Discuss.Elastic.Co",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.elastic.co"
+  },
+  {
+    "id": "disqus",
+    "platform": "Disqus",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from disqus.com"
+  },
+  {
+    "id": "django-forum",
+    "platform": "Django Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.djangoproject.com"
+  },
+  {
+    "id": "dnd-beyond",
+    "platform": "D&D Beyond",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.dndbeyond.com"
+  },
+  {
+    "id": "docker-hub",
+    "platform": "Docker Hub",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hub.docker.com"
+  },
+  {
+    "id": "dojoverse",
+    "platform": "Dojoverse",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from dojoverse.com"
+  },
+  {
+    "id": "donorbox",
+    "platform": "Donorbox",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from donorbox.org"
+  },
+  {
+    "id": "douban-people",
+    "platform": "Douban",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.douban.com"
+  },
+  {
+    "id": "douyu",
+    "platform": "Douyu",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from douyu.com"
+  },
+  {
+    "id": "dribbble",
+    "platform": "Dribbble",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from dribbble.com"
+  },
+  {
+    "id": "drupal-org-modules",
+    "platform": "Drupal.org Projects",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from drupal.org"
+  },
+  {
+    "id": "duolingo",
+    "platform": "Duolingo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.duolingo.com"
+  },
+  {
+    "id": "e-foundation-community",
+    "platform": "e Foundation Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.e.foundation"
+  },
+  {
+    "id": "elixir-forum",
+    "platform": "Elixir Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.elixirforum.com"
+  },
+  {
+    "id": "endeavouros-forum",
+    "platform": "EndeavourOS Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.endeavouros.com"
+  },
+  {
+    "id": "etoro",
+    "platform": "Etoro",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.etoro.com"
+  },
+  {
+    "id": "exblog",
+    "platform": "Exblog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.exblog.jp"
+  },
+  {
+    "id": "experts-exchange",
+    "platform": "Experts Exchange",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from experts-exchange.com"
+  },
+  {
+    "id": "factorio-mods",
+    "platform": "Factorio Mod Portal",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from mods.factorio.com"
+  },
+  {
+    "id": "fast-ai-forums",
+    "platform": "fast.ai Forums",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forums.fast.ai"
+  },
+  {
+    "id": "fedora-rpms",
+    "platform": "Fedora dist-git",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from src.fedoraproject.org"
+  },
+  {
+    "id": "firebase",
+    "platform": "Firebase Hosting",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.web.app"
+  },
+  {
+    "id": "fiverr",
+    "platform": "Fiverr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.fiverr.com"
+  },
+  {
+    "id": "fixya",
+    "platform": "Fixya",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.fixya.com"
+  },
+  {
+    "id": "flickr",
+    "platform": "Flickr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.flickr.com"
+  },
+  {
+    "id": "flipboard",
+    "platform": "Flipboard",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from flipboard.com"
+  },
+  {
+    "id": "flowcode",
+    "platform": "Flowcode",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.flow.page"
+  },
+  {
+    "id": "football",
+    "platform": "Football",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.rusfootball.info"
+  },
+  {
+    "id": "framer",
+    "platform": "Framer",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.framer.ai"
+  },
+  {
+    "id": "freecodecamp",
+    "platform": "FreeCodeCamp",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.freecodecamp.org"
+  },
+  {
+    "id": "freelance-ru",
+    "platform": "Freelance.RU",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from freelance.ru"
+  },
+  {
+    "id": "freelance-ua",
+    "platform": "Freelance.Ua",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from freelance.ua"
+  },
+  {
+    "id": "freelancer",
+    "platform": "Freelancer.com",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.freelancer.com"
+  },
+  {
+    "id": "gab",
+    "platform": "Gab",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gab.com"
+  },
+  {
+    "id": "garuda-linux-forum",
+    "platform": "Garuda Linux Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.garudalinux.org"
+  },
+  {
+    "id": "gdevelop-forum",
+    "platform": "GDevelop Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.gdevelop.io"
+  },
+  {
+    "id": "geeksforgeeks",
+    "platform": "GeeksforGeeks",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from authapi.geeksforgeeks.org"
+  },
+  {
+    "id": "geocaching",
+    "platform": "Geocaching",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.geocaching.com"
+  },
+  {
+    "id": "ghost",
+    "platform": "Ghost",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.ghost.io"
+  },
+  {
+    "id": "ghost-forum",
+    "platform": "Ghost Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.ghost.org"
+  },
+  {
+    "id": "giphy",
+    "platform": "Giphy",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from giphy.com"
+  },
+  {
+    "id": "gitea",
+    "platform": "Gitea",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gitea.com"
+  },
+  {
+    "id": "gitee",
+    "platform": "Gitee",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gitee.com"
+  },
+  {
+    "id": "github",
+    "platform": "GitHub",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from github.com"
+  },
+  {
+    "id": "gnu-elpa",
+    "platform": "GNU ELPA",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from elpa.gnu.org"
+  },
+  {
+    "id": "godot-forum",
+    "platform": "Godot Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.godotengine.org"
+  },
+  {
+    "id": "gog",
+    "platform": "GOG",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gog.com"
+  },
+  {
+    "id": "golang-bridge-forum",
+    "platform": "Golang Bridge Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.golangbridge.org"
+  },
+  {
+    "id": "goodreads",
+    "platform": "Goodreads",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from goodreads.com"
+  },
+  {
+    "id": "google-ai-developers",
+    "platform": "Google AI Developers",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.ai.google.dev"
+  },
+  {
+    "id": "gradle",
+    "platform": "Gradle",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from plugins.gradle.org"
+  },
+  {
+    "id": "grafana-plugins",
+    "platform": "Grafana Plugins",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from grafana.com"
+  },
+  {
+    "id": "gravatar",
+    "platform": "Gravatar",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from gravatar.com"
+  },
+  {
+    "id": "gumroad",
+    "platform": "Gumroad",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.gumroad.com"
+  },
+  {
+    "id": "habtium",
+    "platform": "Habtium",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from habtium.es"
+  },
+  {
+    "id": "hackaday-io",
+    "platform": "Hackaday.Io",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hackaday.io"
+  },
+  {
+    "id": "hackadvisor",
+    "platform": "HackAdvisor",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hackadvisor.io"
+  },
+  {
+    "id": "hackage",
+    "platform": "Hackage",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hackage.haskell.org"
+  },
+  {
+    "id": "hackernoon",
+    "platform": "HackerNoon",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hackernoon.com"
+  },
+  {
+    "id": "hackerrank",
+    "platform": "HackerRank",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.hackerrank.com"
+  },
+  {
+    "id": "hackmd",
+    "platform": "HackMD",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hackmd.io"
+  },
+  {
+    "id": "hatena-blog",
+    "platform": "Hatena Blog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.hatenablog.com"
+  },
+  {
+    "id": "hatena-profile",
+    "platform": "Hatena",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from profile.hatena.ne.jp"
+  },
+  {
+    "id": "haxe-lib",
+    "platform": "Haxe Library",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from lib.haxe.org"
+  },
+  {
+    "id": "heroku",
+    "platform": "Heroku",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.herokuapp.com"
+  },
+  {
+    "id": "hihello",
+    "platform": "HiHello",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.hihello.com"
+  },
+  {
+    "id": "hns",
+    "platform": "Handshake",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hnsscan.com"
+  },
+  {
+    "id": "home-assistant-community",
+    "platform": "Home Assistant Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.home-assistant.io"
+  },
+  {
+    "id": "hoo-be",
+    "platform": "Hoo.Be",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hoo.be"
+  },
+  {
+    "id": "house-mixes",
+    "platform": "House-Mixes",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from house-mixes.com"
+  },
+  {
+    "id": "houzz",
+    "platform": "Houzz",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.houzz.com"
+  },
+  {
+    "id": "hugo-themes",
+    "platform": "Hugo Themes",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from themes.gohugo.io"
+  },
+  {
+    "id": "hype-machine",
+    "platform": "Hype Machine",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from hypem.com"
+  },
+  {
+    "id": "icons8-community",
+    "platform": "Icons8 Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.icons8.com"
+  },
+  {
+    "id": "icq-chat",
+    "platform": "Icq-Chat",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from icq.icqchat.co"
+  },
+  {
+    "id": "ilgm-growers-forum",
+    "platform": "ILGM Growers Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ilgmforum.com"
+  },
+  {
+    "id": "imageshack",
+    "platform": "ImageShack",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from imageshack.com"
+  },
+  {
+    "id": "imood",
+    "platform": "imood",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.imood.com"
+  },
+  {
+    "id": "indie-hackers",
+    "platform": "Indie Hackers",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from indiehackers.com"
+  },
+  {
+    "id": "inkitt",
+    "platform": "Inkitt",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.inkitt.com"
+  },
+  {
+    "id": "instagram",
+    "platform": "Instagram",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.instagram.com"
+  },
+  {
+    "id": "instamojo",
+    "platform": "Instamojo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.instamojo.com"
+  },
+  {
+    "id": "intigriti",
+    "platform": "Intigriti",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from app.intigriti.com"
+  },
+  {
+    "id": "ionic-forum",
+    "platform": "Ionic Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.ionicframework.com"
+  },
+  {
+    "id": "issuu",
+    "platform": "Issuu",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from issuu.com"
+  },
+  {
+    "id": "itchio",
+    "platform": "Itch.io",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from itch.io"
+  },
+  {
+    "id": "joplin-forum",
+    "platform": "Joplin Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discourse.joplinapp.org"
+  },
+  {
+    "id": "julia-discourse",
+    "platform": "Julia Discourse",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discourse.julialang.org"
+  },
+  {
+    "id": "jupyter-community-forum",
+    "platform": "Jupyter Community Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discourse.jupyter.org"
+  },
+  {
+    "id": "kaggle",
+    "platform": "Kaggle",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.kaggle.com"
+  },
+  {
+    "id": "kakuyomu",
+    "platform": "Kakuyomu",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from kakuyomu.jp"
+  },
+  {
+    "id": "keybase",
+    "platform": "Keybase",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from keybase.io"
+  },
+  {
+    "id": "kick",
+    "platform": "Kick",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from kick.com"
+  },
+  {
+    "id": "ko-fi",
+    "platform": "Ko-fi",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ko-fi.com"
+  },
+  {
+    "id": "komoot",
+    "platform": "Komoot",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from komoot.com"
+  },
+  {
+    "id": "kongregate",
+    "platform": "Kongregate",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from kongregate.com"
+  },
+  {
+    "id": "kotlin-discussions",
+    "platform": "Kotlin Discussions",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.kotlinlang.org"
+  },
+  {
+    "id": "krita-artists",
+    "platform": "Krita Artists",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from krita-artists.org"
+  },
+  {
+    "id": "kubernetes-discuss",
+    "platform": "Kubernetes Discuss",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.kubernetes.io"
+  },
+  {
+    "id": "langchain-forum",
+    "platform": "LangChain Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.langchain.com"
+  },
+  {
+    "id": "laracast",
+    "platform": "Laracast",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from laracasts.com"
+  },
+  {
+    "id": "launchpad",
+    "platform": "Launchpad",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from launchpad.net"
+  },
+  {
+    "id": "leasehackr",
+    "platform": "Leasehackr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.leasehackr.com"
+  },
+  {
+    "id": "lesswrong",
+    "platform": "LessWrong",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.lesswrong.com"
+  },
+  {
+    "id": "lets-encrypt-community",
+    "platform": "Lets Encrypt Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.letsencrypt.org"
+  },
+  {
+    "id": "liberapay",
+    "platform": "Liberapay",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from liberapay.com"
+  },
+  {
+    "id": "libib",
+    "platform": "Libib",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from libib.com"
+  },
+  {
+    "id": "lichess-team",
+    "platform": "Lichess Team",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from lichess.org"
+  },
+  {
+    "id": "linkedin-company",
+    "platform": "LinkedIn Company",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from linkedin.com"
+  },
+  {
+    "id": "linktree",
+    "platform": "Linktree",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from linktr.ee"
+  },
+  {
+    "id": "linux-org-ru",
+    "platform": "Linux.Org.Ru",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.linux.org.ru"
+  },
+  {
+    "id": "livedoor-blog",
+    "platform": "Livedoor Blog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.livedoor.blog"
+  },
+  {
+    "id": "livejournal",
+    "platform": "Livejournal",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.livejournal.com"
+  },
+  {
+    "id": "lobsters",
+    "platform": "Lobsters",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from lobste.rs"
+  },
+  {
+    "id": "logseq-forum",
+    "platform": "Logseq Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.logseq.com"
+  },
+  {
+    "id": "loops",
+    "platform": "Loops",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from loops.video"
+  },
+  {
+    "id": "lottiefiles",
+    "platform": "LottieFiles",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from lottiefiles.com"
+  },
+  {
+    "id": "luarocks-user",
+    "platform": "LuaRocks",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from luarocks.org"
+  },
+  {
+    "id": "lyricstranslate",
+    "platform": "LyricsTranslate",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from lyricstranslate.com"
+  },
+  {
+    "id": "magnific",
+    "platform": "Magnific",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.magnific.com"
+  },
+  {
+    "id": "martech",
+    "platform": "Martech",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from martech.org"
+  },
+  {
+    "id": "mataroa",
+    "platform": "Mataroa",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.mataroa.blog"
+  },
+  {
+    "id": "mattermost-community",
+    "platform": "Mattermost Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.mattermost.com"
+  },
+  {
+    "id": "max",
+    "platform": "MAX",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from max.ru"
+  },
+  {
+    "id": "minds",
+    "platform": "Minds",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.minds.com"
+  },
+  {
+    "id": "minecraft",
+    "platform": "Minecraft",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.mojang.com"
+  },
+  {
+    "id": "mintme",
+    "platform": "Mintme",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.mintme.com"
+  },
+  {
+    "id": "mixlr",
+    "platform": "Mixlr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from mixlr.com"
+  },
+  {
+    "id": "moj",
+    "platform": "Moj",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from mojapp.in"
+  },
+  {
+    "id": "mssg-me",
+    "platform": "Mssg.Me",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.mssg.me"
+  },
+  {
+    "id": "musicbrainz",
+    "platform": "MusicBrainz",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from musicbrainz.org"
+  },
+  {
+    "id": "musixmatch",
+    "platform": "Musixmatch",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from musixmatch.com"
+  },
+  {
+    "id": "myanimelist",
+    "platform": "MyAnimeList",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from myanimelist.net"
+  },
+  {
+    "id": "mydramalist",
+    "platform": "MyDramaList",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from mydramalist.com"
+  },
+  {
+    "id": "myspace",
+    "platform": "MySpace",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from myspace.com"
+  },
+  {
+    "id": "n8n-community",
+    "platform": "N8n Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.n8n.io"
+  },
+  {
+    "id": "namecoin",
+    "platform": "Namecoin",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from explorer.namecoin.co"
+  },
+  {
+    "id": "naver-blog",
+    "platform": "Naver Blog",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from blog.naver.com"
+  },
+  {
+    "id": "needrom",
+    "platform": "Needrom",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.needrom.com"
+  },
+  {
+    "id": "neocities",
+    "platform": "Neocities",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.neocities.org"
+  },
+  {
+    "id": "netlify",
+    "platform": "Netlify",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.netlify.app"
+  },
+  {
+    "id": "nicommunityforum",
+    "platform": "NICommunityForum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.native-instruments.com"
+  },
+  {
+    "id": "nifty-gateway",
+    "platform": "Nifty Gateway",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.niftygateway.com"
+  },
+  {
+    "id": "nih-buat-jajan",
+    "platform": "Nih Buat Jajan",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.nihbuatjajan.com"
+  },
+  {
+    "id": "nocodb-community",
+    "platform": "NocoDB Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.nocodb.com"
+  },
+  {
+    "id": "node-red",
+    "platform": "Node-RED Library",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from flows.nodered.org"
+  },
+  {
+    "id": "nongnu-elpa",
+    "platform": "NonGNU ELPA",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from elpa.nongnu.org"
+  },
+  {
+    "id": "note",
+    "platform": "Note",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from note.com"
+  },
+  {
+    "id": "npm-orgs",
+    "platform": "npm orgs",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from registry.npmjs.org"
+  },
+  {
+    "id": "nuget-profiles",
+    "platform": "NuGet profiles",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from nuget.org"
+  },
+  {
+    "id": "obsidian-forum",
+    "platform": "Obsidian Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.obsidian.md"
+  },
+  {
+    "id": "octoprint-community",
+    "platform": "OctoPrint Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.octoprint.org"
+  },
+  {
+    "id": "oglaszamy24h-pl",
+    "platform": "Oglaszamy24h.Pl",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from oglaszamy24h.pl"
+  },
+  {
+    "id": "ok-ru",
+    "platform": "OK.ru",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ok.ru"
+  },
+  {
+    "id": "opam",
+    "platform": "opam",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from opam.ocaml.org"
+  },
+  {
+    "id": "open-library",
+    "platform": "Open Library",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from openlibrary.org"
+  },
+  {
+    "id": "openai-community",
+    "platform": "OpenAI Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.openai.com"
+  },
+  {
+    "id": "opencv-forum",
+    "platform": "OpenCV Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.opencv.org"
+  },
+  {
+    "id": "opengameart",
+    "platform": "OpenGameArt",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from opengameart.org"
+  },
+  {
+    "id": "openhab-community",
+    "platform": "openHAB Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.openhab.org"
+  },
+  {
+    "id": "opensea",
+    "platform": "OpenSea",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from opensea.io"
+  },
+  {
+    "id": "opensource",
+    "platform": "OpenSource",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from opensource.com"
+  },
+  {
+    "id": "openstreetmap",
+    "platform": "OpenStreetMap",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.openstreetmap.org"
+  },
+  {
+    "id": "openzeppelin-forum",
+    "platform": "OpenZeppelin Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.openzeppelin.com"
+  },
+  {
+    "id": "osu",
+    "platform": "osu!",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from osu.ppy.sh"
+  },
+  {
+    "id": "owler",
+    "platform": "Owler",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from owler.com"
+  },
+  {
+    "id": "packagecloud",
+    "platform": "packagecloud",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from packagecloud.io"
+  },
+  {
+    "id": "packagecontrol",
+    "platform": "Sublime Package Control",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from packagecontrol.io"
+  },
+  {
+    "id": "paragraph",
+    "platform": "Paragraph",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from paragraph.com"
+  },
+  {
+    "id": "pastebin",
+    "platform": "Pastebin",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pastebin.com"
+  },
+  {
+    "id": "patronite",
+    "platform": "Patronite",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from patronite.pl"
+  },
+  {
+    "id": "pecl",
+    "platform": "PECL",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pecl.php.net"
+  },
+  {
+    "id": "pensador",
+    "platform": "Pensador",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.pensador.com"
+  },
+  {
+    "id": "perplexity-community",
+    "platform": "Perplexity Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.perplexity.ai"
+  },
+  {
+    "id": "pillowfort",
+    "platform": "Pillowfort",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pillowfort.social"
+  },
+  {
+    "id": "pinecone-community",
+    "platform": "Pinecone Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.pinecone.io"
+  },
+  {
+    "id": "pinterest",
+    "platform": "Pinterest",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.pinterest.com"
+  },
+  {
+    "id": "pixelfed",
+    "platform": "Pixelfed",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pixelfed.social"
+  },
+  {
+    "id": "planoly",
+    "platform": "Planoly",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from planoly.store"
+  },
+  {
+    "id": "platzi",
+    "platform": "Platzi",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from platzi.com"
+  },
+  {
+    "id": "playstrategy",
+    "platform": "Playstrategy",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from playstrategy.org"
+  },
+  {
+    "id": "plotly-community",
+    "platform": "Plotly Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.plotly.com"
+  },
+  {
+    "id": "pokec",
+    "platform": "Pokec",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pokec.azet.sk"
+  },
+  {
+    "id": "polkadot-forum",
+    "platform": "Polkadot Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.polkadot.network"
+  },
+  {
+    "id": "poshmark",
+    "platform": "Poshmark",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from poshmark.com"
+  },
+  {
+    "id": "postype",
+    "platform": "POSTYPE",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.postype.com"
+  },
+  {
+    "id": "pronouns-page",
+    "platform": "Pronouns.Page",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from pronouns.page"
+  },
+  {
+    "id": "puppet-forge",
+    "platform": "Puppet Forge",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forgeapi.puppet.com"
+  },
+  {
+    "id": "pychess",
+    "platform": "Pychess",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.pychess.org"
+  },
+  {
+    "id": "python-org-discussions",
+    "platform": "Python.Org Discussions",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.python.org"
+  },
+  {
+    "id": "pytorch-discuss",
+    "platform": "PyTorch Discuss",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.pytorch.org"
+  },
+  {
+    "id": "qiime-2-forum",
+    "platform": "QIIME 2 Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.qiime2.org"
+  },
+  {
+    "id": "qiita",
+    "platform": "Qiita",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from qiita.com"
+  },
+  {
+    "id": "railway",
+    "platform": "Railway",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.up.railway.app"
+  },
+  {
+    "id": "rasa-community",
+    "platform": "Rasa Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.rasa.com"
+  },
+  {
+    "id": "rclone-forum",
+    "platform": "Rclone Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.rclone.org"
+  },
+  {
+    "id": "readthedocs",
+    "platform": "Read the Docs",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.readthedocs.io"
+  },
+  {
+    "id": "refsheet",
+    "platform": "Refsheet",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from refsheet.net"
+  },
+  {
+    "id": "render",
+    "platform": "Render",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.onrender.com"
+  },
+  {
+    "id": "replicate",
+    "platform": "Replicate",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from replicate.com"
+  },
+  {
+    "id": "reverbnation",
+    "platform": "ReverbNation",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from reverbnation.com"
+  },
+  {
+    "id": "revolut",
+    "platform": "Revolut",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from revolut.me"
+  },
+  {
+    "id": "risk-ru",
+    "platform": "Risk.Ru",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from risk.ru"
+  },
+  {
+    "id": "roberts-space-industries",
+    "platform": "Roberts Space Industries",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from robertsspaceindustries.com"
+  },
+  {
+    "id": "roblox",
+    "platform": "Roblox",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from users.roblox.com"
+  },
+  {
+    "id": "ruby-china",
+    "platform": "Ruby China",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ruby-china.org"
+  },
+  {
+    "id": "ruby-on-rails-discussions",
+    "platform": "Ruby on Rails Discussions",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from discuss.rubyonrails.org"
+  },
+  {
+    "id": "rubygems",
+    "platform": "RubyGems",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from rubygems.org"
+  },
+  {
+    "id": "rubygems-profiles",
+    "platform": "RubyGems profiles",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from rubygems.org"
+  },
+  {
+    "id": "rust-internals-lang",
+    "platform": "Rust Internals (lang)",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from internals.rust-lang.org"
+  },
+  {
+    "id": "rust-users",
+    "platform": "Rust Users",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from users.rust-lang.org"
+  },
+  {
+    "id": "scratch",
+    "platform": "Scratch",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.scratch.mit.edu"
+  },
+  {
+    "id": "seoclerks",
+    "platform": "SEOClerks",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.seoclerks.com"
+  },
+  {
+    "id": "seoforum",
+    "platform": "SEOForum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from seoforum.com"
+  },
+  {
+    "id": "sessionize",
+    "platform": "Sessionize",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from sessionize.com"
+  },
+  {
+    "id": "shitpostbot5000",
+    "platform": "ShitpostBot5000",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.shitpostbot.com"
+  },
+  {
+    "id": "shopify",
+    "platform": "Shopify",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.myshopify.com"
+  },
+  {
+    "id": "shopify-apps",
+    "platform": "Shopify App Store",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from apps.shopify.com"
+  },
+  {
+    "id": "shotcut-forum",
+    "platform": "Shotcut Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.shotcut.org"
+  },
+  {
+    "id": "signal",
+    "platform": "Signal Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.signalusers.org"
+  },
+  {
+    "id": "skills",
+    "platform": "skills.sh",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.skills.sh"
+  },
+  {
+    "id": "skool",
+    "platform": "Skool",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from skool.com"
+  },
+  {
+    "id": "slack",
+    "platform": "Slack",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.slack.com"
+  },
+  {
+    "id": "slashdot",
+    "platform": "Slashdot",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from slashdot.org"
+  },
+  {
+    "id": "slides",
+    "platform": "Slides",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from slides.com"
+  },
+  {
+    "id": "smashrun",
+    "platform": "SmashRun",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from smashrun.com"
+  },
+  {
+    "id": "smugmug",
+    "platform": "SmugMug",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.smugmug.com"
+  },
+  {
+    "id": "snap",
+    "platform": "Snap Store",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.snapcraft.io"
+  },
+  {
+    "id": "snapchat",
+    "platform": "Snapchat",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.snapchat.com"
+  },
+  {
+    "id": "solana-forum",
+    "platform": "Solana Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.solana.com"
+  },
+  {
+    "id": "soundcloud",
+    "platform": "SoundCloud",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from soundcloud.com"
+  },
+  {
+    "id": "sourceforge",
+    "platform": "SourceForge",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from sourceforge.net"
+  },
+  {
+    "id": "spacehey",
+    "platform": "SpaceHey",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from spacehey.com"
+  },
+  {
+    "id": "speaker-deck",
+    "platform": "Speaker Deck",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from speakerdeck.com"
+  },
+  {
+    "id": "spells8",
+    "platform": "Spells8",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.spells8.com"
+  },
+  {
+    "id": "spotify",
+    "platform": "Spotify",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from open.spotify.com"
+  },
+  {
+    "id": "stackage",
+    "platform": "Stackage",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.stackage.org"
+  },
+  {
+    "id": "stackblitz",
+    "platform": "StackBlitz",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from stackblitz.com"
+  },
+  {
+    "id": "stats-fm",
+    "platform": "stats.fm",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from stats.fm"
+  },
+  {
+    "id": "status-cafe",
+    "platform": "Status Cafe",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from status.cafe"
+  },
+  {
+    "id": "steam",
+    "platform": "Steam",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from steamcommunity.com"
+  },
+  {
+    "id": "steemit",
+    "platform": "Steemit",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from steemit.com"
+  },
+  {
+    "id": "strava",
+    "platform": "Strava",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.strava.com"
+  },
+  {
+    "id": "streamlabs",
+    "platform": "Streamlabs",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from streamlabs.com"
+  },
+  {
+    "id": "sublimeforum",
+    "platform": "SublimeForum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.sublimetext.com"
+  },
+  {
+    "id": "substack",
+    "platform": "Substack",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.substack.com"
+  },
+  {
+    "id": "superrare",
+    "platform": "SuperRare",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from superrare.com"
+  },
+  {
+    "id": "surge",
+    "platform": "Surge",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.surge.sh"
+  },
+  {
+    "id": "suzuri",
+    "platform": "Suzuri",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from suzuri.jp"
+  },
+  {
+    "id": "swapd",
+    "platform": "SWAPD",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from swapd.co"
+  },
+  {
+    "id": "swift-package-index",
+    "platform": "Swift Package Index",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from swiftpackageindex.com"
+  },
+  {
+    "id": "tabnews",
+    "platform": "TabNews",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.tabnews.com.br"
+  },
+  {
+    "id": "tanuki-pl",
+    "platform": "Tanuki.Pl",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from tanuki.pl"
+  },
+  {
+    "id": "tapas",
+    "platform": "Tapas",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from tapas.io"
+  },
+  {
+    "id": "telegram",
+    "platform": "Telegram",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from t.me"
+  },
+  {
+    "id": "tenor",
+    "platform": "Tenor",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from tenor.com"
+  },
+  {
+    "id": "tetr-io",
+    "platform": "TETR.IO",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from ch.tetr.io"
+  },
+  {
+    "id": "theguardian",
+    "platform": "Theguardian",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.theguardian.com"
+  },
+  {
+    "id": "themeforest",
+    "platform": "Themeforest",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from themeforest.net"
+  },
+  {
+    "id": "threads",
+    "platform": "Threads",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.threads.net"
+  },
+  {
+    "id": "tiktok",
+    "platform": "TikTok",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.tiktok.com"
+  },
+  {
+    "id": "tildes",
+    "platform": "Tildes",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from tildes.net"
+  },
+  {
+    "id": "tipeee",
+    "platform": "Tipeee",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from tipeee.com"
+  },
+  {
+    "id": "tistory",
+    "platform": "Tistory",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.tistory.com"
+  },
+  {
+    "id": "tradingview",
+    "platform": "TradingView",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.tradingview.com"
+  },
+  {
+    "id": "traefik-community",
+    "platform": "Traefik Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.traefik.io"
+  },
+  {
+    "id": "trawelling",
+    "platform": "Trawelling",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from traewelling.de"
+  },
+  {
+    "id": "tumblr",
+    "platform": "Tumblr",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.tumblr.com"
+  },
+  {
+    "id": "twitcast",
+    "platform": "Twitcast",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from frontendapi.twitcasting.tv"
+  },
+  {
+    "id": "twitch",
+    "platform": "Twitch",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.twitch.tv"
+  },
+  {
+    "id": "twpro",
+    "platform": "Twpro",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from twpro.jp"
+  },
+  {
+    "id": "ultralytics-community",
+    "platform": "Ultralytics Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.ultralytics.com"
+  },
+  {
+    "id": "uwu-ai",
+    "platform": "Uwu.Ai",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.uwu.ai"
+  },
+  {
+    "id": "uwumarket",
+    "platform": "Uwumarket",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from uwumarket.us"
+  },
+  {
+    "id": "v2ex",
+    "platform": "V2EX",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from v2ex.com"
+  },
+  {
+    "id": "valorant-forums",
+    "platform": "Valorant Forums",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from valorantforums.com"
+  },
+  {
+    "id": "venmo",
+    "platform": "Venmo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from venmo.com"
+  },
+  {
+    "id": "vercel",
+    "platform": "Vercel",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.vercel.app"
+  },
+  {
+    "id": "vercel-community",
+    "platform": "Vercel Community",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from community.vercel.com"
+  },
+  {
+    "id": "vero",
+    "platform": "Vero",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from vero.co"
+  },
+  {
+    "id": "vibilagare",
+    "platform": "Vibilagare",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.vibilagare.se"
+  },
+  {
+    "id": "vimeo",
+    "platform": "Vimeo",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from vimeo.com"
+  },
+  {
+    "id": "vivino",
+    "platform": "Vivino",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.vivino.com"
+  },
+  {
+    "id": "vlr",
+    "platform": "VLR",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.vlr.gg"
+  },
+  {
+    "id": "vsetop",
+    "platform": "VseTop",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from vsetop.org"
+  },
+  {
+    "id": "wakatime",
+    "platform": "WakaTime",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from wakatime.com"
+  },
+  {
+    "id": "wattpad",
+    "platform": "Wattpad",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from wattpad.com"
+  },
+  {
+    "id": "webnode",
+    "platform": "WebNode",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.webnode.cz"
+  },
+  {
+    "id": "weebly",
+    "platform": "Weebly",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.weebly.com"
+  },
+  {
+    "id": "wellfound",
+    "platform": "Wellfound",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from wellfound.com"
+  },
+  {
+    "id": "wetransfer",
+    "platform": "WeTransfer",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from wepresent.wetransfer.com"
+  },
+  {
+    "id": "whatnot",
+    "platform": "Whatnot",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from whatnot.com"
+  },
+  {
+    "id": "whop",
+    "platform": "Whop",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from whop.com"
+  },
+  {
+    "id": "wordpress-com",
+    "platform": "WordPress.com",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from acema.wordpress.com"
+  },
+  {
+    "id": "wowhead",
+    "platform": "Wowhead",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.wowhead.com"
+  },
+  {
+    "id": "write-as",
+    "platform": "Write.as",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from write.as"
+  },
+  {
+    "id": "xakep-ru",
+    "platform": "Xakep.Ru",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from xakep.ru"
+  },
+  {
+    "id": "xing",
+    "platform": "Xing",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.xing.com"
+  },
+  {
+    "id": "yeswehack",
+    "platform": "YesWeHack",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.yeswehack.com"
+  },
+  {
+    "id": "youpic",
+    "platform": "Youpic",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from youpic.com"
+  },
+  {
+    "id": "youtube",
+    "platform": "YouTube",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.youtube.com"
+  },
+  {
+    "id": "zapier-apps",
+    "platform": "Zapier Apps",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from zapier.com"
+  },
+  {
+    "id": "zenn",
+    "platform": "Zenn",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from zenn.dev"
+  },
+  {
+    "id": "zhihu",
+    "platform": "Zhihu",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from api.zhihu.com"
+  },
+  {
+    "id": "zomato",
+    "platform": "Zomato",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from www.zomato.com"
+  },
+  {
+    "id": "zora",
+    "platform": "Zora",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from zora.co"
+  },
+  {
+    "id": "zorin-forum",
+    "platform": "Zorin Forum",
+    "verdict": "blocked",
+    "detail": "no Access-Control-Allow-Origin from forum.zorin.com"
+  },
+  {
+    "id": "alik",
+    "platform": "Alik",
+    "verdict": "error",
+    "detail": "transport: io: Connection reset by peer (os error 104) (www.alik.cz)"
+  },
+  {
+    "id": "bookwyrm",
+    "platform": "BookWyrm",
+    "verdict": "error",
+    "detail": "transport: timeout: receive response (bookwyrm.social)"
+  },
+  {
+    "id": "mylot",
+    "platform": "MyLot",
+    "verdict": "error",
+    "detail": "transport: io: failed to lookup address information: Name or service not known (www.mylot.com)"
+  },
+  {
+    "id": "pr0gramm",
+    "platform": "Pr0gramm",
+    "verdict": "error",
+    "detail": "transport: io: failed to lookup address information: Name or service not known (pr0gramm.com)"
+  },
+  {
+    "id": "ddnsgeek",
+    "platform": "ddnsgeek.com",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "ddnsnet",
+    "platform": "ddns.net",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "duckdns",
+    "platform": "DuckDNS",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "dynu",
+    "platform": "Dynu",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "dynv6",
+    "platform": "dynv6",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "euorg",
+    "platform": "eu.org",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "fly",
+    "platform": "Fly.io",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "hopto",
+    "platform": "hopto.org",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "isagooddev",
+    "platform": "is-a-good.dev",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "myftp",
+    "platform": "myftp.org",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "noip",
+    "platform": "No-IP",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "notedlol",
+    "platform": "noted.lol",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "pagesdev",
+    "platform": "Cloudflare Pages",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  },
+  {
+    "id": "zapto",
+    "platform": "zapto.org",
+    "verdict": "doh",
+    "detail": "needs a DoH resolver"
+  }
+]

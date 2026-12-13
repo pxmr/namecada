@@ -21,10 +21,11 @@ commands and conventions.
   and is driven by `apps/desktop/package.json`.
 - `apps/site/` — the static site served at `namecada.com`: a landing page, one
   page per surface (Android, Linux, macOS, Windows, extension, web), a downloads
-  index, an about page, a privacy page and a legal notice, plain HTML/CSS bundled
-  by Vite, plus its nginx config, image and the compose file for the host stack.
-  The counts are generated at build time from `fixtures/`; `npm run inventory` and
-  `npm run specs` refresh the generated files and a core test fails on drift.
+  index, the home checker, an about page, a privacy page and a legal notice,
+  plain HTML/CSS bundled by Vite, plus its nginx config, image and the compose
+  file for the host stack. The counts are generated at build time from
+  `fixtures/`; `npm run inventory` and `npm run specs` refresh the generated
+  files and a core test fails on drift.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.
