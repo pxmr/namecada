@@ -27,4 +27,7 @@ pub use label::valid_label;
 pub use manifest::Manifest;
 pub use preset::{Preset, Presets, ALL as ALL_PRESET, DEFAULT as DEFAULT_PRESET};
 pub use provider::{Error, Outcome, Provider, Status, Transport};
-pub use registry::{live as live_providers, stats as registry_stats, RegistryStats};
+pub use registry::{
+    live as live_providers, live_with as live_providers_with, stats as registry_stats,
+    RegistryStats,
+};

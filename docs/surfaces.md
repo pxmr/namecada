@@ -27,6 +27,31 @@ The web page is the floor, not a separate product: it checks what a page can
 reach (CORS-open APIs, and DNS once a DoH resolver lands) and says so plainly
 about the rest.
 
+## Measured ceiling
+
+`npm run cors` runs each provider's real request with an `Origin` header. On
+2026-12-13, across the 519 checked sources:
+
+| verdict | count |
+| --- | --- |
+| readable from a browser | 110 |
+| needs a preflight (not simulated) | 3 |
+| blocked (a hop has no CORS header) | 387 |
+| transport error | 5 |
+| DNS (readable via DoH) | 14 |
+
+Roughly a quarter of the catalogue, and the blocked rows are the wildcard
+hosts and bot-walled sites the app exists for. This is a snapshot of the
+provider's current request; a browser-specific endpoint could recover a few
+more (GitHub's API sends CORS, the page request it uses today does not), but
+only by duplicating rules per surface. Re-run the command before acting on the
+number.
+
+That is not enough to justify a second engine: a browser tier would be a
+visibly smaller product, and the blocked rows are the app's reason to exist.
+The web and extension work stays deferred until the ceiling changes
+materially.
+
 ## Requirements, not per-surface source lists
 
 Do not write "web: no, extension: yes" per source. Add one requirement set per
@@ -61,6 +86,10 @@ the app, so the same source can legitimately answer differently. Rules:
 
 ## Order
 
+0. **Measure the ceiling.** `npm run cors` runs every provider's real request
+   with an `Origin` header and reports whether a browser could read it, plus
+   the DNS rows that need DoH. Build the web tier only if that share justifies
+   it; the numbers decide between a local engine and no web checker at all.
 1. **DoH resolver in the web build.** Cheapest win and no install: a `Resolver`
    over `dns-json` replaces `SystemResolver` on the web, recovering the 14
    wildcard-subdomain rows in `adapters/dns.rs`.

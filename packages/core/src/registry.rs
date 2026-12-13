@@ -52,7 +52,15 @@ pub fn stats(manifest: &Manifest) -> RegistryStats {
 /// live returns every keyless provider the registry and the adapters know
 /// about, in a stable order (status, custom, then DNS).
 pub fn live(manifest: &Manifest) -> Result<Vec<Arc<dyn Provider>>, Error> {
-    let transport: Arc<dyn Transport> = Arc::new(HttpTransport::new());
+    live_with(manifest, Arc::new(HttpTransport::new()))
+}
+
+/// live_with is live with a caller-supplied transport. The probe uses it to
+/// observe the requests a provider would make (CORS); production uses live.
+pub fn live_with(
+    manifest: &Manifest,
+    transport: Arc<dyn Transport>,
+) -> Result<Vec<Arc<dyn Provider>>, Error> {
     let mut providers: Vec<Arc<dyn Provider>> = Vec::new();
 
     for spec in crate::adapters::status::status_specs() {

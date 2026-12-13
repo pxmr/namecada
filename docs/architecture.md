@@ -71,7 +71,8 @@ The root Cargo workspace holds both:
   connect budget.
 - `apps/cli/src/bin/serve.rs` — the NDJSON HTTP server; `capture.rs` records
   fixtures; `probe.rs` checks the sources that have no provider yet;
-  `inventory.rs` writes the provider ids the site reads (`npm run inventory`).
+  `inventory.rs` writes the provider ids the site reads (`npm run inventory`);
+  `cors.rs` reports which providers a browser could read (`npm run cors`).
 
 Two development binaries drive it:
 

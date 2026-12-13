@@ -60,6 +60,7 @@ Root scripts (run from the repo root):
 | `npm run probe` | live-probe the sources that have no provider, sorted into differs / challenge / blocked / keyed / shell / dead (on demand; `--save`/`--diff` keep a local history; promotes nothing) |
 | `npm run capture` | run providers live and write their fixtures (`npm run capture -- <label> --source <id>`) |
 | `npm run inventory` | regenerate `fixtures/inventory.json`, the provider ids the site reads |
+| `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |
 | `npm run tauri:build` | bundle the desktop app |
 | `npm run site:dev` | site dev server with hot reload on port `5222` |

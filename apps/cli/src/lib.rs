@@ -49,6 +49,11 @@ impl Flags {
         self.values(name).into_iter().next_back()
     }
 
+    /// has reports whether a switch was passed (a flag with no value).
+    pub fn has(&self, name: &str) -> bool {
+        self.pairs.iter().any(|(known, _)| known == name)
+    }
+
     pub fn values(&self, name: &str) -> Vec<&str> {
         self.pairs
             .iter()
