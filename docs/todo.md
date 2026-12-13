@@ -5,20 +5,40 @@ a paragraph belongs in the issue tracker.
 
 ## Surfaces
 
-- **Capability ladder before any new surface.** See [Surfaces](surfaces.md).
-  The web build is a static client of `serve`, so it checks nothing without a
-  backend. Tag each provider with what a request needs (`cors`, `raw-http`,
-  `dns`…), give each client a capability set, derive "checked" and a new "not
-  here" state, and add provenance to results — before building the extension
-  or the API, so neither invents its own availability model.
-- **DoH resolver for the browser build.** The first rung and the only one that
-  needs no install: a `Resolver` over `dns-json` replaces `SystemResolver` on
-  the web and recovers the 14 wildcard-subdomain rows in `adapters/dns.rs`.
-- **The site's checker slot is deliberately empty.** The site is the landing,
-  download and privacy pages; there is no name input until the browser tier or
-  the API can answer. Do not ship a box that fails at the first request.
+- **No browser or extension tier for now.** `npm run cors` measured 110 of the
+  520 checked sources as readable from a page (3 more need a preflight, 14 DNS
+  rows need DoH). That is not enough to justify a second engine, and the 387
+  blocked rows are the app's reason to exist. The site's checker slot stays
+  empty. Re-run the audit if the ceiling could have changed; the reasoning and
+  the capability ladder remain in [Surfaces](surfaces.md).
+
+## Desktop release
+
+- **Add the updater secret and dry-run the matrix.** The private half of
+  `~/.config/namecada/updater.key` belongs in the `TAURI_SIGNING_PRIVATE_KEY`
+  secret; without it the workflow fails on purpose. Then run **Desktop** from
+  the Actions tab on `main` (`workflow_dispatch`): it builds Linux, macOS and
+  Windows and skips `publish`. The checklist is in
+  [Distribution](distribution.md#dry-run).
+- **Sign the macOS build.** Notarization needs the Apple Developer Program
+  ($99/year) and the `APPLE_*` secrets. Until then the workflow ad-hoc signs
+  and Gatekeeper still asks the user to bypass it.
+- **Sign the Windows build.** SmartScreen warns about the unknown publisher.
+  SignPath is free for open source; Azure Trusted Signing is the paid route.
+- **Stable asset aliases.** Upload `namecada-universal.apk` and
+  `namecada-arm64-v8a.apk` (plus `.sha256`) with every release, then point the
+  site at `releases/latest/download/<name>` and drop the build-time redirect
+  resolution and the `release: published` site rebuild.
+
+## Distribution
+
+- **Winget and Homebrew.** Thin wrappers over the release assets. Do them after
+  signing so they do not amplify the unsigned warning.
 
 ## Sources
+
+- **Promote the next keyless source.** `npm run probe` lists the candidates;
+  one more source is worth more than another surface.
 
 - **Capture a Discord fixture.** The adapter is only exercised against
   hand-written payloads, so a shape change would not show up: `npm run capture
