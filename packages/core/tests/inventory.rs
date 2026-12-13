@@ -1,4 +1,4 @@
-//! The committed inventory is what the site uses to mark a source "checked".
+//! The committed inventory is what the site counts its checked sources from.
 //! It is generated, never edited: `npm run inventory` rewrites it.
 
 use std::collections::BTreeSet;

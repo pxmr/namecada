@@ -75,9 +75,9 @@ the app, so the same source can legitimately answer differently. Rules:
    `fetch` transport. Do it after 1–2 so the extension only advertises
    capabilities rather than inventing a second availability model.
 
-The site already carries the landing page, the generated source catalogue and
-one page per source; its checker slot stays empty until the browser tier (or
-the API) can answer something. A search box that errors is worse than no box.
+The site carries the landing, download and privacy pages; its checker slot stays
+empty until the browser tier (or the API) can answer something. A search box
+that errors is worse than no box.
 
 The app stays the answer on mobile: Chrome Android has no extensions, Firefox
 Android a subset, and iOS Safari extensions cannot resolve DNS or run a long

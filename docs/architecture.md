@@ -210,8 +210,8 @@ then `npm run site:dev` (hot reload on `:5222`) or `npm run site:dev:host`
 writes `apps/site/dist`, which is the only thing the nginx image copies; the
 HTML and CSS stay framework-free. Pages are generated from
 `fixtures/sources.json` and `fixtures/inventory.json` (the provider ids;
-`npm run inventory` rewrites it), so the catalogue, the per-source pages and
-the counts cannot drift from the registry. With the machine-level dev proxy used here
+`npm run inventory` rewrites it), so the counts cannot drift from the registry.
+The footer links every page: home, download and privacy. With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are
 `http://app.namecada.localhost:7357` (app, upstream `5220`) and
 `http://namecada.localhost:7357` (site, upstream `5222`): the bare name is the

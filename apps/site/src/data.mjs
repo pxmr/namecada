@@ -11,12 +11,6 @@ export const SITE = {
 	name: 'Namecada'
 };
 
-const CHARS = {
-	ldh: 'letters, digits and hyphens',
-	underscore: 'letters, digits, hyphens and underscores',
-	handle: 'letters, digits, hyphens, underscores and dots'
-};
-
 function readJson(name) {
 	return JSON.parse(readFileSync(new URL(name, FIXTURES), 'utf8'));
 }
@@ -25,45 +19,17 @@ export function load() {
 	const { sources } = readJson('sources.json');
 	const checked = new Set(readJson('inventory.json').checked);
 
-	const rows = sources
-		.map((source) => {
-			const status = checked.has(source.id) ? 'checked' : source.keyed ? 'keyed' : 'missing';
-			return { ...source, checked: status === 'checked', status };
-		})
-		.sort(
-			(a, b) =>
-				a.platformName.localeCompare(b.platformName, 'en', { sensitivity: 'base' }) ||
-				a.id.localeCompare(b.id)
-		);
+	const rows = sources.map((source) => ({
+		...source,
+		checked: checked.has(source.id),
+		keyed: source.keyed === true
+	}));
 
-	const count = (status) => rows.filter((row) => row.status === status).length;
+	const count = (predicate) => rows.filter(predicate).length;
 	return {
-		rows,
 		total: rows.length,
-		checked: count('checked'),
-		keyed: count('keyed'),
-		missing: count('missing')
+		checked: count((row) => row.checked),
+		keyed: count((row) => !row.checked && row.keyed),
+		missing: count((row) => !row.checked && !row.keyed)
 	};
-}
-
-export function statusLabel(status) {
-	if (status === 'checked') return 'Checked';
-	if (status === 'keyed') return 'Needs a key';
-	return 'Not checked';
-}
-
-export function charsLabel(chars) {
-	return CHARS[chars] ?? CHARS.ldh;
-}
-
-export function lengthLabel(source) {
-	if (!source.minLength && !source.maxLength) return 'No documented limit';
-	if (source.minLength && source.maxLength)
-		return `${source.minLength}–${source.maxLength} characters`;
-	if (source.maxLength) return `Up to ${source.maxLength} characters`;
-	return `At least ${source.minLength} characters`;
-}
-
-export function template(source) {
-	return source.nameTemplate ?? '%s';
 }

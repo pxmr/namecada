@@ -14,10 +14,9 @@ a paragraph belongs in the issue tracker.
 - **DoH resolver for the browser build.** The first rung and the only one that
   needs no install: a `Resolver` over `dns-json` replaces `SystemResolver` on
   the web and recovers the 14 wildcard-subdomain rows in `adapters/dns.rs`.
-- **The site's checker slot is deliberately empty.** The landing page, the
-  generated catalogue and the per-source pages are built; there is no name
-  input until the browser tier or the API can answer. Do not ship a box that
-  fails at the first request.
+- **The site's checker slot is deliberately empty.** The site is the landing,
+  download and privacy pages; there is no name input until the browser tier or
+  the API can answer. Do not ship a box that fails at the first request.
 
 ## Sources
 

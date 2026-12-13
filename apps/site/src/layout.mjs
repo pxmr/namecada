@@ -26,26 +26,16 @@ const MARK = `<svg viewBox="0 0 24 24" class="mark" aria-hidden="true">
 	<rect width="24" height="24" fill="currentColor" mask="url(#lens)" />
 </svg>`;
 
-function navLink(href, label, active) {
-	const current = active ? ' aria-current="page"' : '';
-	return `<a href="${href}"${current}>${label}</a>`;
-}
-
-export function header(section) {
+export function header() {
 	return `<header class="site-header">
 	<a class="brand" href="/">${MARK}<span>Namecada</span></a>
-	<nav aria-label="Site">
-		${navLink('/sources/', 'Sources', section === 'sources')}
-		${navLink('/download/', 'Download', section === 'download')}
-		${navLink('/how/', 'How it works', section === 'how')}
-	</nav>
 </header>`;
 }
 
+// The footer is the site map: every page is linked here, and nowhere else.
 const FOOTER = `<footer>
-	<a href="https://github.com/pxmr/namecada">Source</a>
-	<a href="https://github.com/pxmr/namecada/tree/main/docs">Documentation</a>
-	<a href="https://github.com/pxmr/namecada/issues">Issues</a>
+	<a href="/">Home</a>
+	<a href="/download/">Download</a>
 	<a href="/privacy/">Privacy</a>
 </footer>`;
 
@@ -68,31 +58,8 @@ export function head({ title, description, path }) {
 	<meta name="twitter:image" content="${SITE.url}/banner.png" />`;
 }
 
-export function body({ section, main }) {
-	return `${header(section)}
+export function body({ main }) {
+	return `${header()}
 ${main}
 ${FOOTER}`;
-}
-
-// documentFor is used for pages that never pass through Vite's HTML pipeline
-// (one per source) and by the dev server. `css` is the stylesheet link the
-// build emitted, so the generated pages share the hashed asset.
-export function documentFor(page, css) {
-	return `<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="referrer" content="no-referrer" />
-		<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#100e0b" media="(prefers-color-scheme: dark)" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		${css}
-		${head(page)}
-	</head>
-	<body>
-		${body(page)}
-	</body>
-</html>
-`;
 }

@@ -19,10 +19,10 @@ commands and conventions.
   `live_providers` and streams `events.rs` shapes over an IPC channel from the
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
-- `apps/site/` — the static site served at `namecada.com`: a landing page, the
-  source catalogue and one page per source, plain HTML/CSS bundled by Vite,
-  plus its nginx config, image and the compose file for the host stack. The
-  pages are generated at build time from `fixtures/sources.json` and
+- `apps/site/` — the static site served at `namecada.com`: a landing page, a
+  download page and a privacy page, plain HTML/CSS bundled by Vite, plus its
+  nginx config, image and the compose file for the host stack. The counts are
+  generated at build time from `fixtures/sources.json` and
   `fixtures/inventory.json`; `npm run inventory` refreshes the latter and a
   core test fails when it drifts. Its own package with its own lockfile
   (`npm --prefix apps/site install`), deliberately outside the root workspace

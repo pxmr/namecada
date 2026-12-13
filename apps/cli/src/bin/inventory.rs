@@ -1,8 +1,8 @@
 //! inventory prints the ids that have a provider, as JSON.
 //!
-//! The site reads the committed copy (`fixtures/inventory.json`) to badge each
-//! row "checked", so the build never has to run Rust. A core test fails when the
-//! file and the live registry disagree.
+//! The site reads the committed copy (`fixtures/inventory.json`) to count the
+//! checked sources, so the build never has to run Rust. A core test fails when
+//! the file and the live registry disagree.
 
 use std::error::Error;
 
