@@ -13,6 +13,8 @@ as it lands. Input is taken as-is: a source that cannot hold the name reports
   behind its verdict.
 - [Architecture](docs/architecture.md): engine, adapters, caching, fixtures and
   how to add a source.
+- [Surfaces](docs/surfaces.md): the capability ladder from web page to
+  extension to app, and the optional API.
 - [Platform backlog](docs/platforms.md): candidates and per-source notes.
 - [Android setup](docs/android.md): SDK, NDK and Rust target for the mobile
   build.
