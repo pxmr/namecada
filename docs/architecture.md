@@ -166,7 +166,7 @@ row that never answers.
     them in a menu with a clear action.
 - `apps/site/` — the SvelteKit site for `namecada.com`: a landing page with the
   web checker at `/check/`, one page per surface (Android, Linux, macOS,
-  Windows, extension, web), a downloads index, an about page, a privacy page
+  Windows, extension), a downloads index, an about page, a privacy page
   and a legal notice.
   `adapter-static` prerenders every route into `build/`; the client router takes
   over after the first load. The footer links every page. Counts come from

@@ -237,49 +237,6 @@ export function extension(data) {
 	};
 }
 
-export function web(data) {
-	return {
-		path: '/web/',
-		title: 'Web | Namecada',
-		description:
-			'The web checker: what a browser can read, and what needs the app or the extension.',
-		main: `<main>
-	<h1>The web checker</h1>
-	<p class="lede">
-		The web checker runs the sources a browser is allowed to read: the status table and the
-		RDAP domain registries that send CORS headers. It runs ${data.web} of the app's
-		${data.checked} sources; the rest need the app or the extension.
-	</p>
-
-	<div class="actions">
-		<a class="button" href="/">Check a name</a>
-		<a class="button secondary" href="/extension/">Extension</a>
-	</div>
-
-	<h2>Why a subset</h2>
-	<p>
-		A page cannot read a cross-origin response without CORS headers, and JavaScript cannot
-		resolve DNS. The wildcard hosts and bot-walled sites are exactly the ones that stay
-		out of reach; the results page shows the exact count for each check.
-	</p>
-	<p class="note">
-		The measurement and the reasoning are in
-		<a href="${REPO}/blob/main/docs/surfaces.md">docs/surfaces.md</a>.
-	</p>
-
-	<h2>What to use instead</h2>
-	<p>
-		The <a href="/extension/">extension prototype</a> checks every status-only source from
-		the browser; the <a href="/android/">app</a> checks everything.
-	</p>
-
-	<p class="note">
-		This site is static: no account, no cookies, no analytics.
-	</p>
-</main>`
-	};
-}
-
 export function about(data) {
 	return {
 		path: '/about/',
@@ -324,9 +281,8 @@ export function about(data) {
 	<p>
 		${data.total - data.checked} sources are not checked: ${data.missing} have no keyless
 		signal, ${data.keyed} need a key. They stay named instead of being hidden. A surface can
-		also be unable to reach a source the app can, which is why the
-		<a href="/web/">web page</a> and the <a href="/extension/">extension</a> say what they
-		cover.
+		also be unable to reach a source the app can, which is why the results page and the
+		<a href="/extension/">extension</a> say what they cover.
 	</p>
 
 	<h2>Two machines can disagree</h2>

@@ -25,7 +25,7 @@ repository; see `docs/architecture.md#hosts`.
   and is driven by `apps/desktop/package.json`.
 - `apps/site/` — the SvelteKit site served at `namecada.com`: a landing page
   with the browser checker on `/check/`, one page per surface (Android, Linux,
-  macOS, Windows, extension, web), a downloads index, an about page, a privacy
+  macOS, Windows, extension), a downloads index, an about page, a privacy
   page and a legal notice. `adapter-static` prerenders every route into
   `apps/site/build`; the client router handles navigation after the first
   load. Page data comes from `fixtures/` (inventory, status specs, CORS audit);

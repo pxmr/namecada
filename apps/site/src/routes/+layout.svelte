@@ -74,7 +74,6 @@
 			<p class="footer-title">Project</p>
 			<a href="/">Home</a>
 			<a href="/download/">Downloads</a>
-			<a href="/web/">Web</a>
 			<a href="/about/">About</a>
 			<a href={REPO}>GitHub</a>
 		</div>

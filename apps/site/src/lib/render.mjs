@@ -12,7 +12,6 @@ import {
 	android,
 	notFound,
 	privacy,
-	web,
 	windows
 } from './pages.mjs';
 
@@ -24,7 +23,6 @@ export const STATIC_PATHS = [
 	'/macos/',
 	'/windows/',
 	'/extension/',
-	'/web/',
 	'/about/',
 	'/privacy/',
 	'/legal/',
@@ -41,7 +39,6 @@ export function pageFor(pathname) {
 	if (name === '/macos/' || name === '/macos') return macos(data);
 	if (name === '/windows/' || name === '/windows') return windows(data);
 	if (name === '/extension/' || name === '/extension') return extension(data);
-	if (name === '/web/' || name === '/web') return web(data);
 	if (name === '/about/' || name === '/about') return about(data);
 	if (name === '/privacy/' || name === '/privacy') return privacy(data);
 	if (name === '/legal/' || name === '/legal') return legal(data);
