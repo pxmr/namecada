@@ -15,9 +15,10 @@ export function home(data) {
 		main: `<main class="home">
 	<h1>Check a name across the open web.</h1>
 	<p class="lede">
-		Check one name across ${data.checked} sources — domains, package registries and
-		handles — in one pass on your device. No account, no server, no tracking. Open
-		source, for Android, Linux, macOS, Windows and Chrome.
+		Type a name and Namecada asks ${data.checked} sources if it's taken: domain registries,
+		package registries and the sites that hand out usernames. You get the answers on one
+		page, worked out on your device. No account, nothing sent to us, and the code is open
+		source.
 	</p>
 
 	<form id="web-check" class="web-check">
