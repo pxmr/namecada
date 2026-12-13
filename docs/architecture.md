@@ -165,8 +165,9 @@ row that never answers.
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
 - `apps/site/` — the SvelteKit site for `namecada.com`: a landing page with the
-  home checker, one page per surface (Android, Linux, macOS, Windows, extension,
-  web), a downloads index, an about page, a privacy page and a legal notice.
+  web checker at `/check/`, one page per surface (Android, Linux, macOS,
+  Windows, extension, web), a downloads index, an about page, a privacy page
+  and a legal notice.
   `adapter-static` prerenders every route into `build/`; the client router takes
   over after the first load. The footer links every page. Counts come from
   `fixtures/`; there is no backend. It is its own package
@@ -186,13 +187,13 @@ builds and release pipelines, not separate codebases.
 
 ```
 namecada.com                     app.namecada.com
-SSG site + home checker      →   web app
+SSG site + web checker       →   web app
         ↑                                  │
         └────────── logo / back ───────────┘
 ```
 
 - `namecada.com` is `apps/site`: prerendered HTML, every page that should rank,
-  the downloads and legal pages, and the home checker as the front door. It is
+  the downloads and legal pages, and the web checker as the front door. It is
   the canonical host and has no backend. Its nginx image is the site deployment.
 - `app.namecada.com` is the web app: the `apps/web` client, whether it checks in
   the browser, calls `/v1`, or does both. How many sources it can check is a
@@ -203,9 +204,10 @@ One repository, two deployables. Share the result types and the `CheckClient`
 seam (`apps/web/src/lib/api.ts`), fixtures and design tokens. Keep builds and
 releases independent, so a copy change on the site does not redeploy the app.
 
-The handoff runs both ways. The home checker sends the name it already has to
-`https://app.namecada.com/?q=<name>` and says what the app adds. The app links
-back to `https://namecada.com/`. Neither embeds the other.
+The handoff runs both ways. The web checker carries the name to the app as
+`https://app.namecada.com/?q=<name>` once it ships; today "Get the app" points
+at the download page. The app links back to `https://namecada.com/`. Neither
+embeds the other.
 
 SEO is deliberately one-sided: every page that should rank lives on
 `namecada.com`. `app.namecada.com` is `noindex`, absent from `sitemap.xml`, and
@@ -218,8 +220,9 @@ Each origin owns its policy:
 - If the app uses the API, keep it same-origin at `app.namecada.com/v1`; a
   separate `api.` host would add CORS and another certificate for no benefit.
 - A checker that fetches sources directly needs `connect-src` for those
-  origins; an app that only calls `/v1` needs `'self'`. Keep those policies on
-  their own host instead of widening one for both.
+  origins; the site uses `https:` because the source list changes. An app that
+  only calls `/v1` needs `'self'`. Keep those policies on their own host
+  instead of widening one for both.
 - The app owns its storage, service worker and, if accounts arrive, its
   host-only cookies. The site keeps its own CSP and none of that state.
 - The app may be a SPA; that is fine because it is not an indexable surface.
@@ -228,7 +231,7 @@ Each origin owns its policy:
   A separate brand domain is also out; it starts from zero and splits the
   brand.
 
-The home checker is part of the site, not a second app: it is the zero-friction
+The web checker is part of the site, not a second app: it is the zero-friction
 entry point and hands off to the app for the complete report.
 
 ## Development

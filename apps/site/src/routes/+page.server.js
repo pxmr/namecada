@@ -1,5 +1,6 @@
-import { pageFor } from '#lib/render.mjs';
+import { load as siteData } from '#lib/data.mjs';
 
 export function load() {
-	return { page: pageFor('/') };
+	const data = siteData();
+	return { web: data.web, checked: data.checked };
 }

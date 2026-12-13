@@ -6,7 +6,6 @@ import {
 	about,
 	download,
 	extension,
-	home,
 	legal,
 	linux,
 	macos,
@@ -36,7 +35,6 @@ export function pageFor(pathname) {
 	const data = load();
 	const name = pathname.replace(/\/index\.html$/, '/');
 
-	if (name === '/' || name === '/index.html') return home(data);
 	if (name === '/download/' || name === '/download') return download(data);
 	if (name === '/android/' || name === '/android') return android(data);
 	if (name === '/linux/' || name === '/linux') return linux(data);

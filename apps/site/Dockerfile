@@ -1,5 +1,5 @@
 # The static site. The build context is the repository root because the pages
-# are generated from fixtures/; only dist/ reaches the nginx image.
+# load their counts from fixtures/; only build/ reaches the nginx image.
 #
 # Built and pushed to ghcr.io/pxmr/namecada-site by
 # .github/workflows/site.yml; deployed from apps/site/compose.yaml.
@@ -10,8 +10,8 @@ COPY apps/site/package.json apps/site/package-lock.json ./
 RUN npm ci
 
 COPY apps/site/ ./
-# The generator reads ../../fixtures from the site directory; from /site that
-# is /fixtures.
+# The site reads ../../fixtures from its directory; from /site that is
+# /fixtures.
 COPY fixtures/ /fixtures/
 RUN npm run build
 

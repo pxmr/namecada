@@ -31,7 +31,30 @@ function readJson(name) {
 export function load() {
 	const { sources } = readJson('sources.json');
 	const checked = new Set(readJson('inventory.json').checked);
-	const status = new Set(readJson('status-specs.json').specs.map((spec) => spec.id));
+	const table = readJson('status-specs.json');
+	const status = new Set(table.specs.map((spec) => spec.id));
+	const sourceIds = new Set(sources.map((source) => source.id));
+	const readable = new Set(
+		readJson('cors.json')
+			.filter((row) => row.verdict === 'readable')
+			.map((row) => row.id)
+	);
+
+	// The browser checker is the status table plus RDAP, filtered by the CORS
+	// audit. Keep the count here so the home page does not load the entire
+	// checker just to say how many sources it runs.
+	const seen = new Set();
+	let web = 0;
+	for (const row of table.rdap ?? []) {
+		if (!readable.has(row.id) || !sourceIds.has(row.id) || seen.has(row.id)) continue;
+		seen.add(row.id);
+		web += 1;
+	}
+	for (const spec of table.specs) {
+		if (!readable.has(spec.id) || !sourceIds.has(spec.id) || seen.has(spec.id)) continue;
+		seen.add(spec.id);
+		web += 1;
+	}
 
 	const rows = sources.map((source) => ({
 		...source,
@@ -46,6 +69,7 @@ export function load() {
 		keyed: count((row) => !row.checked && row.keyed),
 		missing: count((row) => !row.checked && !row.keyed),
 		status: status.size,
+		web,
 		release
 	};
 }

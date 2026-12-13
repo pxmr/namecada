@@ -24,12 +24,13 @@ repository; see `docs/architecture.md#hosts`.
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
 - `apps/site/` — the SvelteKit site served at `namecada.com`: a landing page
-  with the home checker, one page per surface (Android, Linux, macOS, Windows,
-  extension, web), a downloads index, an about page, a privacy page and a legal
-  notice. `adapter-static` prerenders every route into `apps/site/build`; the
-  client router handles navigation after the first load. Page data comes from
-  `fixtures/` (inventory, status specs, CORS audit); `npm run inventory` and
-  `npm run specs` refresh the generated files and a core test fails on drift.
+  with the browser checker on `/check/`, one page per surface (Android, Linux,
+  macOS, Windows, extension, web), a downloads index, an about page, a privacy
+  page and a legal notice. `adapter-static` prerenders every route into
+  `apps/site/build`; the client router handles navigation after the first
+  load. Page data comes from `fixtures/` (inventory, status specs, CORS audit);
+  `npm run inventory` and `npm run specs` refresh the generated files and a
+  core test fails on drift.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.

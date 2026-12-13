@@ -2,109 +2,8 @@
 // meta plus the `main` markup; the layout adds the chrome.
 
 import { REPO } from './constants.mjs';
-import { ICONS } from './icons.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
-
-export function home(data) {
-	return {
-		path: '/',
-		title: 'Namecada | Check a name across the open web',
-		description:
-			'Check one name across domains, package registries and handles. Every source, its request and the rule behind its verdict are documented.',
-		main: `<main class="home">
-	<h1>Check a name across the open web.</h1>
-	<p class="lede">
-		Type a name and Namecada asks ${data.checked} sources if it's taken: domain registries,
-		package registries and the sites that hand out usernames. You get the answers on one
-		page, worked out on your device. No account, nothing sent to us, and the code is open
-		source.
-	</p>
-
-	<form id="web-check" class="web-check">
-		<label class="sr-only" for="web-name">Name to check</label>
-		<input
-			id="web-name"
-			name="name"
-			type="text"
-			placeholder="your name"
-			autocomplete="off"
-			autocapitalize="none"
-			spellcheck="false"
-		/>
-		<button type="submit" class="button">Check</button>
-	</form>
-	<p class="note" id="web-scope">
-		This page checks the sources a browser can read; the app checks the rest.
-	</p>
-
-	<section id="web-report" class="web-report" hidden aria-live="polite">
-		<p id="web-summary" class="web-summary"></p>
-		<div class="table-wrap">
-			<table>
-				<thead>
-					<tr>
-						<th scope="col">Source</th>
-						<th scope="col">Status</th>
-						<th scope="col">Detail</th>
-					</tr>
-				</thead>
-				<tbody id="web-results"></tbody>
-			</table>
-		</div>
-		<p id="web-note" class="note"></p>
-	</section>
-
-	<ul class="platforms" aria-label="Choose a platform">
-		<li>
-			<a href="/android/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.android}" /></svg>
-				<span>Android</span>
-			</a>
-		</li>
-		<li>
-			<a href="/linux/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.linux}" /></svg>
-				<span>Linux</span>
-			</a>
-		</li>
-		<li>
-			<a href="/macos/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.apple}" /></svg>
-				<span>macOS</span>
-			</a>
-		</li>
-		<li>
-			<a href="/windows/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.windows}" /></svg>
-				<span>Windows</span>
-			</a>
-		</li>
-		<li>
-			<a href="/extension/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.googlechrome}" /></svg>
-				<span>Chrome</span>
-			</a>
-		</li>
-	</ul>
-
-	<div class="actions">
-		<a class="button" href="${data.release.universal}">Download for Android</a>
-		<a class="button secondary" href="/download/">See all downloads</a>
-	</div>
-	<p class="note">
-		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
-		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
-		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
-	</p>
-	<p class="note">
-		${data.total - data.checked} sources are not checked yet (${data.missing} without a
-		keyless signal, ${data.keyed} keyed), and a verdict is a snapshot, not a promise.
-		<a href="/about/">What a verdict means</a>.
-	</p>
-</main>`
-	};
-}
 
 export function download(data) {
 	return {
@@ -114,8 +13,8 @@ export function download(data) {
 		main: `<main>
 	<h1>Downloads</h1>
 	<p class="lede">
-		Install the app on your platform. It is the only complete checker; the home page checks
-		what a browser can read, and the extension covers the status-only sources.
+		Install the app on your platform. It is the only complete checker; the web checker
+		covers what a browser can read, and the extension covers the status-only sources.
 	</p>
 
 	<div class="products">
@@ -330,8 +229,8 @@ export function extension(data) {
 
 	<h2>Why it exists</h2>
 	<p>
-		The home page runs the readable subset; host permissions lift the CORS limit for every
-		status source. The build and the limits are in
+		The web checker runs the readable subset; host permissions lift the CORS limit for
+		every status source. The build and the limits are in
 		<a href="${REPO}/blob/main/docs/extension.md">docs/extension.md</a>.
 	</p>
 </main>`
@@ -343,17 +242,17 @@ export function web(data) {
 		path: '/web/',
 		title: 'Web | Namecada',
 		description:
-			'Why there is no browser checker: what a page can read, and what needs the app or the extension.',
+			'The web checker: what a browser can read, and what needs the app or the extension.',
 		main: `<main>
-	<h1>Web</h1>
+	<h1>The web checker</h1>
 	<p class="lede">
-		The home page checks the sources a browser is allowed to read: the status table and the
-		RDAP domain registries that send CORS headers. It is a subset of the app's
+		The web checker runs the sources a browser is allowed to read: the status table and the
+		RDAP domain registries that send CORS headers. It runs ${data.web} of the app's
 		${data.checked} sources; the rest need the app or the extension.
 	</p>
 
 	<div class="actions">
-		<a class="button" href="/">Run a check</a>
+		<a class="button" href="/">Check a name</a>
 		<a class="button secondary" href="/extension/">Extension</a>
 	</div>
 
@@ -361,7 +260,7 @@ export function web(data) {
 	<p>
 		A page cannot read a cross-origin response without CORS headers, and JavaScript cannot
 		resolve DNS. The wildcard hosts and bot-walled sites are exactly the ones that stay
-		out of reach; the exact count is on the home page.
+		out of reach; the results page shows the exact count for each check.
 	</p>
 	<p class="note">
 		The measurement and the reasoning are in
