@@ -281,12 +281,25 @@ footer {
 	max-width: var(--page);
 	margin: 0 auto;
 	padding: 0 1.25rem 3rem;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1.25rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 1.75rem;
 	border-top: 1px solid var(--line);
 	padding-top: 1.5rem;
 	font-size: 0.875rem;
+}
+
+.footer-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.footer-title {
+	margin: 0 0 0.2rem;
+	font-weight: 600;
+	font-size: 0.8125rem;
+	color: var(--fg);
 }
 
 footer a {
