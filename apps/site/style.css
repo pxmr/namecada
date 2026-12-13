@@ -175,20 +175,22 @@ pre {
 .platforms {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem 1.5rem;
-	margin: 1.5rem 0 0;
+	align-items: flex-start;
+	gap: 2rem 2.75rem;
+	margin: 3rem 0 0;
 	padding: 0;
 	list-style: none;
 }
 
 main .platforms a {
-	display: inline-flex;
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 0.45rem;
+	gap: 0.6rem;
 	color: var(--muted);
 	text-decoration: none;
-	font-size: 0.875rem;
+	font-size: 0.9375rem;
+	transition: color 120ms ease;
 }
 
 main .platforms a:hover {
@@ -196,8 +198,8 @@ main .platforms a:hover {
 }
 
 .platforms svg {
-	width: 1.1rem;
-	height: 1.1rem;
+	width: 2.25rem;
+	height: 2.25rem;
 	fill: currentColor;
 }
 

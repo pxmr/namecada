@@ -20,17 +20,7 @@ export function home(data) {
 		sources.
 	</p>
 
-	<div class="actions">
-		<a class="button" href="${data.release.universal}">Download for Android</a>
-		<a class="button secondary" href="/download/">See all downloads</a>
-	</div>
-	<p class="note">
-		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
-		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
-		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
-	</p>
-
-	<ul class="platforms" aria-label="Download by platform">
+	<ul class="platforms" aria-label="Choose a platform">
 		<li>
 			<a href="/mobile/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.android}" /></svg>
@@ -61,7 +51,23 @@ export function home(data) {
 				<span>Chrome</span>
 			</a>
 		</li>
+		<li>
+			<a href="/web/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.web}" /></svg>
+				<span>Web</span>
+			</a>
+		</li>
 	</ul>
+
+	<div class="actions">
+		<a class="button" href="${data.release.universal}">Download for Android</a>
+		<a class="button secondary" href="/download/">See all downloads</a>
+	</div>
+	<p class="note">
+		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
+		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
+		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
+	</p>
 
 	<ul class="points">
 		<li>
