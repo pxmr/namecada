@@ -30,14 +30,14 @@ about the rest.
 ## Measured ceiling
 
 `npm run cors` runs each provider's real request with an `Origin` header. On
-2026-12-13, across the 519 checked sources:
+2026-12-13, across the 520 checked sources:
 
 | verdict | count |
 | --- | --- |
 | readable from a browser | 110 |
 | needs a preflight (not simulated) | 3 |
-| blocked (a hop has no CORS header) | 387 |
-| transport error | 5 |
+| blocked (a hop has no CORS header) | 389 |
+| transport error | 4 |
 | DNS (readable via DoH) | 14 |
 
 Roughly a quarter of the catalogue, and the blocked rows are the wildcard

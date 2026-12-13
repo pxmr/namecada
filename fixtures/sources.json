@@ -1015,8 +1015,7 @@
       "paid": false,
       "minLength": 0,
       "maxLength": 0,
-      "keyed": false,
-      "note": "bot wall"
+      "keyed": false
     },
     {
       "id": "kaggle",

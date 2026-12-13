@@ -187,6 +187,9 @@ static SPECS: &[StatusSpec] = &[
     spec("behance", "https://www.behance.net/%s"),
     spec("replicate", "https://replicate.com/%s"),
     spec("x", "https://x.com/%s"),
+    // A profile is server-rendered HTML: 200 taken, 404 free. Cloudflare
+    // answers 403/429 under load, which reads unknown and is never cached.
+    spec_with("opensea", "https://opensea.io/%s", DEFAULT_CODES, HTML_ACCEPT),
     spec("snapchat", "https://www.snapchat.com/@%s"),
     spec("strava", "https://www.strava.com/athletes/%s"),
     spec("swift-package-index", "https://swiftpackageindex.com/%s"),
