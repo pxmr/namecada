@@ -1,12 +1,11 @@
 <script>
-	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 
 	let { value = '', compact = false, autofocus = false } = $props();
 
 	let input;
 
-	onMount(() => {
+	$effect(() => {
 		if (autofocus) input?.focus();
 	});
 

@@ -13,20 +13,16 @@
 	const query = $derived(browser ? (page.url.searchParams.get('q') ?? '') : '');
 </script>
 
-{#if !onHome}
-	<header class="site-header" class:check-header={onCheck} class:wide={onCheck}>
-		<Brand />
-
-		{#if onCheck}
-			<SearchForm compact value={query} />
-		{:else}
-			<nav class="site-nav" aria-label="Primary">
-				<a href="/download/">Downloads</a>
-				<a href="/about/">About</a>
-			</nav>
-		{/if}
-	</header>
-{/if}
+<header class="site-header" class:check-header={onCheck}>
+	<Brand />
+	<SearchForm compact autofocus={onHome} value={onCheck ? query : ''} />
+	{#if !onCheck}
+		<nav class="site-nav" aria-label="Primary">
+			<a href="/download/">Downloads</a>
+			<a href="/about/">About</a>
+		</nav>
+	{/if}
+</header>
 
 {@render children()}
 
@@ -39,7 +35,7 @@
 		<a href={REPO}>GitHub</a>
 	</footer>
 {:else}
-	<footer class:wide={onCheck}>
+	<footer>
 		<div class="footer-group">
 			<p class="footer-title">Install</p>
 			<a href="/android/">Android</a>
