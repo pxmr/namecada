@@ -142,7 +142,7 @@ main.home {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	max-width: 40rem;
+	max-width: var(--page-wide);
 	padding-top: 0;
 	padding-bottom: 0;
 	text-align: center;
@@ -223,16 +223,18 @@ main.home .search-form {
 	flex: 1 1 auto;
 	gap: 0.5rem;
 	align-items: stretch;
-	max-width: 38rem;
+	width: 100%;
+	max-width: 46rem;
 	margin: 2rem auto 0;
 }
 
 .search-form input {
 	flex: 1 1 auto;
 	min-width: 0;
-	padding: 0.9rem 1.1rem;
+	min-height: 3.5rem;
+	padding: 0 1.25rem;
 	border: 1px solid var(--line);
-	border-radius: 0.75rem;
+	border-radius: 999px;
 	background: var(--card);
 	color: inherit;
 	font: inherit;
@@ -245,6 +247,10 @@ main.home .search-form {
 }
 
 .search-form button {
+	min-width: 6.5rem;
+	min-height: 3.5rem;
+	padding: 0 1.5rem;
+	border-radius: 999px;
 	font: inherit;
 	cursor: pointer;
 }
@@ -256,13 +262,21 @@ main.home .search-form {
 
 .search-form.compact {
 	flex: 1 1 auto;
+	width: auto;
 	max-width: none;
 	margin: 0;
 }
 
 .search-form.compact input {
-	padding: 0.65rem 0.9rem;
+	min-height: 2.75rem;
+	padding: 0 1rem;
 	font-size: 1rem;
+}
+
+.search-form.compact button {
+	min-width: 0;
+	min-height: 2.75rem;
+	padding: 0 1.1rem;
 }
 
 .check {

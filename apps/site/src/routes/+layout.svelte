@@ -12,7 +12,7 @@
 	const query = $derived(browser ? (page.url.searchParams.get('q') ?? '') : '');
 </script>
 
-<header class="site-header" class:check-header={onCheck} class:wide={onCheck}>
+<header class="site-header" class:check-header={onCheck} class:wide={onCheck || onHome}>
 	<a class="brand" href="/">
 		<svg viewBox="0 0 24 24" class="mark" aria-hidden="true">
 			<defs>
@@ -61,7 +61,7 @@
 		<a href={REPO}>GitHub</a>
 	</footer>
 {:else}
-	<footer class:wide={onCheck}>
+	<footer class:wide={onCheck || onHome}>
 		<div class="footer-group">
 			<p class="footer-title">Install</p>
 			<a href="/android/">Android</a>
