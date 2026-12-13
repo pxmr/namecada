@@ -18,7 +18,6 @@ export const LEGAL = {
 	hostAddress: '2 rue Kellermann, 59100 Roubaix, France',
 	hostPhone: '+33 9 72 10 10 07 (1007 from France)',
 	hostRetention: 'TODO: access-log retention',
-	copyright: 'The Namecada Authors',
 	jurisdiction: 'France',
 	updated: '13 December 2026'
 };

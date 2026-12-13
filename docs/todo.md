@@ -54,8 +54,9 @@ a paragraph belongs in the issue tracker.
   is no public on-demand right). GDPR art. 13(1)(a) and the CNIL still require
   the controller's identity and contact in the privacy notice, so full
   anonymity is not compatible with it. See [Legal](legal.md).
-- **Ship the license texts with the app bundles.** The legal page links the two
-  repository files; the binaries have not been checked for them.
+- **Ship the license texts with the app bundles.** The license lives in the
+  repository (`LICENSE-MIT`, `LICENSE-APACHE`); the binaries have not been checked
+  for it. A one-line mention on `/about` is enough for the site.
 
 ## Sources
 

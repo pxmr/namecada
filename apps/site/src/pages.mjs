@@ -220,19 +220,6 @@ export function legal() {
 		${esc(LEGAL.hostPhone)}
 	</p>
 
-	<h2>License and content</h2>
-	<p>
-		Namecada is free software, licensed under
-		<a href="${REPO}/blob/main/LICENSE-MIT">MIT</a> or
-		<a href="${REPO}/blob/main/LICENSE-APACHE">Apache-2.0</a>, at your option. The source
-		is at <a href="${REPO}">${REPO.replace('https://', '')}</a>.
-	</p>
-	<p>
-		The site's text and design are © 2026 ${esc(LEGAL.copyright)}. The names, logos and
-		marks of the checked sources belong to their owners; a verdict is not an endorsement
-		or a statement about a company.
-	</p>
-
 	<h2>Personal data and cookies</h2>
 	<p>
 		No account, no cookies, no analytics. The <a href="/privacy/">privacy notice</a>
