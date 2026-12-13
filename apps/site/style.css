@@ -92,7 +92,7 @@ h2 {
 	margin: 1rem 0 0;
 	font-size: 1.0625rem;
 	color: var(--muted);
-	text-wrap: pretty;
+	text-wrap: balance;
 }
 
 /* The home hero is centered; the prose pages and the cards stay left-aligned. */
@@ -307,6 +307,38 @@ pre {
 	border-radius: 0.75rem;
 	font-size: 0.875rem;
 	line-height: 1.5;
+}
+
+.benefits {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.25rem;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+	text-align: center;
+}
+
+.benefits strong {
+	display: block;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.benefits span {
+	display: block;
+	margin-top: 0.15rem;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	text-wrap: balance;
+}
+
+@media (max-width: 40rem) {
+	.benefits {
+		grid-template-columns: 1fr;
+		gap: 0.9rem;
+	}
 }
 
 .platforms {

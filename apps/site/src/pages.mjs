@@ -14,11 +14,22 @@ export function home(data) {
 			'Check one name across domains, package registries and handles. Every source, its request and the rule behind its verdict are documented.',
 		main: `<main class="home">
 	<h1>Check a name across the open web.</h1>
-	<p class="lede">
-		Domains, package registries and handles, checked in one pass by a single engine that
-		runs on your device. The app answers ${data.checked} of the ${data.total} documented
-		sources.
-	</p>
+	<p class="lede">One name, every source. Checked in a single pass.</p>
+
+	<ul class="benefits">
+		<li>
+			<strong>${data.checked} sources</strong>
+			<span>Domains, package registries and handles, in one pass.</span>
+		</li>
+		<li>
+			<strong>On your device</strong>
+			<span>No account, no server, no tracking.</span>
+		</li>
+		<li>
+			<strong>Open source</strong>
+			<span>MIT or Apache-2.0; every rule is public.</span>
+		</li>
+	</ul>
 
 	<form id="web-check" class="web-check">
 		<label class="sr-only" for="web-name">Name to check</label>
@@ -96,21 +107,6 @@ export function home(data) {
 		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
 	</p>
-	<ul class="points">
-		<li>
-			<strong>On your device.</strong> Every check runs locally, so there is no server to log
-			your searches.
-		</li>
-		<li>
-			<strong>No account, no tracking.</strong> Recent names and verdicts stay in local storage
-			on your machine.
-		</li>
-		<li>
-			<strong>Open source.</strong> MIT OR Apache-2.0; every source, request and verdict rule
-			is in the repository.
-		</li>
-	</ul>
-
 	<p class="note">
 		${data.total - data.checked} sources are not checked yet (${data.missing} without a
 		keyless signal, ${data.keyed} keyed), and a verdict is a snapshot, not a promise.
