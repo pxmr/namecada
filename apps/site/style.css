@@ -172,6 +172,35 @@ pre {
 	line-height: 1.5;
 }
 
+.platforms {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+main .platforms a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 0.875rem;
+}
+
+main .platforms a:hover {
+	color: var(--fg);
+}
+
+.platforms svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	fill: currentColor;
+}
+
 .products {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));

@@ -2,6 +2,7 @@
 // meta plus the `main` markup; the layout adds the chrome.
 
 import { REPO } from './data.mjs';
+import { ICONS } from './icons.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
 
@@ -28,6 +29,39 @@ export function home(data) {
 		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
 	</p>
+
+	<ul class="platforms" aria-label="Download by platform">
+		<li>
+			<a href="/mobile/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.android}" /></svg>
+				<span>Android</span>
+			</a>
+		</li>
+		<li>
+			<a href="/desktop/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.linux}" /></svg>
+				<span>Linux</span>
+			</a>
+		</li>
+		<li>
+			<a href="/desktop/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.apple}" /></svg>
+				<span>macOS</span>
+			</a>
+		</li>
+		<li>
+			<a href="/desktop/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.windows}" /></svg>
+				<span>Windows</span>
+			</a>
+		</li>
+		<li>
+			<a href="/extension/">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.googlechrome}" /></svg>
+				<span>Chrome</span>
+			</a>
+		</li>
+	</ul>
 
 	<ul class="points">
 		<li>
