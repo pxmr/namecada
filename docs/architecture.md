@@ -164,11 +164,11 @@ row that never answers.
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
 - `apps/site/` — the static site for `namecada.com`: a landing page, one page
-  per surface (mobile, desktop, extension, web), a downloads index, an about
-  page, a privacy page and a legal notice, plain HTML/CSS bundled by Vite into
-  `dist/`, an nginx image and the compose file for the host stack. The footer
-  links every page.
-  Counts come from `fixtures/`; there is no backend. It is its own
+  per surface (mobile, Linux, macOS, Windows, extension, web), a downloads
+  index, an about page, a privacy page and a legal notice, plain HTML/CSS
+  bundled by Vite into `dist/`, an nginx image and the compose file for the host
+  stack. The footer links every page. Counts come from `fixtures/`; there is no
+  backend. It is its own
   package (`apps/site/package.json`, its own lockfile, not a root workspace),
   so the image build installs Vite and nothing from `apps/web` or Tauri.
 - `apps/extension/` — a Chrome MV3 prototype. `npm run extension:build` reads
@@ -221,7 +221,8 @@ writes `apps/site/dist`, which is the only thing the nginx image copies; the
 HTML and CSS stay framework-free. Pages are generated from
 `fixtures/sources.json` and `fixtures/inventory.json` (the provider ids;
 `npm run inventory` rewrites it), so the counts cannot drift from the registry.
-The footer links every page: home, the four surfaces, about, privacy and legal. With the machine-level dev proxy used here
+The footer links every page: home, the six surfaces, about, privacy and legal.
+With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are
 `http://app.namecada.localhost:7357` (app, upstream `5220`) and
 `http://namecada.localhost:7357` (site, upstream `5222`): the bare name is the

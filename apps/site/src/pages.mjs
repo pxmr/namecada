@@ -28,19 +28,19 @@ export function home(data) {
 			</a>
 		</li>
 		<li>
-			<a href="/desktop/">
+			<a href="/linux/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.linux}" /></svg>
 				<span>Linux</span>
 			</a>
 		</li>
 		<li>
-			<a href="/desktop/">
+			<a href="/macos/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.apple}" /></svg>
 				<span>macOS</span>
 			</a>
 		</li>
 		<li>
-			<a href="/desktop/">
+			<a href="/windows/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.windows}" /></svg>
 				<span>Windows</span>
 			</a>
@@ -49,12 +49,6 @@ export function home(data) {
 			<a href="/extension/">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.googlechrome}" /></svg>
 				<span>Chrome</span>
-			</a>
-		</li>
-		<li>
-			<a href="/web/">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS.web}" /></svg>
-				<span>Web</span>
 			</a>
 		</li>
 	</ul>
@@ -67,6 +61,10 @@ export function home(data) {
 		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
 		<a href="${data.release.arm64}">arm64</a> is the small one. Updates come from
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>.
+	</p>
+	<p class="note">
+		No install? There is no online checker yet;
+		<a href="/web/">see what a page can check</a>.
 	</p>
 
 	<ul class="points">
@@ -101,8 +99,8 @@ export function download(data) {
 		main: `<main>
 	<h1>Downloads</h1>
 	<p class="lede">
-		One engine across four surfaces. The app is the only complete checker; the extension
-		covers the status-only sources; the web page checks nothing.
+		Install the app on your platform. It is the only complete checker; the extension covers
+		the status-only sources, and there is no online checker yet.
 	</p>
 
 	<div class="products">
@@ -110,17 +108,21 @@ export function download(data) {
 			<strong>Mobile</strong>
 			<span>Android app, all ${data.checked} sources</span>
 		</a>
-		<a class="product" href="/desktop/">
-			<strong>Desktop</strong>
-			<span>Linux, macOS and Windows</span>
+		<a class="product" href="/linux/">
+			<strong>Linux</strong>
+			<span>AppImage for 64-bit x86</span>
+		</a>
+		<a class="product" href="/macos/">
+			<strong>macOS</strong>
+			<span>Universal disk image</span>
+		</a>
+		<a class="product" href="/windows/">
+			<strong>Windows</strong>
+			<span>Per-user installer</span>
 		</a>
 		<a class="product" href="/extension/">
 			<strong>Extension</strong>
 			<span>${data.status} sources in the browser, prototype</span>
-		</a>
-		<a class="product" href="/web/">
-			<strong>Web</strong>
-			<span>What a page can check, and what it cannot</span>
 		</a>
 	</div>
 
@@ -128,6 +130,7 @@ export function download(data) {
 		Android APKs: <a href="${data.release.universal}">universal</a> or
 		<a href="${data.release.arm64}">arm64</a>, direct from the latest release. Desktop
 		installers are attached to each release. The extension is not published yet.
+		No install? <a href="/web/">See what a page can check</a>.
 	</p>
 </main>`
 	};
@@ -177,32 +180,73 @@ export function mobile(data) {
 	};
 }
 
-export function desktop(data) {
-	return {
-		path: '/desktop/',
-		title: 'Desktop | Namecada',
+const DESKTOP = {
+	linux: {
+		title: 'Namecada for Linux',
 		description:
-			'Namecada for Linux, macOS and Windows: the same on-device registry, with a signed updater.',
+			'Install Namecada on Linux as an AppImage: the same on-device registry, no account.',
+		file: 'the AppImage (<code>.AppImage</code>) for 64-bit x86',
+		install: 'Make it executable (<code>chmod +x namecada-*.AppImage</code>) and run it.',
+		trust:
+			'The AppImage is unsigned. Check its <code>.sha256</code> sidecar, or the ' +
+			'release-wide <code>SHA256SUMS</code> and attestation, before running it.',
+		requirements: 'A 64-bit desktop Linux; the build targets Ubuntu 22.04 and newer.'
+	},
+	macos: {
+		title: 'Namecada for macOS',
+		description:
+			'Install Namecada on macOS: universal app, the same on-device registry, no account.',
+		file: 'the universal disk image (<code>.dmg</code>)',
+		install: 'Open the disk image and drag Namecada to Applications.',
+		trust:
+			'The app is ad-hoc signed until notarization is configured, so Gatekeeper may ' +
+			'ask: right-click the app and choose Open, or allow it in System Settings → ' +
+			'Privacy &amp; Security.',
+		requirements: 'macOS on Apple Silicon or Intel.'
+	},
+	windows: {
+		title: 'Namecada for Windows',
+		description:
+			'Install Namecada on Windows: per-user installer, the same on-device registry, no account.',
+		file: 'the 64-bit installer (<code>.exe</code>)',
+		install:
+			'Run the installer. It installs for the current user and needs no administrator ' + 'rights.',
+		trust:
+			'The installer is unsigned, so SmartScreen may warn: choose More info → Run ' +
+			'anyway. Check the <code>.sha256</code> first.',
+		requirements: 'Windows 10 or 11, 64-bit.'
+	}
+};
+
+function desktopPage(data, key) {
+	const os = DESKTOP[key];
+	return {
+		path: `/${key}/`,
+		title: os.title,
+		description: os.description,
 		main: `<main>
-	<h1>Namecada for desktop</h1>
+	<h1>${os.title}</h1>
 	<p class="lede">
 		The same ${data.checked}-source registry as the phone, running on your machine.
 	</p>
 
-	<ul class="downloads">
-		<li>Linux: <code>.AppImage</code> (x86_64).</li>
-		<li>macOS: universal <code>.dmg</code> (Apple Silicon and Intel).</li>
-		<li>Windows: NSIS <code>.exe</code> (x64).</li>
-	</ul>
-
 	<div class="actions">
 		<a class="button" href="${data.release.page}">Latest release</a>
-		<a class="button secondary" href="/about/">What it checks</a>
+		<a class="button secondary" href="/download/">All downloads</a>
 	</div>
 	<p class="note">
 		Installers are attached to each tagged release. If the latest one predates the desktop
 		pipeline, build from source below.
 	</p>
+
+	<h2>Install</h2>
+	<p>Grab ${os.file} from the latest release. ${os.install}</p>
+
+	<h2>Requirements</h2>
+	<p>${os.requirements}</p>
+
+	<h2>Trust</h2>
+	<p>${os.trust}</p>
 
 	<h2>Updates</h2>
 	<p>
@@ -210,12 +254,10 @@ export function desktop(data) {
 		or history. It asks before installing and restarts when it is done.
 	</p>
 
-	<h2>Signing and verification</h2>
+	<h2>Verify</h2>
 	<p>
 		Each release carries <code>SHA256SUMS</code> and a build-provenance attestation:
-		<code>gh attestation verify &lt;file&gt; --repo pxmr/namecada</code>. macOS builds are
-		ad-hoc signed until notarization is configured, so Gatekeeper may ask; Windows is
-		unsigned and SmartScreen warns; the Linux AppImage is unsigned.
+		<code>gh attestation verify &lt;file&gt; --repo pxmr/namecada</code>.
 	</p>
 
 	<h2>Build from source</h2>
@@ -227,6 +269,18 @@ npm run tauri:build</code></pre>
 	</p>
 </main>`
 	};
+}
+
+export function linux(data) {
+	return desktopPage(data, 'linux');
+}
+
+export function macos(data) {
+	return desktopPage(data, 'macos');
+}
+
+export function windows(data) {
+	return desktopPage(data, 'windows');
 }
 
 export function extension(data) {

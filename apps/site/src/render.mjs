@@ -5,22 +5,26 @@ import { SITE, load } from './data.mjs';
 import { body, head } from './layout.mjs';
 import {
 	about,
-	desktop,
 	download,
 	extension,
 	home,
 	legal,
+	linux,
+	macos,
 	mobile,
 	notFound,
 	privacy,
-	web
+	web,
+	windows
 } from './pages.mjs';
 
 export const STATIC_PATHS = [
 	'/',
 	'/download/',
 	'/mobile/',
-	'/desktop/',
+	'/linux/',
+	'/macos/',
+	'/windows/',
 	'/extension/',
 	'/web/',
 	'/about/',
@@ -33,7 +37,9 @@ const STATIC = {
 	home,
 	download,
 	mobile,
-	desktop,
+	linux,
+	macos,
+	windows,
 	extension,
 	web,
 	about,
