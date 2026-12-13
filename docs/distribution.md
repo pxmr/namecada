@@ -95,6 +95,24 @@ pinned to a commit SHA with its version in a comment.
 `createUpdaterArtifacts` is passed by the workflow, not stored in
 `tauri.conf.json`, so a local `npm run tauri:build` stays key-free.
 
+### Dry run
+
+The macOS and Windows legs cannot be exercised locally, so validate them
+before the first desktop tag:
+
+1. Add the `TAURI_SIGNING_PRIVATE_KEY` secret (and the Apple secrets if you
+   have them).
+2. Run **Desktop** from the Actions tab on `main` (`workflow_dispatch`).
+3. Expect all three build jobs to pass and `publish` to be skipped — it only
+   runs on tags.
+4. Download the three `desktop-*` artifacts and check each carries the bundle
+   and its signature (`.AppImage.sig`, `.app.tar.gz.sig`, `-setup.exe.sig`).
+5. Run the AppImage locally: it is unsigned, but it should start.
+6. Only then bump `version` and push the tag.
+
+A failed build before the secret exists is expected: the workflow refuses to
+produce a release that could never update.
+
 ### Updater key
 
 The updater verifies downloads with its own minisign key, independent of OS
