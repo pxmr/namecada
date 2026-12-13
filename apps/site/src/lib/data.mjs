@@ -41,7 +41,7 @@ export function load() {
 	);
 
 	// The browser checker is the status table plus RDAP, filtered by the CORS
-	// audit. Keep the count here so the home page does not load the entire
+	// audit. Keep the count here so the web page does not load the entire
 	// checker just to say how many sources it runs.
 	const seen = new Set();
 	let web = 0;

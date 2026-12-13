@@ -8,6 +8,7 @@
 	let { children } = $props();
 
 	const onCheck = $derived(page.url.pathname.startsWith('/check'));
+	const onHome = $derived(page.url.pathname === '/');
 	const query = $derived(browser ? (page.url.searchParams.get('q') ?? '') : '');
 </script>
 
@@ -41,7 +42,7 @@
 
 	{#if onCheck}
 		<SearchForm compact value={query} />
-	{:else}
+	{:else if !onHome}
 		<nav class="site-nav" aria-label="Primary">
 			<a href="/download/">Downloads</a>
 			<a href="/about/">About</a>
@@ -51,26 +52,36 @@
 
 {@render children()}
 
-<footer class:wide={onCheck}>
-	<div class="footer-group">
-		<p class="footer-title">Install</p>
-		<a href="/android/">Android</a>
-		<a href="/linux/">Linux</a>
-		<a href="/macos/">macOS</a>
-		<a href="/windows/">Windows</a>
-		<a href="/extension/">Extension</a>
-	</div>
-	<div class="footer-group">
-		<p class="footer-title">Project</p>
-		<a href="/">Home</a>
+{#if onHome}
+	<footer class="compact">
 		<a href="/download/">Downloads</a>
-		<a href="/web/">Web</a>
 		<a href="/about/">About</a>
-		<a href={REPO}>GitHub</a>
-	</div>
-	<div class="footer-group">
-		<p class="footer-title">Legal</p>
 		<a href="/privacy/">Privacy</a>
 		<a href="/legal/">Legal</a>
-	</div>
-</footer>
+		<a href={REPO}>GitHub</a>
+	</footer>
+{:else}
+	<footer class:wide={onCheck}>
+		<div class="footer-group">
+			<p class="footer-title">Install</p>
+			<a href="/android/">Android</a>
+			<a href="/linux/">Linux</a>
+			<a href="/macos/">macOS</a>
+			<a href="/windows/">Windows</a>
+			<a href="/extension/">Extension</a>
+		</div>
+		<div class="footer-group">
+			<p class="footer-title">Project</p>
+			<a href="/">Home</a>
+			<a href="/download/">Downloads</a>
+			<a href="/web/">Web</a>
+			<a href="/about/">About</a>
+			<a href={REPO}>GitHub</a>
+		</div>
+		<div class="footer-group">
+			<p class="footer-title">Legal</p>
+			<a href="/privacy/">Privacy</a>
+			<a href="/legal/">Legal</a>
+		</div>
+	</footer>
+{/if}
