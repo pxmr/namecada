@@ -19,15 +19,15 @@ commands and conventions.
   `live_providers` and streams `events.rs` shapes over an IPC channel from the
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
-- `apps/site/` — the static site served at `namecada.com`: a landing page, a
-  download page and a privacy page, plain HTML/CSS bundled by Vite, plus its
-  nginx config, image and the compose file for the host stack. The counts are
-  generated at build time from `fixtures/sources.json` and
-  `fixtures/inventory.json`; `npm run inventory` refreshes the latter and a
-  core test fails when it drifts. Its own package with its own lockfile
-  (`npm --prefix apps/site install`), deliberately outside the root workspace
-  so the image build stays small. No backend: the product is the app, and
-  checks run on the device.
+- `apps/site/` — the static site served at `namecada.com`: a landing page, one
+  page per surface (mobile, desktop, extension, web), an about page, a privacy
+  page and a legal notice, plain HTML/CSS bundled by Vite, plus its nginx
+  config, image and the compose file for the host stack. The counts are
+  generated at build time from `fixtures/`; `npm run inventory` and
+  `npm run specs` refresh the generated files and a core test fails on drift.
+  Its own package with its own lockfile (`npm --prefix apps/site install`),
+  deliberately outside the root workspace so the image build stays small. No
+  backend: the product is the app, and checks run on the device.
 - `apps/extension/` — a Chrome MV3 prototype for the status-only sources. It is
   generated from `fixtures/` and executes `fixtures/status-specs.json`
   generically; no provider rule is restated in JS. See `docs/extension.md`.

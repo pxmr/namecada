@@ -35,7 +35,11 @@ export function header() {
 // The footer is the site map: every page is linked here, and nowhere else.
 const FOOTER = `<footer>
 	<a href="/">Home</a>
-	<a href="/download/">Download</a>
+	<a href="/mobile/">Mobile</a>
+	<a href="/desktop/">Desktop</a>
+	<a href="/extension/">Extension</a>
+	<a href="/web/">Web</a>
+	<a href="/about/">About</a>
 	<a href="/privacy/">Privacy</a>
 	<a href="/legal/">Legal</a>
 </footer>`;

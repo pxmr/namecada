@@ -14,26 +14,29 @@ export function home(data) {
 		main: `<main>
 	<h1>Check a name across the open web.</h1>
 	<p class="lede">
-		Domains, package registries and handles, checked in one pass by a single engine
-		that runs on your device. ${data.total} sources are documented; the app answers
-		${data.checked} of them.
+		Domains, package registries and handles, checked in one pass by a single engine that
+		runs on your device. The app answers ${data.checked} of the ${data.total} documented
+		sources.
 	</p>
 
-	<div class="actions">
-		<a class="button" href="${data.release.universal}">Download for Android</a>
-		<a class="button secondary" href="/download/">All downloads</a>
+	<div class="products">
+		<a class="product" href="/mobile/">
+			<strong>Mobile</strong>
+			<span>Android app, all ${data.checked} sources</span>
+		</a>
+		<a class="product" href="/desktop/">
+			<strong>Desktop</strong>
+			<span>Linux, macOS and Windows</span>
+		</a>
+		<a class="product" href="/extension/">
+			<strong>Extension</strong>
+			<span>${data.status} sources in the browser, prototype</span>
+		</a>
+		<a class="product" href="/web/">
+			<strong>Web</strong>
+			<span>What a page can check, and what it cannot</span>
+		</a>
 	</div>
-
-	<p class="note">
-		Signed APK: <a href="${data.release.universal}">universal</a> runs on any device;
-		<a href="${data.release.arm64}">arm64</a> is the small one for almost every phone made
-		since 2017.
-	</p>
-	<p class="note">
-		Updates come from the repository itself: add it once in
-		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> and every new tag installs
-		itself.
-	</p>
 
 	<ul class="points">
 		<li>
@@ -45,81 +48,253 @@ export function home(data) {
 			on your machine.
 		</li>
 		<li>
-			<strong>Open source.</strong> MIT OR Apache-2.0. Every source, its request and the rule
-			behind its verdict are in the repository.
-		</li>
-		<li>
-			<strong>Honest about the rest.</strong> ${data.total - data.checked} sources are not
-			checked yet (${data.missing} have no keyless signal, ${data.keyed} need a key). They are
-			named as gaps instead of being hidden.
+			<strong>Open source.</strong> MIT OR Apache-2.0; every source, request and verdict rule
+			is in the repository.
 		</li>
 	</ul>
 
 	<p class="note">
-		A verdict is a snapshot, not a promise: availability does not mean you can register
-		the name, and a domain row reports registry state. Re-check at the source before
-		committing to anything.
+		${data.total - data.checked} sources are not checked yet (${data.missing} without a
+		keyless signal, ${data.keyed} keyed), and a verdict is a snapshot, not a promise.
+		<a href="/about/">What a verdict means</a>.
 	</p>
 </main>`
 	};
 }
 
-export function download(data) {
+export function mobile(data) {
 	return {
-		path: '/download/',
-		title: 'Download | Namecada',
+		path: '/mobile/',
+		title: 'Mobile | Namecada',
 		description:
-			'Namecada for Android and desktop: one engine, every check on your device. No account and no server in between.',
+			'Namecada for Android: every check on the phone, no account and no server in between.',
 		main: `<main>
-	<h1>Download</h1>
+	<h1>Namecada for Android</h1>
 	<p class="lede">
-		The checker is the app: ${data.checked} sources, each verdict produced on your
-		device. No account, and no server between you and the source.
+		${data.checked} sources, checked on the phone. No account, and no server between you
+		and the source.
 	</p>
 
-	<h2>Android</h2>
-	<p>
-		Signed APKs, direct from the latest release${data.release.version ? ` (v${data.release.version})` : ''}:
-	</p>
-	<ul class="downloads">
-		<li><a href="${data.release.universal}">Universal APK</a> — runs on any device, about 24 MB.</li>
-		<li><a href="${data.release.arm64}">arm64 APK</a> — phones since 2017, about 7 MB.</li>
-	</ul>
+	<div class="actions">
+		<a class="button" href="${data.release.universal}">Download universal APK</a>
+		<a class="button secondary" href="${data.release.arm64}">arm64 APK</a>
+	</div>
 	<p class="note">
-		Every asset ships with a <code>.sha256</code> file; the
-		<a href="${data.release.page}">release page</a> lists them all. Updates come from the
-		repository: add <a href="${REPO}">pxmr/namecada</a> in
+		Signed APK${data.release.version ? ` (v${data.release.version})` : ''}: universal runs on
+		any device (about 24 MB); arm64 is the smaller build (about 7 MB). Every asset ships
+		with a <code>.sha256</code> file; the
+		<a href="${data.release.page}">release page</a> lists them all.
+	</p>
+
+	<h2>Updates</h2>
+	<p>
+		The app does not update itself. Add <a href="${REPO}">pxmr/namecada</a> in
 		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> and every new tag installs
-		itself.
+		itself; the release notes say which ABI is which.
 	</p>
 
-	<h2>Desktop</h2>
+	<h2>What it checks</h2>
 	<p>
-		Desktop builds ship with each release: an <code>.AppImage</code> for Linux, a universal
-		<code>.dmg</code> for macOS and a <code>.exe</code> for Windows, all running the same
-		registry as the app.
+		The same ${data.checked} sources as the desktop app. ${data.total - data.checked} are
+		not checked (${data.missing} without a keyless signal, ${data.keyed} keyed);
+		<a href="/about/">what a verdict means</a>.
 	</p>
+
+	<h2>Requirements</h2>
+	<p>Android 7.0 (API 24) or newer. There is no iOS build yet.</p>
+</main>`
+	};
+}
+
+export function desktop(data) {
+	return {
+		path: '/desktop/',
+		title: 'Desktop | Namecada',
+		description:
+			'Namecada for Linux, macOS and Windows: the same on-device registry, with a signed updater.',
+		main: `<main>
+	<h1>Namecada for desktop</h1>
+	<p class="lede">
+		The same ${data.checked}-source registry as the phone, running on your machine.
+	</p>
+
+	<ul class="downloads">
+		<li>Linux: <code>.AppImage</code> (x86_64).</li>
+		<li>macOS: universal <code>.dmg</code> (Apple Silicon and Intel).</li>
+		<li>Windows: NSIS <code>.exe</code> (x64).</li>
+	</ul>
+
+	<div class="actions">
+		<a class="button" href="${data.release.page}">Latest release</a>
+		<a class="button secondary" href="/about/">What it checks</a>
+	</div>
 	<p class="note">
-		If the latest release predates the desktop pipeline,
-		<a href="${data.release.page}">check the release</a> or build from source below.
+		Installers are attached to each tagged release. If the latest one predates the desktop
+		pipeline, build from source below.
 	</p>
+
+	<h2>Updates</h2>
+	<p>
+		The desktop app asks GitHub for a new release at startup; that request carries no name
+		or history. It asks before installing and restarts when it is done.
+	</p>
+
+	<h2>Signing and verification</h2>
+	<p>
+		Each release carries <code>SHA256SUMS</code> and a build-provenance attestation:
+		<code>gh attestation verify &lt;file&gt; --repo pxmr/namecada</code>. macOS builds are
+		ad-hoc signed until notarization is configured, so Gatekeeper may ask; Windows is
+		unsigned and SmartScreen warns; the Linux AppImage is unsigned.
+	</p>
+
+	<h2>Build from source</h2>
 	<pre><code>npm install
 npm run tauri:build</code></pre>
 	<p class="note">
 		Tauri needs the WebKitGTK development headers on Linux; the repository's CI lists the
 		package names.
 	</p>
+</main>`
+	};
+}
 
-	<h2>Browser</h2>
+export function extension(data) {
+	return {
+		path: '/extension/',
+		title: 'Extension | Namecada',
+		description: 'A browser prototype that checks the status-only sources without a server.',
+		main: `<main>
+	<h1>Browser extension</h1>
+	<p class="lede">
+		A prototype that checks the ${data.status} status-only sources from the browser, with
+		no server. It is not published yet.
+	</p>
+	<p class="note">
+		Chrome first: build it with <code>npm run extension:build</code> and load
+		<code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.
+	</p>
+
+	<h2>What it covers</h2>
 	<p>
-		There is no browser checker: a page can read about 110 of the 520 sources, and the rest
-		are wildcard hosts and bot-walled pages that only a local checker can reach. An
-		extension prototype covers the status-only sources with the browser's own permissions,
-		but it is not published. The app is the only complete checker.
+		${data.status} of the ${data.checked} checked sources. The custom providers (including
+		the RDAP domains) and the DNS sources need the app; this only reads the status-only
+		table.
+	</p>
+
+	<h2>Permissions</h2>
+	<p>
+		The prototype asks for access to all sites because status requests redirect across
+		hosts; a shipping build would scope that permission and justify it in the listing. It
+		sends no cookies and no referrer, and nothing to Namecada.
+	</p>
+
+	<h2>Why it exists</h2>
+	<p>
+		A page can read about 110 sources; host permissions lift the CORS limit. The measurement,
+		the build and the limits are in
+		<a href="${REPO}/blob/main/docs/extension.md">docs/extension.md</a>.
+	</p>
+</main>`
+	};
+}
+
+export function web(data) {
+	return {
+		path: '/web/',
+		title: 'Web | Namecada',
+		description:
+			'Why there is no browser checker: what a page can read, and what needs the app or the extension.',
+		main: `<main>
+	<h1>Web</h1>
+	<p class="lede">
+		There is no web checker. A page can read about 110 of the ${data.checked}
+		checked sources; the rest need the app or the extension.
+	</p>
+
+	<h2>Why</h2>
+	<p>
+		A page cannot read a cross-origin response without CORS headers, and JavaScript cannot
+		resolve DNS. The wildcard hosts and bot-walled sites are exactly the ones that stay
+		out of reach.
 	</p>
 	<p class="note">
 		The measurement and the reasoning are in
 		<a href="${REPO}/blob/main/docs/surfaces.md">docs/surfaces.md</a>.
+	</p>
+
+	<h2>What to use instead</h2>
+	<p>
+		The <a href="/extension/">extension prototype</a> checks the status-only sources from
+		the browser; the <a href="/mobile/">app</a> checks everything.
+	</p>
+
+	<p class="note">
+		This site is static: no account, no cookies, no analytics.
+	</p>
+</main>`
+	};
+}
+
+export function about(data) {
+	return {
+		path: '/about/',
+		title: 'About | Namecada',
+		description:
+			'What Namecada checks, what a verdict means, and why some sources are not checked.',
+		main: `<main class="prose">
+	<h1>About</h1>
+	<p class="lede">
+		Namecada checks one name against the domains, usernames and package registries that
+		carry it, in one pass. The app does it on your device: no account, no server, no
+		tracking.
+	</p>
+
+	<h2>What a verdict means</h2>
+	<ul class="points">
+		<li>
+			<strong>Available.</strong> The source answered that the name is free.
+		</li>
+		<li>
+			<strong>Taken.</strong> The source answered that the name exists. For a handle that
+			means the name is in use; it does not say the account is active.
+		</li>
+		<li>
+			<strong>Unknown.</strong> The source answered something that cannot be read as either.
+			It is never cached, so a transient failure heals on the next pass.
+		</li>
+		<li>
+			<strong>Invalid.</strong> The name cannot exist on that source (too short, wrong
+			characters, wrong shape). The input is taken as-is; no other name is checked instead.
+		</li>
+	</ul>
+
+	<h2>Domains are registry state</h2>
+	<p>
+		A domain row reports what the registry says, not whether you can register the name. A
+		taken domain may be for sale; a free one may be premium. Re-check at the registrar before
+		committing to anything.
+	</p>
+
+	<h2>Not checked, or not available here</h2>
+	<p>
+		${data.total - data.checked} sources are not checked: ${data.missing} have no keyless
+		signal, ${data.keyed} need a key. They stay named instead of being hidden. A surface can
+		also be unable to reach a source the app can, which is why the
+		<a href="/web/">web page</a> and the <a href="/extension/">extension</a> say what they
+		cover.
+	</p>
+
+	<h2>Two machines can disagree</h2>
+	<p>
+		A verdict comes from the network the request left from. A different IP, user agent or TLS
+		fingerprint can pass or fail a bot wall differently, which is why the app records the
+		moment and never presents a cached verdict as a promise.
+	</p>
+
+	<h2>Open source</h2>
+	<p>
+		MIT or Apache-2.0, at your option. The source, every provider rule and the release
+		mechanics are at <a href="${REPO}">${REPO.replace('https://', '')}</a>.
 	</p>
 </main>`
 	};
@@ -239,7 +414,7 @@ export function notFound() {
 	<p class="lede">That page does not exist.</p>
 	<div class="actions">
 		<a class="button" href="/">Home</a>
-		<a class="button secondary" href="/download/">Download</a>
+		<a class="button secondary" href="/mobile/">Mobile</a>
 	</div>
 </main>`
 	};

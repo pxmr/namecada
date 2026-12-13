@@ -33,6 +33,7 @@ function readJson(name) {
 export function load() {
 	const { sources } = readJson('sources.json');
 	const checked = new Set(readJson('inventory.json').checked);
+	const status = new Set(readJson('status-specs.json').specs.map((spec) => spec.id));
 
 	const rows = sources.map((source) => ({
 		...source,
@@ -46,6 +47,7 @@ export function load() {
 		checked: count((row) => row.checked),
 		keyed: count((row) => !row.checked && row.keyed),
 		missing: count((row) => !row.checked && !row.keyed),
+		status: status.size,
 		release
 	};
 }

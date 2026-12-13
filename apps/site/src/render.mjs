@@ -3,13 +3,37 @@
 
 import { SITE, load } from './data.mjs';
 import { body, head } from './layout.mjs';
-import { download, home, legal, notFound, privacy } from './pages.mjs';
+import {
+	about,
+	desktop,
+	extension,
+	home,
+	legal,
+	mobile,
+	notFound,
+	privacy,
+	web
+} from './pages.mjs';
 
-export const STATIC_PATHS = ['/', '/download/', '/privacy/', '/legal/', '/404.html'];
+export const STATIC_PATHS = [
+	'/',
+	'/mobile/',
+	'/desktop/',
+	'/extension/',
+	'/web/',
+	'/about/',
+	'/privacy/',
+	'/legal/',
+	'/404.html'
+];
 
 const STATIC = {
 	home,
-	download,
+	mobile,
+	desktop,
+	extension,
+	web,
+	about,
 	privacy,
 	legal
 };
