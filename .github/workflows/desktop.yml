@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: desktop-${{ github.ref }}
@@ -38,18 +38,20 @@ jobs:
             bundles: nsis
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
+          # Explicit: the toolchain is not inferred from a commit-SHA ref.
+          toolchain: stable
           targets: ${{ matrix.name == 'macos-universal' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: apps/desktop/src-tauri -> target
           key: ${{ matrix.name }}
@@ -79,34 +81,35 @@ jobs:
         shell: bash
         working-directory: apps/desktop
         env:
-          # The updater key signs the bundles the app will accept. Generate it
-          # with `npx tauri signer generate -w ~/.config/namecada/updater.key`,
-          # then set the public half as the TAURI_UPDATER_PUBKEY variable and
-          # the private half as the TAURI_SIGNING_PRIVATE_KEY secret.
+          # The private half of the updater key. Its public half is committed
+          # in tauri.conf.json; losing this secret means installed apps can
+          # never update again.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
-          # Optional macOS signing/notarization; Tauri skips it when unset.
+          # Optional macOS signing/notarization.
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        # The updater config is injected here rather than committed: a local
-        # `tauri build` needs neither the key nor a public key, and the release
-        # build gets both. createUpdaterArtifacts also parses the public key.
+        # createUpdaterArtifacts is injected here rather than committed, so a
+        # local `tauri build` needs no private key.
         run: |
           set -euo pipefail
-          if [ -z "${TAURI_UPDATER_PUBKEY}" ]; then
-            echo "TAURI_UPDATER_PUBKEY repository variable is not set" >&2
-            exit 1
-          fi
           if [ -z "${TAURI_SIGNING_PRIVATE_KEY}" ]; then
             echo "TAURI_SIGNING_PRIVATE_KEY secret is not set" >&2
             exit 1
           fi
-          config="$(node -e 'process.stdout.write(JSON.stringify({bundle:{createUpdaterArtifacts:true},plugins:{updater:{pubkey:process.env.TAURI_UPDATER_PUBKEY}}}))')"
+          # Without a Developer ID, ad-hoc signing at least keeps Apple Silicon
+          # from calling the downloaded app damaged.
+          if [ "${RUNNER_OS}" = "macOS" ] &&
+             [ -z "${APPLE_CERTIFICATE:-}" ] &&
+             [ -z "${APPLE_SIGNING_IDENTITY:-}" ]; then
+            echo "No Apple certificate: ad-hoc signing"
+            export APPLE_SIGNING_IDENTITY="-"
+          fi
+          config="$(node -e 'process.stdout.write(JSON.stringify({bundle:{createUpdaterArtifacts:true}}))')"
           npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }} --config "$config"
 
       - name: Stage release files
@@ -138,7 +141,7 @@ jobs:
           esac
           ls -lh staging
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: desktop-${{ matrix.name }}
           path: staging/*
@@ -148,10 +151,14 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: release
           merge-multiple: true
@@ -189,7 +196,20 @@ jobs:
             }' > release/latest.json
           cat release/latest.json
 
-      - uses: softprops/action-gh-release@v3
+      - name: Write SHA256SUMS
+        shell: bash
+        working-directory: release
+        run: |
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' |
+            sort | xargs sha256sum > SHA256SUMS
+          cat SHA256SUMS
+
+      # A signed attestation binds these bytes to this workflow run.
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: release/*
+
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ github.ref_name }}

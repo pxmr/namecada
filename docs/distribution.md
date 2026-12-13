@@ -88,8 +88,12 @@ checked against `version` in `tauri.conf.json`, and a `publish` job merges the
 signatures into one `latest.json` (the universal macOS archive serves both
 `darwin-aarch64` and `darwin-x86_64`) and attaches it to the release.
 
-`createUpdaterArtifacts` and the public key are passed by the workflow, not
-stored in `tauri.conf.json`, so a local `npm run tauri:build` stays key-free.
+The release also carries `SHA256SUMS` and a build-provenance attestation
+(`gh attestation verify <file> --repo pxmr/namecada`). Every workflow action is
+pinned to a commit SHA with its version in a comment.
+
+`createUpdaterArtifacts` is passed by the workflow, not stored in
+`tauri.conf.json`, so a local `npm run tauri:build` stays key-free.
 
 ### Updater key
 
@@ -100,15 +104,13 @@ code signing:
 npx tauri signer generate -w ~/.config/namecada/updater.key
 ```
 
-Add the public half as the `TAURI_UPDATER_PUBKEY` repository **variable** and
-the private half as the `TAURI_SIGNING_PRIVATE_KEY` **secret**, plus
-`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if it has a password. The public key is
-not committed: `tauri.conf.json` keeps an empty `plugins.updater.pubkey`, and
-the release workflow passes both the key and `createUpdaterArtifacts` to
-`tauri build` as a config overlay. A local build therefore needs neither, and
-its update check fails silently. Losing the private key means installed apps
-can never update again. A tag pushed before the variable and secret exist fails
-the build on purpose.
+The public half is committed in `plugins.updater.pubkey` in
+`apps/desktop/src-tauri/tauri.conf.json`, so the repository states which key it
+trusts and a review catches a silent rotation. Add the private half as the
+`TAURI_SIGNING_PRIVATE_KEY` secret, plus `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if
+it has a password. The private key must never be committed; losing it means
+installed apps can never update again. A tag pushed before the secret exists
+fails the build on purpose.
 
 The app checks `releases/latest/download/latest.json`, so every release must
 carry that file; the desktop workflow provides it.
@@ -117,11 +119,14 @@ carry that file; the desktop workflow provides it.
 
 macOS: set `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`,
 `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` and
-Tauri signs and notarizes the app. Without them the `.dmg` is unsigned and
-Gatekeeper makes the user bypass it.
+Tauri signs and notarizes the app. Without a certificate the workflow still
+ad-hoc signs (`APPLE_SIGNING_IDENTITY=-`), which keeps Apple Silicon from
+calling the download damaged, but Gatekeeper still asks the user to bypass the
+unidentified developer. Notarization is the real fix.
 
 Windows: the NSIS installer is unsigned; SmartScreen warns about an unknown
-publisher until a code-signing certificate is configured. Linux needs nothing.
+publisher until a code-signing certificate is configured (SignPath is free for
+open source, Azure Trusted Signing is the paid route). Linux needs nothing.
 
 The updater on Linux only replaces an AppImage, which is why the release ships
 no `.deb`: a package-manager install would not update itself.
