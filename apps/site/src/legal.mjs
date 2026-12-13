@@ -13,9 +13,10 @@ export const LEGAL = {
 	// "the publisher of Namecada" alone is not an identity.
 	controller: 'TODO: controller identity for the privacy notice',
 	contact: 'TODO: contact email',
-	hostName: 'TODO: hosting provider',
-	hostAddress: 'TODO: provider address',
-	hostPhone: 'TODO: provider phone',
+	// OVHcloud's published legal entity, address and support number.
+	hostName: 'OVH SAS (OVHcloud)',
+	hostAddress: '2 rue Kellermann, 59100 Roubaix, France',
+	hostPhone: '+33 9 72 10 10 07 (1007 from France)',
 	hostRetention: 'TODO: access-log retention',
 	copyright: 'The Namecada Authors',
 	jurisdiction: 'France',

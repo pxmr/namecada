@@ -42,7 +42,8 @@ a paragraph belongs in the issue tracker.
 ## Legal
 
 - **Fill `apps/site/src/legal.mjs` before the site goes live.** The contact,
-  host, access-log retention and privacy controller are placeholders. The legal
+  access-log retention and privacy controller are placeholders; the host is
+  OVH SAS. The legal
   notice can stay anonymous: LCEN art. 1-1 II lets a non-professional publish
   only the host's details if the identity was given to the host (the judicial
   authority can obtain it; there is no public on-demand right). The privacy
