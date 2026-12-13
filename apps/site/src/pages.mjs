@@ -1,7 +1,11 @@
 // One function per page. Each returns a full document description: the head
 // meta plus the `main` markup; the layout adds the chrome.
 
+import { readFileSync } from 'node:fs';
+
 import { REPO } from './data.mjs';
+import { LEGAL } from './legal.mjs';
+import { esc } from './layout.mjs';
 
 export function home(data) {
 	return {
@@ -133,12 +137,17 @@ export function privacy() {
 	<h1>Privacy</h1>
 	<p class="lede">No account, no analytics, no tracking. Nothing about a name you check is sent
 		to us.</p>
+	<p class="note">
+		Controller: ${esc(LEGAL.controller)} —
+		<a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>. Last updated
+		${esc(LEGAL.updated)}. This notice covers this site, the app and the extension.
+	</p>
 
 	<h2>The app</h2>
 	<p>
 		Every check leaves your device for the source itself. There is no Namecada server in
 		between. Recent names and verdicts stay in local storage, and deleting the app deletes
-		them.
+		them. No account, identifier or usage record is sent to us.
 	</p>
 	<p>
 		The desktop app asks GitHub for a new release when it starts. That request carries no
@@ -146,10 +155,22 @@ export function privacy() {
 		reads the release page.
 	</p>
 
+	<h2>The extension (prototype)</h2>
+	<p>
+		The extension sends each check to the source, from your browser, using the permissions
+		you grant it. It sends nothing to Namecada and stores no history.
+	</p>
+
 	<h2>This site</h2>
 	<p>
-		This page is static. It sets no cookies, loads no analytics and makes no third-party
-		requests. The host keeps ordinary access logs; there is no product telemetry.
+		This site is static. It sets no cookies, loads no analytics, no advertising and no
+		third-party fonts or scripts. The fonts are served from this host.
+	</p>
+	<p>
+		The host, ${esc(LEGAL.hostName)}, keeps standard access logs (IP address, user agent,
+		requested path and time) for security and abuse prevention. The legal basis is our
+		legitimate interest in keeping the service available. Logs are kept for
+		${esc(LEGAL.hostRetention)} and are not used to profile visitors or names.
 	</p>
 
 	<h2>Downloads</h2>
@@ -159,8 +180,98 @@ export function privacy() {
 		to GitHub until you click a link. The source is public at
 		<a href="${REPO}">${REPO.replace('https://', '')}</a>.
 	</p>
+
+	<h2>Your rights</h2>
+	<p>
+		You can ask for access to, rectification of, or erasure of your personal data, and you
+		can object to or restrict its processing. Write to
+		<a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>. You can also complain
+		to the supervisory authority in your country; in ${esc(LEGAL.jurisdiction)} that is the
+		CNIL.
+	</p>
+	<p class="note">
+		There are no cookies to consent to, so this site shows no banner. See the
+		<a href="/legal/">legal notice</a> for the publisher and host.
+	</p>
 </main>`
 	};
+}
+
+export function legal() {
+	return {
+		path: '/legal/',
+		title: 'Legal notice | Namecada',
+		description: 'Who publishes Namecada, who hosts it, and under which license.',
+		main: `<main class="prose">
+	<h1>Legal notice</h1>
+
+	<h2>Publisher</h2>
+	<p>
+		Namecada is published by an individual developer. In accordance with Article 1-1 II
+		of the LCEN, the publisher's identity and address are not published: they have been
+		communicated to the hosting provider and are available to the judicial authority.
+	</p>
+	<p>
+		Contact: <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.
+	</p>
+
+	<h2>Host</h2>
+	<p>
+		${esc(LEGAL.hostName)}<br />
+		${esc(LEGAL.hostAddress)}<br />
+		${esc(LEGAL.hostPhone)}
+	</p>
+
+	<h2>Content and license</h2>
+	<p>
+		Namecada is free software, licensed under MIT or Apache-2.0, at your option. The full
+		texts are on the <a href="/license/">license page</a>; the source is at
+		<a href="${REPO}">${REPO.replace('https://', '')}</a>.
+	</p>
+	<p>
+		The site's text and design are © 2026 ${esc(LEGAL.copyright)}. The names, logos and
+		marks of the checked sources belong to their owners; a verdict is not an endorsement
+		or a statement about a company.
+	</p>
+
+	<h2>Personal data and cookies</h2>
+	<p>
+		No account, no cookies, no analytics. The <a href="/privacy/">privacy notice</a>
+		describes the host's access logs and your rights.
+	</p>
+</main>`
+	};
+}
+
+export function license() {
+	return {
+		path: '/license/',
+		title: 'License | Namecada',
+		description: 'Namecada is free software under MIT or Apache-2.0, at your option.',
+		main: `<main class="prose">
+	<h1>License</h1>
+	<p class="lede">
+		Namecada is free software. You may use it under the MIT license or the Apache License
+		2.0, at your option. The release binaries carry the same terms; if a copy is missing,
+		ask.
+	</p>
+
+	<h2>MIT</h2>
+	<pre>${esc(readLicense('LICENSE-MIT'))}</pre>
+
+	<h2>Apache License 2.0</h2>
+	<pre>${esc(readLicense('LICENSE-APACHE'))}</pre>
+</main>`
+	};
+}
+
+// readLicense keeps the page in step with the repository's license files.
+function readLicense(name) {
+	try {
+		return readFileSync(new URL(`../../../${name}`, import.meta.url), 'utf8').trim();
+	} catch {
+		return `See ${REPO}/blob/main/${name}.`;
+	}
 }
 
 export function notFound() {

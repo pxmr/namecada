@@ -37,6 +37,8 @@ const FOOTER = `<footer>
 	<a href="/">Home</a>
 	<a href="/download/">Download</a>
 	<a href="/privacy/">Privacy</a>
+	<a href="/legal/">Legal</a>
+	<a href="/license/">License</a>
 </footer>`;
 
 export function head({ title, description, path }) {

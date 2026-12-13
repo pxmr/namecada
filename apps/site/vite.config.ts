@@ -6,11 +6,20 @@ import { defineConfig, type Plugin } from 'vite';
 // @ts-expect-error -- the generator is plain ESM without type declarations.
 import { pageBody, pageForFile, pageHead, robots, sitemap } from './src/render.mjs';
 // @ts-expect-error -- see above.
+import { missingLegal } from './src/legal.mjs';
+// @ts-expect-error -- see above.
 import { setRelease } from './src/data.mjs';
 // @ts-expect-error -- see above.
 import { resolveRelease } from './src/release.mjs';
 
-const PAGES = ['index.html', 'download/index.html', 'privacy/index.html', '404.html'];
+const PAGES = [
+	'index.html',
+	'download/index.html',
+	'privacy/index.html',
+	'legal/index.html',
+	'license/index.html',
+	'404.html'
+];
 
 let releaseResolved = false;
 
@@ -26,11 +35,29 @@ async function ensureRelease() {
 // The site is generated from the source inventory: Vite supplies the
 // stylesheet and the build, the plugin supplies every page.
 function site(): Plugin {
+	let isBuild = false;
+
 	return {
 		name: 'namecada-site',
 
+		configResolved(config) {
+			isBuild = config.command === 'build';
+		},
+
 		async buildStart() {
 			await ensureRelease();
+			if (!isBuild) return;
+
+			// Placeholders build for now; they must be filled before the site is
+			// deployed. See docs/todo.md and docs/legal.md.
+			// @ts-expect-error -- see above.
+			const missing = missingLegal();
+			if (missing.length > 0) {
+				console.warn(
+					`[site] legal placeholders remain (${missing.join(', ')}): ` +
+						'fill apps/site/src/legal.mjs before deploying'
+				);
+			}
 		},
 
 		transformIndexHtml: {

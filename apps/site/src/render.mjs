@@ -3,14 +3,16 @@
 
 import { SITE, load } from './data.mjs';
 import { body, head } from './layout.mjs';
-import { download, home, notFound, privacy } from './pages.mjs';
+import { download, home, legal, license, notFound, privacy } from './pages.mjs';
 
-export const STATIC_PATHS = ['/', '/download/', '/privacy/', '/404.html'];
+export const STATIC_PATHS = ['/', '/download/', '/privacy/', '/legal/', '/license/', '/404.html'];
 
 const STATIC = {
 	home,
 	download,
-	privacy
+	privacy,
+	legal,
+	license
 };
 
 // pageForFile maps a Vite HTML entry relative to the site root (`index.html`,
