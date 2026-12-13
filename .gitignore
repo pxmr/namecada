@@ -17,6 +17,7 @@ __pycache__/
 # Build artifacts (the web workspace ignores its own dist/ and .svelte-check)
 /target/
 /apps/site/dist/
+/apps/extension/dist/
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/schemas/
 # The dev wrapper writes the debug-only launcher label here.

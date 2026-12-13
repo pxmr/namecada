@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Namecada</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<h1>Namecada</h1>
+			<p>
+				Prototype: the status-only sources, checked in your browser. No server; the extension reads
+				the responses a page is not allowed to.
+			</p>
+		</header>
+
+		<main>
+			<form id="check">
+				<label for="label">Name</label>
+				<input
+					id="label"
+					name="label"
+					autocomplete="off"
+					spellcheck="false"
+					placeholder="one name"
+					autofocus
+				/>
+				<button type="submit">Check</button>
+			</form>
+
+			<p id="summary" role="status" aria-live="polite"></p>
+			<p id="scope" class="note"></p>
+
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Source</th>
+							<th scope="col">Status</th>
+							<th scope="col">Detail</th>
+						</tr>
+					</thead>
+					<tbody id="results"></tbody>
+				</table>
+			</div>
+		</main>
+
+		<script type="module" src="app.js"></script>
+	</body>
+</html>

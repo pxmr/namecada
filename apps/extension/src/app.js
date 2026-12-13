@@ -1,0 +1,139 @@
+// The extension's only check implementation: the status table is data, so this
+// is one generic fetch-and-map loop, not a copy of the Rust adapter.
+
+import { checked, sources, total } from './data.js';
+
+const CONCURRENCY = 8;
+const TIMEOUT_MS = 10_000;
+
+const CHARS = {
+	ldh: /^[a-z0-9-]+$/i,
+	underscore: /^[a-z0-9_-]+$/i,
+	handle: /^[a-z0-9._-]+$/i
+};
+
+const form = document.querySelector('#check');
+const input = document.querySelector('#label');
+const button = form.querySelector('button');
+const summary = document.querySelector('#summary');
+const scope = document.querySelector('#scope');
+const body = document.querySelector('#results tbody');
+
+scope.textContent = `${sources.length} of ${total} sources are checkable here; the app checks ${checked}.`;
+
+let running = false;
+
+form.addEventListener('submit', (event) => {
+	event.preventDefault();
+	const label = input.value.trim();
+	if (!label || running) return;
+	void scan(label);
+});
+
+async function scan(label) {
+	running = true;
+	button.disabled = true;
+	body.replaceChildren();
+
+	const counts = { available: 0, taken: 0, unknown: 0, invalid: 0 };
+	const queue = [...sources];
+	let done = 0;
+
+	const progress = () => {
+		summary.textContent =
+			`${done} of ${sources.length} · ` +
+			`${counts.available} available · ${counts.taken} taken · ` +
+			`${counts.unknown} unknown · ${counts.invalid} invalid`;
+	};
+	progress();
+
+	const worker = async () => {
+		for (;;) {
+			const spec = queue.shift();
+			if (!spec) return;
+			const result = await checkOne(spec, label);
+			counts[result.status] += 1;
+			done += 1;
+			addRow(spec, result);
+			progress();
+		}
+	};
+
+	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+	summary.textContent =
+		`Done: ${counts.available} available, ${counts.taken} taken, ` +
+		`${counts.unknown} unknown, ${counts.invalid} invalid.`;
+	running = false;
+	button.disabled = false;
+}
+
+async function checkOne(spec, label) {
+	const source = spec.source;
+	const name = source.caseSensitive ? label : label.toLowerCase();
+	const chars = CHARS[source.chars] ?? CHARS.ldh;
+
+	if (
+		!name ||
+		(source.minLength > 0 && name.length < source.minLength) ||
+		(source.maxLength > 0 && name.length > source.maxLength) ||
+		!chars.test(name)
+	) {
+		return { status: 'invalid', detail: 'not valid here', url: pageUrl(source, name) };
+	}
+
+	const url = spec.request.replace('%s', name);
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+	try {
+		const response = await fetch(url, {
+			headers: { Accept: spec.accept },
+			redirect: 'follow',
+			credentials: 'omit',
+			referrerPolicy: 'no-referrer',
+			cache: 'no-store',
+			signal: controller.signal
+		});
+		const status = spec.taken.includes(response.status)
+			? 'taken'
+			: spec.available.includes(response.status)
+				? 'available'
+				: 'unknown';
+		return { status, detail: String(response.status), url };
+	} catch (error) {
+		return {
+			status: 'unknown',
+			detail: error.name === 'AbortError' ? 'timed out' : 'request failed',
+			url
+		};
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
+function pageUrl(source, name) {
+	return source.urlTemplate.replace('%s', name);
+}
+
+function addRow(spec, result) {
+	const row = document.createElement('tr');
+	row.className = result.status;
+
+	const source = document.createElement('td');
+	const link = document.createElement('a');
+	link.href = result.url;
+	link.target = '_blank';
+	link.rel = 'noreferrer noopener';
+	link.textContent = spec.source.platformName;
+	source.append(link);
+
+	const status = document.createElement('td');
+	status.textContent = result.status;
+
+	const detail = document.createElement('td');
+	detail.textContent = result.detail;
+
+	row.append(source, status, detail);
+	body.append(row);
+}

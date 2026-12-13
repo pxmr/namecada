@@ -28,6 +28,9 @@ commands and conventions.
   (`npm --prefix apps/site install`), deliberately outside the root workspace
   so the image build stays small. No backend: the product is the app, and
   checks run on the device.
+- `apps/extension/` — a Chrome MV3 prototype for the status-only sources. It is
+  generated from `fixtures/` and executes `fixtures/status-specs.json`
+  generically; no provider rule is restated in JS. See `docs/extension.md`.
 - `fixtures/` — captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.
@@ -61,6 +64,8 @@ Root scripts (run from the repo root):
 | `npm run capture` | run providers live and write their fixtures (`npm run capture -- <label> --source <id>`) |
 | `npm run inventory` | regenerate `fixtures/inventory.json`, the provider ids the site reads |
 | `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
+| `npm run specs` | regenerate `fixtures/status-specs.json`, the table the extension executes |
+| `npm run extension:build` | build the Chrome prototype into `apps/extension/dist` |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |
 | `npm run tauri:build` | bundle the desktop app |
 | `npm run site:dev` | site dev server with hot reload on port `5222` |
@@ -145,6 +150,7 @@ flags the ones that now return a real signal. Promoting one is still manual.
 4. Add a unit test or fixture. Status/custom providers are compared in
    `packages/core/tests/parity.rs`; DNS uses a fake resolver.
 5. Run `npm run inventory` to refresh `fixtures/inventory.json` (the site marks
-   a row "checked" from it, and a core test fails when it drifts), then add the
-   source row to `docs/sources.md` and `docs/platforms.md` and run
+   a row "checked" from it, and a core test fails when it drifts). If the
+   source is status-only, also run `npm run specs` for the extension table.
+   Then add the source row to `docs/sources.md` and `docs/platforms.md` and run
    `npm run verify` — the tree must stay green.

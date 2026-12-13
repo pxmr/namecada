@@ -111,9 +111,9 @@ npm run tauri:build</code></pre>
 	<h2>Browser</h2>
 	<p>
 		There is no browser checker: a page can read about 110 of the 520 sources, and the rest
-		are wildcard hosts and bot-walled pages that only a local checker can reach. A browser
-		extension could read those too, but it would need its own engine and broad access to
-		every site, so it is not planned. The app is the checker.
+		are wildcard hosts and bot-walled pages that only a local checker can reach. An
+		extension prototype covers the status-only sources with the browser's own permissions,
+		but it is not published. The app is the only complete checker.
 	</p>
 	<p class="note">
 		The measurement and the reasoning are in

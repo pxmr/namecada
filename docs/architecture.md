@@ -72,7 +72,8 @@ The root Cargo workspace holds both:
 - `apps/cli/src/bin/serve.rs` — the NDJSON HTTP server; `capture.rs` records
   fixtures; `probe.rs` checks the sources that have no provider yet;
   `inventory.rs` writes the provider ids the site reads (`npm run inventory`);
-  `cors.rs` reports which providers a browser could read (`npm run cors`).
+  `cors.rs` reports which providers a browser could read (`npm run cors`);
+  `specs.rs` writes the status table the extension executes (`npm run specs`).
 
 Two development binaries drive it:
 
@@ -168,6 +169,10 @@ row that never answers.
   page. Counts come from `fixtures/`; there is no backend. It is its own
   package (`apps/site/package.json`, its own lockfile, not a root workspace),
   so the image build installs Vite and nothing from `apps/web` or Tauri.
+- `apps/extension/` — a Chrome MV3 prototype. `npm run extension:build` reads
+  `fixtures/sources.json` and `fixtures/status-specs.json` and writes a
+  generated page that fetches the status-only sources and applies the code map;
+  no provider rule is duplicated. See `docs/extension.md`.
 - `fixtures/` — captured source inventory and raw HTTP snapshots; see
   [Fixtures](#fixtures).
 

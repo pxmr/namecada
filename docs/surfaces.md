@@ -47,10 +47,13 @@ more (GitHub's API sends CORS, the page request it uses today does not), but
 only by duplicating rules per surface. Re-run the command before acting on the
 number.
 
-That is not enough to justify a second engine: a browser tier would be a
-visibly smaller product, and the blocked rows are the app's reason to exist.
-The web and extension work stays deferred until the ceiling changes
-materially.
+That is not enough for a web page: a browser tier would be a visibly smaller
+product, and the blocked rows are the app's reason to exist. The extension is
+different. Host permissions bypass CORS, and the status table is data, so one
+generic executor covers every status-only source without restating a rule in
+another language. That is the one browser surface worth having; the prototype
+in `apps/extension` checks 451 of 520, with the custom 56 and the DNS 14 left
+to the app.
 
 ## Requirements, not per-surface source lists
 
@@ -86,23 +89,17 @@ the app, so the same source can legitimately answer differently. Rules:
 
 ## Order
 
-0. **Measure the ceiling.** `npm run cors` runs every provider's real request
-   with an `Origin` header and reports whether a browser could read it, plus
-   the DNS rows that need DoH. Build the web tier only if that share justifies
-   it; the numbers decide between a local engine and no web checker at all.
-1. **DoH resolver in the web build.** Cheapest win and no install: a `Resolver`
-   over `dns-json` replaces `SystemResolver` on the web, recovering the 14
-   wildcard-subdomain rows in `adapters/dns.rs`.
-2. **Capability flags and derived availability.** Requirements in the manifest,
-   a capability set per client, "not here" in the report, provenance on results.
-   No new fetch surface yet.
-3. **Optional API.** The `serve` binary plus CORS is the lowest-friction route
-   to full access on the web: the `CheckClient` seam already allows
-   local-first, server-fallback. It costs operations, which is the trade.
-4. **Extension.** The zero-ops route, not the low-friction one: desktop only, a
-   broad host-permission prompt, and the core still needs a wasm build with a
-   `fetch` transport. Do it after 1–2 so the extension only advertises
-   capabilities rather than inventing a second availability model.
+0. **Measure the ceiling.** Done: `npm run cors` and the table above.
+1. **Web page.** Deferred at 110 of 520. Revisit only if the ceiling moves.
+2. **Extension.** The prototype in `apps/extension` executes the generated
+   status table and covers 451 sources. If it ships, the next steps are DoH for
+   the DNS rows, the RDAP domains, scoped host permissions, a Firefox manifest
+   and a store listing.
+3. **Optional API.** The `serve` binary plus CORS, if full web access without
+   an extension becomes the priority. It costs operations, which is the trade.
+4. **Capability flags and provenance.** Only when a surface needs "not here";
+   today the app is the only full client and the extension is a separate
+   status-only tool.
 
 The site carries the landing, download and privacy pages; its checker slot stays
 empty until the browser tier (or the API) can answer something. A search box

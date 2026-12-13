@@ -1,0 +1,14 @@
+{
+	"name": "@namecada/extension",
+	"private": true,
+	"version": "0.0.0",
+	"description": "Chrome prototype for the status-only sources",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs"
+	},
+	"license": "MIT OR Apache-2.0"
+}

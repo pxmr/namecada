@@ -51,9 +51,11 @@
 		"probe": "cargo run -p namecada --bin probe --",
 		"inventory": "cargo run -p namecada --bin inventory -- --out fixtures/inventory.json",
 		"cors": "cargo run -p namecada --bin cors --",
+		"specs": "cargo run -p namecada --bin specs -- --out fixtures/status-specs.json",
+		"extension:build": "npm --prefix apps/extension run build",
 		"capture": "cargo run -p namecada --bin capture",
-		"verify": "npm run check && npm test && npm run lint && npm run rust:fmt:check && npm run rust:clippy && npm run rust:test",
-		"verify:ci": "npm run check && npm test && npm run lint && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
+		"verify": "npm run check && npm test && npm run lint && npm run extension:build && npm run rust:fmt:check && npm run rust:clippy && npm run rust:test",
+		"verify:ci": "npm run check && npm test && npm run lint && npm run extension:build && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
 		"prepare": "husky"
 	},
 	"lint-staged": {
@@ -63,6 +65,7 @@
 		],
 		"apps/web/**/*.{json,css,html,md}": "prettier --write",
 		"apps/site/**/*.{js,mjs,ts,css,html,md,json}": "prettier --write",
+		"apps/extension/**/*.{js,mjs,html,css,json}": "prettier --write",
 		"packages/**/*.rs": "rustfmt --edition 2021",
 		"apps/cli/**/*.rs": "rustfmt --edition 2021",
 		"apps/desktop/src-tauri/**/*.rs": "rustfmt --edition 2021"

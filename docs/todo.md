@@ -5,12 +5,16 @@ a paragraph belongs in the issue tracker.
 
 ## Surfaces
 
-- **No browser or extension tier for now.** `npm run cors` measured 110 of the
-  520 checked sources as readable from a page (3 more need a preflight, 14 DNS
-  rows need DoH). That is not enough to justify a second engine, and the 387
-  blocked rows are the app's reason to exist. The site's checker slot stays
-  empty. Re-run the audit if the ceiling could have changed; the reasoning and
-  the capability ladder remain in [Surfaces](surfaces.md).
+- **No browser page for now.** `npm run cors` measured 110 of the 520 checked
+  sources as readable from a page (3 more need a preflight, 14 DNS rows need
+  DoH). That is not enough to justify a second engine. The site's checker slot
+  stays empty; re-run the audit if the ceiling could have changed.
+- **Decide whether to ship the extension prototype.** `apps/extension` checks
+  the 451 status-only sources from the generated table, with no server and no
+  duplicated rules. Shipping needs scoped host permissions (the prototype asks
+  for all hosts because redirects cross domains), a store listing, a Firefox
+  manifest, DoH for the 14 DNS rows and the 21 RDAP domains. See
+  [Extension](extension.md).
 
 ## Desktop release
 
