@@ -17,6 +17,10 @@ path = "src/bin/capture.rs"
 name = "probe"
 path = "src/bin/probe.rs"
 
+[[bin]]
+name = "inventory"
+path = "src/bin/inventory.rs"
+
 [dependencies]
 namecada-core = { path = "../../packages/core" }
 serde = { version = "1", features = ["derive"] }

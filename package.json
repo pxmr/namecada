@@ -49,6 +49,7 @@
 		"android:sign": "bash scripts/android-sign.sh",
 		"rust:serve": "cargo run -p namecada --bin serve",
 		"probe": "cargo run -p namecada --bin probe --",
+		"inventory": "cargo run -p namecada --bin inventory -- --out fixtures/inventory.json",
 		"capture": "cargo run -p namecada --bin capture",
 		"verify": "npm run check && npm test && npm run lint && npm run rust:fmt:check && npm run rust:clippy && npm run rust:test",
 		"verify:ci": "npm run check && npm test && npm run lint && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
