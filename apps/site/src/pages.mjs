@@ -110,20 +110,14 @@ npm run tauri:build</code></pre>
 
 	<h2>Browser</h2>
 	<p>
-		There is no browser checker yet. A page cannot read every source's answer, so the web
-		build will check a smaller set and say which rows it cannot reach. That work is tracked
-		in <a href="${REPO}/blob/main/docs/surfaces.md">docs/surfaces.md</a>.
-	</p>
-
-	<h2>Browser extension</h2>
-	<p>
-		Planned for desktop Chrome and Firefox. An extension can read the responses a page is
-		not allowed to see, so it would cover the sources a browser-only checker has to skip —
-		the wildcard hosts and the sites that only answer a real browser.
+		There is no browser checker: a page can read about 110 of the 519 sources, and the rest
+		are wildcard hosts and bot-walled pages that only a local checker can reach. A browser
+		extension could read those too, but it would need its own engine and broad access to
+		every site, so it is not planned. The app is the checker.
 	</p>
 	<p class="note">
-		Nothing to install yet. When it ships it will ask for broad host permissions, which is
-		what makes those reads possible; the app needs no such permission.
+		The measurement and the reasoning are in
+		<a href="${REPO}/blob/main/docs/surfaces.md">docs/surfaces.md</a>.
 	</p>
 </main>`
 	};
