@@ -3,7 +3,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['apps/site/**', '.github/workflows/site.yml']
+    paths: ['apps/site/**', 'fixtures/**', '.github/workflows/site.yml']
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,8 @@ jobs:
 
       - uses: docker/build-push-action@v7
         with:
-          context: apps/site
+          context: .
+          file: apps/site/Dockerfile
           push: true
           tags: |
             ghcr.io/pxmr/namecada-site:latest

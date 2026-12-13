@@ -70,7 +70,8 @@ The root Cargo workspace holds both:
   because a resolver that returns AAAA first lets a broken IPv6 route eat the
   connect budget.
 - `apps/cli/src/bin/serve.rs` — the NDJSON HTTP server; `capture.rs` records
-  fixtures; `probe.rs` checks the sources that have no provider yet.
+  fixtures; `probe.rs` checks the sources that have no provider yet;
+  `inventory.rs` writes the provider ids the site reads (`npm run inventory`).
 
 Two development binaries drive it:
 
@@ -207,7 +208,10 @@ The site is a separate, smaller project: `npm --prefix apps/site install` once,
 then `npm run site:dev` (hot reload on `:5222`) or `npm run site:dev:host`
 (loopback, so a dev proxy can route a hostname to it). `npm run site:build`
 writes `apps/site/dist`, which is the only thing the nginx image copies; the
-HTML and CSS stay framework-free. With the machine-level dev proxy used here
+HTML and CSS stay framework-free. Pages are generated from
+`fixtures/sources.json` and `fixtures/inventory.json` (the provider ids;
+`npm run inventory` rewrites it), so the catalogue, the per-source pages and
+the counts cannot drift from the registry. With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are
 `http://app.namecada.localhost:7357` (app, upstream `5220`) and
 `http://namecada.localhost:7357` (site, upstream `5222`): the bare name is the
@@ -230,7 +234,8 @@ per surface, so the phone opens the same URLs.
 3. Register it in the corresponding spec table.
 4. Add a unit test or capture fixture. Status-only and custom sources are
    exercised by `packages/core/tests/parity.rs`; DNS providers use a fake resolver.
-5. Run `npm run verify`.
+5. Run `npm run inventory` (refreshes `fixtures/inventory.json`, which the site
+   and `packages/core/tests/inventory.rs` use), then `npm run verify`.
 
 Checks run in the Rust core, so CORS is not a constraint. Keyed sources are
 deliberately omitted for now.

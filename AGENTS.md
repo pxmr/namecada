@@ -19,11 +19,15 @@ commands and conventions.
   `live_providers` and streams `events.rs` shapes over an IPC channel from the
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
-- `apps/site/` — the static download page served at `namecada.com`: plain
-  HTML/CSS bundled by Vite, its nginx image and the compose file for the host
-  stack. Its own package with its own lockfile (`npm --prefix apps/site
-  install`), deliberately outside the root workspace so the image build stays
-  small. No backend: the product is the app, and checks run on the device.
+- `apps/site/` — the static site served at `namecada.com`: a landing page, the
+  source catalogue and one page per source, plain HTML/CSS bundled by Vite,
+  plus its nginx config, image and the compose file for the host stack. The
+  pages are generated at build time from `fixtures/sources.json` and
+  `fixtures/inventory.json`; `npm run inventory` refreshes the latter and a
+  core test fails when it drifts. Its own package with its own lockfile
+  (`npm --prefix apps/site install`), deliberately outside the root workspace
+  so the image build stays small. No backend: the product is the app, and
+  checks run on the device.
 - `fixtures/` — captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.
@@ -55,6 +59,7 @@ Root scripts (run from the repo root):
 | `npm run rust:serve` | run the Rust NDJSON server on `127.0.0.1:8080` |
 | `npm run probe` | live-probe the sources that have no provider, sorted into differs / challenge / blocked / keyed / shell / dead (on demand; `--save`/`--diff` keep a local history; promotes nothing) |
 | `npm run capture` | run providers live and write their fixtures (`npm run capture -- <label> --source <id>`) |
+| `npm run inventory` | regenerate `fixtures/inventory.json`, the provider ids the site reads |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |
 | `npm run tauri:build` | bundle the desktop app |
 | `npm run site:dev` | site dev server with hot reload on port `5222` |
@@ -134,5 +139,7 @@ flags the ones that now return a real signal. Promoting one is still manual.
    ambiguous or unparseable body, never a transport error.
 4. Add a unit test or fixture. Status/custom providers are compared in
    `packages/core/tests/parity.rs`; DNS uses a fake resolver.
-5. Add the source row to `docs/sources.md` and `docs/platforms.md`, then run
+5. Run `npm run inventory` to refresh `fixtures/inventory.json` (the site marks
+   a row "checked" from it, and a core test fails when it drifts), then add the
+   source row to `docs/sources.md` and `docs/platforms.md` and run
    `npm run verify` — the tree must stay green.

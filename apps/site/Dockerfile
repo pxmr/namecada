@@ -1,16 +1,21 @@
-# Static download page. No application code: Vite hashes the stylesheet, and the
-# image ships only the built `dist/`.
+# The static site. The build context is the repository root because the pages
+# are generated from fixtures/; only dist/ reaches the nginx image.
 #
 # Built and pushed to ghcr.io/pxmr/namecada-site by
-# .github/workflows/site.yml; deployed from site/compose.yaml.
+# .github/workflows/site.yml; deployed from apps/site/compose.yaml.
 FROM node:26-alpine AS build
 WORKDIR /site
-COPY package.json package-lock.json ./
+
+COPY apps/site/package.json apps/site/package-lock.json ./
 RUN npm ci
-COPY . .
+
+COPY apps/site/ ./
+# The generator reads ../../fixtures from the site directory; from /site that
+# is /fixtures.
+COPY fixtures/ /fixtures/
 RUN npm run build
 
 FROM nginx:1.29-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY apps/site/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /site/dist/ /usr/share/nginx/html/

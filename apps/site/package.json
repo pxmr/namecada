@@ -2,7 +2,7 @@
 	"name": "@namecada/site",
 	"private": true,
 	"version": "0.0.0",
-	"description": "The static download page served at namecada.com",
+	"description": "The static site served at namecada.com",
 	"type": "module",
 	"engines": {
 		"node": ">=24"

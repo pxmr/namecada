@@ -61,7 +61,7 @@
 			"eslint --fix"
 		],
 		"apps/web/**/*.{json,css,html,md}": "prettier --write",
-		"apps/site/**/*.{js,ts,css,html,md,json}": "prettier --write",
+		"apps/site/**/*.{js,mjs,ts,css,html,md,json}": "prettier --write",
 		"packages/**/*.rs": "rustfmt --edition 2021",
 		"apps/cli/**/*.rs": "rustfmt --edition 2021",
 		"apps/desktop/src-tauri/**/*.rs": "rustfmt --edition 2021"

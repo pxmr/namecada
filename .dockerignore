@@ -1,0 +1,9 @@
+# The site image builds from the repository root (it reads fixtures/), so this
+# keeps the context small. No other Dockerfile uses this context.
+**/node_modules
+**/dist
+target
+.git
+.husky
+.probe
+.todoworker.json
