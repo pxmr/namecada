@@ -221,6 +221,9 @@ writes `apps/site/build`, which is the only thing the nginx image copies; the
 routes are prerendered by SvelteKit and hydrated by the client router. Pages
 load their data from `fixtures/` (the provider ids in `inventory.json`, the
 status table and the CORS audit), so the counts cannot drift from the registry.
+The page templates are server modules, so `vite.config.ts` reloads the browser
+when one of them or a `fixtures/` file changes; Svelte components and CSS keep
+normal hot replacement.
 The footer links every page: home, the six surfaces, about, privacy and legal.
 With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are
