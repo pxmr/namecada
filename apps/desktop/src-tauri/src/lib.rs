@@ -166,12 +166,21 @@ pub fn run() {
     let defaults = presets.ids(DEFAULT_PRESET, &checked);
     let base = Engine::new(providers);
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // The updater only exists on desktop: Android is updated by Obtainium from
+    // the APK, and the plugin has no APK update path.
+    #[cfg(desktop)]
+    let builder = builder
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init());
+    let builder = builder
         // External links open in the system browser. The plugin also injects the
         // click handler that turns `<a target="_blank">` into that call, so the
         // web build keeps plain anchors and native new-tab behaviour.
         .plugin(tauri_plugin_opener::init())
-        .plugin(theme_bridge())
+        .plugin(theme_bridge());
+
+    builder
         .setup(move |app| {
             let cache_path = app.path().app_data_dir()?.join("cache.json");
             let cache = Arc::new(MemoryCache::load(&cache_path));

@@ -145,7 +145,9 @@ row that never answers.
 - `apps/cli/` — the `serve`, `capture` and `probe` binaries. It and
   `packages/core` make up the root Cargo workspace; see `packages/README.md`.
 - `apps/desktop/src-tauri/` — the Tauri shell, its own Cargo workspace, driven
-  by `apps/desktop/package.json`.
+  by `apps/desktop/package.json`. On desktop it also registers the updater and
+  process plugins; Android updates come from Obtainium, so they are compiled
+  and registered there only.
 - `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte (maia) app.
   - `src/lib/platforms.ts` — the result types (`Status`, `ProviderResult`),
     `toLabel`, and `suggestLabel`. The display name in `platformName` and the
@@ -159,12 +161,12 @@ row that never answers.
     (case-insensitively deduped, newest first) and separate from the engine's
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
-- `apps/site/` — the static download page for `namecada.com`: plain HTML/CSS
-  bundled by Vite into `dist/`, an nginx image and the compose file for the
-  host stack. It has no backend; the product is the desktop and Android app.
-  It is its own package (`apps/site/package.json`, its own lockfile, not a root
-  workspace), so the image build installs Vite and nothing from `apps/web` or
-  Tauri.
+- `apps/site/` — the static site for `namecada.com`: a landing page, a download
+  page and a privacy page, plain HTML/CSS bundled by Vite into `dist/`, an
+  nginx image and the compose file for the host stack. The footer links every
+  page. Counts come from `fixtures/`; there is no backend. It is its own
+  package (`apps/site/package.json`, its own lockfile, not a root workspace),
+  so the image build installs Vite and nothing from `apps/web` or Tauri.
 - `fixtures/` — captured source inventory and raw HTTP snapshots; see
   [Fixtures](#fixtures).
 

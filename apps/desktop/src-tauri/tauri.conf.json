@@ -9,6 +9,14 @@
 		"beforeBuildCommand": "npm --prefix ../.. run build",
 		"frontendDist": "../../web/dist"
 	},
+	"plugins": {
+		"updater": {
+			"endpoints": [
+				"https://github.com/pxmr/namecada/releases/latest/download/latest.json"
+			],
+			"pubkey": ""
+		}
+	},
 	"app": {
 		"windows": [
 			{

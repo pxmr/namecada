@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import InfoIcon from '@lucide/svelte/icons/info';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { findUpdate, updatesSupported, type AvailableUpdate } from '$lib/updates';
 
 	// A mini about page in a popover: what the app does, and the one caveat that
 	// belongs to every verdict it prints.
@@ -8,6 +10,42 @@
 	let root = $state<HTMLDivElement | null>(null);
 	let trigger = $state<HTMLElement | null>(null);
 	const panelId = $props.id();
+
+	// Desktop only: Android is updated through Obtainium, and the browser has no
+	// updater. The first check runs quietly; the panel shows the result.
+	let update = $state<AvailableUpdate | null>(null);
+	let checking = $state(false);
+	let installing = $state(false);
+	let updateMessage = $state('');
+
+	onMount(() => {
+		if (updatesSupported) void refresh();
+	});
+
+	async function refresh(silent = true) {
+		checking = true;
+		updateMessage = '';
+		try {
+			update = await findUpdate(!silent);
+			if (!update && !silent) updateMessage = 'Up to date.';
+		} catch {
+			if (!silent) updateMessage = 'Couldn’t check for updates.';
+		} finally {
+			checking = false;
+		}
+	}
+
+	async function install() {
+		if (!update) return;
+		installing = true;
+		updateMessage = '';
+		try {
+			await update.install();
+		} catch {
+			installing = false;
+			updateMessage = 'Couldn’t install the update.';
+		}
+	}
 
 	function close(returnFocus = false) {
 		open = false;
@@ -67,6 +105,36 @@
 				<InfoIcon class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
 				<span>Availability doesn’t guarantee you can register the name.</span>
 			</p>
+
+			{#if updatesSupported}
+				<div class="mt-3 border-t border-border pt-3">
+					{#if update}
+						<p class="text-sm font-medium">Version {update.version} is available.</p>
+						<Button
+							variant="outline"
+							size="sm"
+							class="mt-2 w-full"
+							onclick={install}
+							disabled={installing}
+						>
+							{installing ? 'Installing…' : 'Install and restart'}
+						</Button>
+					{:else}
+						<Button
+							variant="ghost"
+							size="sm"
+							class="h-auto px-0 text-xs text-muted-foreground hover:bg-transparent hover:text-foreground"
+							onclick={() => refresh(false)}
+							disabled={checking}
+						>
+							{checking ? 'Checking for updates…' : 'Check for updates'}
+						</Button>
+					{/if}
+					{#if updateMessage}
+						<p class="mt-1.5 text-xs leading-5 text-muted-foreground">{updateMessage}</p>
+					{/if}
+				</div>
+			{/if}
 		</div>
 	{/if}
 </div>

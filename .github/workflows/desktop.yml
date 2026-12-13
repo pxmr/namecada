@@ -1,0 +1,197 @@
+name: Desktop
+
+# Desktop bundles are built only on a tag: macOS minutes are expensive, and a
+# push has nothing to publish. The same tag also carries the Android APKs; the
+# site resolves `releases/latest`, so every release must include both.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 22.04 keeps the AppImage's glibc requirement low.
+          - os: ubuntu-22.04
+            name: linux-x86_64
+            args: ''
+            bundles: appimage
+          - os: macos-14
+            name: macos-universal
+            args: '--target universal-apple-darwin'
+            bundles: dmg
+          - os: windows-latest
+            name: windows-x86_64
+            args: ''
+            bundles: nsis
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos-universal' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+          key: ${{ matrix.name }}
+
+      - name: Linux build dependencies
+        if: matrix.name == 'linux-x86_64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libxdo-dev libssl-dev patchelf xdg-utils
+
+      - run: npm ci
+
+      - name: Check the tag matches the app version
+        shell: bash
+        run: |
+          # Node rather than jq: the Windows runner does not promise jq.
+          version="$(node -p 'require("./apps/desktop/src-tauri/tauri.conf.json").version')"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match version $version" >&2
+            exit 1
+          fi
+
+      - name: Build desktop bundles
+        shell: bash
+        working-directory: apps/desktop
+        env:
+          # The updater key signs the bundles the app will accept. Generate it
+          # with `npx tauri signer generate -w ~/.config/namecada/updater.key`,
+          # then set the public half as the TAURI_UPDATER_PUBKEY variable and
+          # the private half as the TAURI_SIGNING_PRIVATE_KEY secret.
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+          # Optional macOS signing/notarization; Tauri skips it when unset.
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        # The updater config is injected here rather than committed: a local
+        # `tauri build` needs neither the key nor a public key, and the release
+        # build gets both. createUpdaterArtifacts also parses the public key.
+        run: |
+          set -euo pipefail
+          if [ -z "${TAURI_UPDATER_PUBKEY}" ]; then
+            echo "TAURI_UPDATER_PUBKEY repository variable is not set" >&2
+            exit 1
+          fi
+          if [ -z "${TAURI_SIGNING_PRIVATE_KEY}" ]; then
+            echo "TAURI_SIGNING_PRIVATE_KEY secret is not set" >&2
+            exit 1
+          fi
+          config="$(node -e 'process.stdout.write(JSON.stringify({bundle:{createUpdaterArtifacts:true},plugins:{updater:{pubkey:process.env.TAURI_UPDATER_PUBKEY}}}))')"
+          npx tauri build ${{ matrix.args }} --bundles ${{ matrix.bundles }} --config "$config"
+
+      - name: Stage release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="apps/desktop/src-tauri/target"
+          slug='${{ matrix.name }}'
+          case "$slug" in
+            macos-universal) bundle="$root/universal-apple-darwin/release/bundle" ;;
+            *)               bundle="$root/release/bundle" ;;
+          esac
+
+          mkdir -p staging
+          case "$slug" in
+            linux-x86_64)
+              cp "$bundle"/appimage/*.AppImage "staging/namecada-$VERSION-linux-x86_64.AppImage"
+              cp "$bundle"/appimage/*.AppImage.sig "staging/namecada-$VERSION-linux-x86_64.AppImage.sig"
+              ;;
+            macos-universal)
+              cp "$bundle"/dmg/*.dmg "staging/namecada-$VERSION-macos-universal.dmg"
+              cp "$bundle"/macos/*.app.tar.gz "staging/namecada-$VERSION-macos-universal.app.tar.gz"
+              cp "$bundle"/macos/*.app.tar.gz.sig "staging/namecada-$VERSION-macos-universal.app.tar.gz.sig"
+              ;;
+            windows-x86_64)
+              cp "$bundle"/nsis/*-setup.exe "staging/namecada-$VERSION-windows-x86_64-setup.exe"
+              cp "$bundle"/nsis/*-setup.exe.sig "staging/namecada-$VERSION-windows-x86_64-setup.exe.sig"
+              ;;
+          esac
+          ls -lh staging
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.name }}
+          path: staging/*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Read the app version
+        run: echo "VERSION=$(node -p 'require("./apps/desktop/src-tauri/tauri.conf.json").version')" >> "$GITHUB_ENV"
+
+      # One manifest for every platform: the updater picks its OS-ARCH key.
+      # macOS is universal, so both architecture keys point at the same archive.
+      - name: Write latest.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/pxmr/namecada/releases/download/$GITHUB_REF_NAME"
+          sig() { tr -d '\n' < "$1"; }
+
+          jq -n \
+            --arg version "$VERSION" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg linux_url "$base/namecada-$VERSION-linux-x86_64.AppImage" \
+            --arg linux_sig "$(sig "release/namecada-$VERSION-linux-x86_64.AppImage.sig")" \
+            --arg mac_url "$base/namecada-$VERSION-macos-universal.app.tar.gz" \
+            --arg mac_sig "$(sig "release/namecada-$VERSION-macos-universal.app.tar.gz.sig")" \
+            --arg win_url "$base/namecada-$VERSION-windows-x86_64-setup.exe" \
+            --arg win_sig "$(sig "release/namecada-$VERSION-windows-x86_64-setup.exe.sig")" \
+            '{
+              version: $version,
+              pub_date: $date,
+              platforms: {
+                "linux-x86_64":   { signature: $linux_sig, url: $linux_url },
+                "darwin-aarch64": { signature: $mac_sig,   url: $mac_url },
+                "darwin-x86_64":  { signature: $mac_sig,   url: $mac_url },
+                "windows-x86_64": { signature: $win_sig,   url: $win_url }
+              }
+            }' > release/latest.json
+          cat release/latest.json
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          files: release/*
+          fail_on_unmatched_files: true

@@ -86,6 +86,10 @@ site). Dependabot owns the version bumps — `.github/dependabot.yml` covers bot
 npm trees, both Cargo workspaces and the workflow actions — so do not hand-bump
 a dependency that a grouped PR already carries.
 
+Releases are separate workflows: `android.yml` and `desktop.yml` on a `v*` tag,
+and `site.yml` on pushes to `main` plus `release: published` (the APK links are
+resolved at build time). See `docs/distribution.md`.
+
 ## Conventions
 
 - **Commits** — Conventional Commits: `type(scope): summary`. Scopes are `web`,

@@ -19,8 +19,8 @@ Cutting one:
 
 1. Bump `version` in `tauri.conf.json`, commit.
 2. `git tag v<version> -m "Namecada <version>"` and push the tag.
-3. The workflow builds, signs and publishes the APKs; it refuses a tag whose
-   value disagrees with `version`.
+3. The workflows build, sign and publish the APKs and the desktop installers on
+   that release; both refuse a tag whose value disagrees with `version`.
 
 ## Signing key
 
@@ -52,8 +52,13 @@ Obtainium then needs nothing from us: point it at
 every check. Add Obtainium's own repository
 (`https://github.com/ImranR98/Obtainium`) the same way so the updater updates
 itself. The universal APK is the safe default; the per-ABI files exist
-because a store may cap the download size — a universal build is about 47 MB,
-arm64 alone about 12 MB.
+because a store may cap the download size — a universal build is about 24 MB,
+arm64 alone about 7 MB.
+
+The site links the APKs directly. Since the asset names carry the version, the
+build follows `releases/latest` to the current tag and bakes the asset URLs, so
+the page stays static (no runtime API call); `site.yml` also runs on
+`release: published` to refresh them.
 
 Assets are named `namecada-<version>-<abi>.apk`, with the ABI as Android spells
 it (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) plus a `.sha256`
@@ -61,9 +66,65 @@ next to each and an `.idsig` for incremental installs. Tauri's splits are called
 `arm`/`arm64`; the signing step maps them. An Obtainium filter of `arm64-v8a`
 is therefore enough to pin the right asset.
 
-`namecada.com` links its download button at `releases/latest`, which stays
-correct only while every release is an Android one; a desktop release workflow
-would make that link point at a page with no APK.
+Because the site bakes the latest tag's APK URLs, every release must carry the
+Android assets: a desktop-only release would become the latest tag and the
+site's APK links would 404. `desktop.yml` publishes to the same tag, so both
+workflows run on every release.
+
+## Desktop releases
+
+`.github/workflows/desktop.yml` builds on a `v*` tag, on native runners —
+Tauri cannot cross-compile:
+
+| runner | artifact |
+| --- | --- |
+| `ubuntu-22.04` | `namecada-<version>-linux-x86_64.AppImage` |
+| `macos-14` | `namecada-<version>-macos-universal.dmg` (universal) |
+| `windows-latest` | `namecada-<version>-windows-x86_64-setup.exe` (NSIS) |
+
+Each build also emits the updater bundle and its `.sig`: the AppImage itself,
+`Namecada.app.tar.gz` on macOS, and the NSIS installer on Windows. The tag is
+checked against `version` in `tauri.conf.json`, and a `publish` job merges the
+signatures into one `latest.json` (the universal macOS archive serves both
+`darwin-aarch64` and `darwin-x86_64`) and attaches it to the release.
+
+`createUpdaterArtifacts` and the public key are passed by the workflow, not
+stored in `tauri.conf.json`, so a local `npm run tauri:build` stays key-free.
+
+### Updater key
+
+The updater verifies downloads with its own minisign key, independent of OS
+code signing:
+
+```sh
+npx tauri signer generate -w ~/.config/namecada/updater.key
+```
+
+Add the public half as the `TAURI_UPDATER_PUBKEY` repository **variable** and
+the private half as the `TAURI_SIGNING_PRIVATE_KEY` **secret**, plus
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if it has a password. The public key is
+not committed: `tauri.conf.json` keeps an empty `plugins.updater.pubkey`, and
+the release workflow passes both the key and `createUpdaterArtifacts` to
+`tauri build` as a config overlay. A local build therefore needs neither, and
+its update check fails silently. Losing the private key means installed apps
+can never update again. A tag pushed before the variable and secret exist fails
+the build on purpose.
+
+The app checks `releases/latest/download/latest.json`, so every release must
+carry that file; the desktop workflow provides it.
+
+### OS signing
+
+macOS: set `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`,
+`APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` and
+Tauri signs and notarizes the app. Without them the `.dmg` is unsigned and
+Gatekeeper makes the user bypass it.
+
+Windows: the NSIS installer is unsigned; SmartScreen warns about an unknown
+publisher until a code-signing certificate is configured. Linux needs nothing.
+
+The updater on Linux only replaces an AppImage, which is why the release ships
+no `.deb`: a package-manager install would not update itself.
 
 ## Repository metadata (Fastlane)
 
