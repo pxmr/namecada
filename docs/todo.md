@@ -39,6 +39,20 @@ a paragraph belongs in the issue tracker.
 - **Winget and Homebrew.** Thin wrappers over the release assets. Do them after
   signing so they do not amplify the unsigned warning.
 
+## Legal
+
+- **Fill `apps/site/src/legal.mjs` before the site goes live.** The contact,
+  host, access-log retention and privacy controller are placeholders. The legal
+  notice can stay anonymous: LCEN art. 1-1 II lets a non-professional publish
+  only the host's details if the identity was given to the host (the judicial
+  authority can obtain it; there is no public on-demand right). The privacy
+  notice is the constraint: GDPR art. 13(1)(a) and the CNIL require the
+  controller's identity and contact, so full anonymity is not compatible with
+  it. Either name the individual in the privacy notice (the address can stay
+  private) or publish as an entity. See [Legal](legal.md).
+- **Ship the license texts with the app bundles.** The site carries MIT and
+  Apache; the binaries have not been checked.
+
 ## Sources
 
 - **Promote the next keyless source.** `npm run probe` lists the candidates;
