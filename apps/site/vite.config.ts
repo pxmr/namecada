@@ -84,6 +84,28 @@ function site(): Plugin {
 		},
 
 		configureServer(server) {
+			// The HTML is rendered from these files, not imported by the page,
+			// so Vite's HMR never sees a change here. A generator change needs a
+			// server restart (Node caches the imported modules); a fixture change
+			// only needs the next request to re-read it.
+			const src = path.resolve(import.meta.dirname, 'src');
+			const fixtures = path.resolve(import.meta.dirname, '../..', 'fixtures');
+			for (const dir of [src, fixtures]) server.watcher.add(dir);
+
+			const changed = async (file: string) => {
+				const generator =
+					file.startsWith(src) && file.endsWith('.mjs') && !file.endsWith('checker.js');
+				if (generator) {
+					await server.restart();
+					server.ws.send({ type: 'full-reload', path: '*' });
+				} else if (file.startsWith(fixtures)) {
+					server.ws.send({ type: 'full-reload', path: '*' });
+				}
+			};
+			server.watcher.on('change', (file) => void changed(file));
+			server.watcher.on('add', (file) => void changed(file));
+			server.watcher.on('unlink', (file) => void changed(file));
+
 			server.middlewares.use((req, res, next) => {
 				if (!req.url) return next();
 				const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
