@@ -45,5 +45,10 @@
 		enterkeyhint="search"
 		required
 	/>
-	<button class="button" type="submit">Check</button>
+	<button class="button search-submit" type="submit" aria-label="Check">
+		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<circle cx="11" cy="11" r="7" />
+			<path d="m20 20-4.3-4.3" />
+		</svg>
+	</button>
 </form>

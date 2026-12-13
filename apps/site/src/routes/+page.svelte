@@ -1,4 +1,5 @@
 <script>
+	import Brand from '#lib/Brand.svelte';
 	import PageHead from '#lib/PageHead.svelte';
 	import SearchForm from '#lib/SearchForm.svelte';
 </script>
@@ -10,7 +11,7 @@
 />
 
 <main class="home">
-	<h1 class="sr-only">Check a name across the open web</h1>
+	<Brand large linked={false} />
 	<SearchForm autofocus />
-	<p class="home-tagline">Domains, package registries and usernames.</p>
+	<h1 class="home-tagline">Check a name across the open web.</h1>
 </main>
