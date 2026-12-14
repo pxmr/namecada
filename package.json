@@ -67,9 +67,9 @@
 	},
 	"devDependencies": {
 		"@tauri-apps/cli": "2.13.0",
-		"concurrently": "^10.0.7",
+		"concurrently": "^10.1.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.3"
+		"lint-staged": "^17.7.0"
 	},
 	"license": "MIT OR Apache-2.0"
 }
