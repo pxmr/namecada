@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+	<style>
+		/* Match the site accent (--primary) in each theme; the favicon cannot
+		   read the page's custom properties, so the two values are spelled out. */
+		.accent {
+			fill: #3c9888;
+		}
+		@media (prefers-color-scheme: dark) {
+			.accent {
+				fill: #78d1c0;
+			}
+		}
+	</style>
 	<defs>
 		<mask id="lens">
 			<rect width="48" height="48" fill="black" />
@@ -11,5 +23,5 @@
 			</g>
 		</mask>
 	</defs>
-	<rect width="48" height="48" fill="#78d1c0" mask="url(#lens)" />
+	<rect width="48" height="48" class="accent" mask="url(#lens)" />
 </svg>

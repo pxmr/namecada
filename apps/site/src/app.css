@@ -12,10 +12,12 @@
 	--line: oklch(0.91 0.006 85);
 	--card: oklch(1 0 0);
 	--font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
-	/* One column for header, content and footer. 44rem ≈ 70 characters of
-	   body text: wide enough for the product cards, narrow enough to read. */
+	/* One column for header, content and footer. 44rem keeps the product cards
+	   and forms roomy; prose inside it stops at --measure so lines stay near
+	   70 characters instead of running the full container. */
 	--page: 44rem;
 	--page-wide: 58rem;
+	--measure: 34rem;
 	color-scheme: light;
 }
 
@@ -54,10 +56,21 @@ body {
 	max-width: var(--page-wide);
 	margin: 0 auto;
 	padding: 2rem 1.25rem 0;
-	display: flex;
+	/* Equal side tracks centre the search regardless of what sits left or
+	   right; the middle track caps it so it never spans the whole header. */
+	display: grid;
+	grid-template-columns: 1fr minmax(0, 30rem) 1fr;
 	align-items: center;
-	justify-content: space-between;
 	gap: 1.5rem;
+}
+
+.site-header > .brand {
+	justify-self: start;
+}
+
+/* Pages without a search bar keep brand left and nav right. */
+.site-header.no-search {
+	grid-template-columns: 1fr;
 }
 
 .site-header.check-header {
@@ -68,21 +81,6 @@ body {
 	padding-bottom: 0.85rem;
 	background: var(--bg);
 	border-bottom: 1px solid var(--line);
-}
-
-.site-nav {
-	display: flex;
-	gap: 1.25rem;
-	font-size: 0.9375rem;
-}
-
-.site-nav a {
-	color: var(--muted);
-	text-decoration: none;
-}
-
-.site-nav a:hover {
-	color: var(--fg);
 }
 
 .brand {
@@ -136,42 +134,80 @@ h2 {
 	letter-spacing: -0.02em;
 }
 
-.lede {
-	margin: 1rem 0 0;
-	font-size: 1.0625rem;
-	color: var(--muted);
-	text-wrap: balance;
+/* Prose keeps the 44/58rem containers but wraps at a readable measure, so a
+   paragraph never runs edge to edge. Centred pages re-centre the capped block. */
+main p {
+	max-width: var(--measure);
 }
 
-/* The search stays in the header; the home page explains the product below. */
-main.home {
-	max-width: var(--page);
-	padding-top: clamp(2.5rem, 6vh, 4rem);
-	text-align: center;
-}
-
-main.home .lede {
-	max-width: 40rem;
+main.home p {
 	margin-inline: auto;
 }
 
-main.home .points,
-main.home .products {
-	text-align: left;
+/* The home page is the search field: logo, bar, one line, centred in the
+   space above the footer. */
+main.home {
+	max-width: var(--page);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem 1.25rem 12rem;
+	padding-top: calc(2rem + env(safe-area-inset-top));
+	text-align: center;
 }
 
-.home-apps {
-	margin-top: 2.5rem;
+.home-tagline {
+	margin: 1rem auto 0;
 }
 
-.home-apps .products {
-	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+.home-search {
+	width: 100%;
+	max-width: 36rem;
+	margin: 1.5rem auto 0;
 }
 
-.home-project {
-	margin: 2.5rem 0 0;
+.home-search .search-form {
+	margin-top: 0;
+}
+
+.home-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
+}
+
+.home-filters a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.45rem 0.9rem;
+	border-radius: 999px;
+	background: var(--card);
 	color: var(--muted);
-	font-size: 0.9375rem;
+	font-size: 0.875rem;
+	text-decoration: none;
+	outline: none;
+}
+
+.home-filters a:focus-visible {
+	color: var(--fg);
+}
+
+.home-filters svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.home-filters a:hover {
+	color: var(--fg);
 }
 
 .actions {
@@ -209,15 +245,15 @@ main.home .products {
 	border-color: var(--line);
 }
 
+.button[aria-disabled='true'] {
+	opacity: 0.45;
+	pointer-events: none;
+	cursor: default;
+}
+
 .button:focus-visible {
 	outline: 2px solid var(--primary);
 	outline-offset: 3px;
-}
-
-.note {
-	margin: 0.9rem 0 0;
-	font-size: 0.875rem;
-	color: var(--muted);
 }
 
 .sr-only {
@@ -291,11 +327,11 @@ main.home .products {
 }
 
 .search-form.compact {
-	flex: 1 1 auto;
-	width: auto;
-	max-width: none;
+	width: 100%;
+	max-width: 30rem;
 	min-height: 2.75rem;
 	margin: 0;
+	justify-self: center;
 	padding: 0.25rem 0.3rem 0.25rem 1rem;
 }
 
@@ -357,8 +393,25 @@ progress {
 	border: 0;
 	border-radius: 999px;
 	overflow: hidden;
-	accent-color: var(--primary);
+	appearance: none;
 	background: var(--line);
+}
+
+/* The fill is the accent colour; Chrome/Safari use the -webkit-
+   pseudo-elements, Firefox the -moz- one. */
+progress::-webkit-progress-bar {
+	background: var(--line);
+	border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+	background: var(--primary);
+	border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+	background: var(--primary);
+	border-radius: 999px;
 }
 
 .tabs {
@@ -450,8 +503,6 @@ progress {
 
 .result-name:hover {
 	color: var(--primary);
-	text-decoration: underline;
-	text-underline-offset: 3px;
 }
 
 .result-status {
@@ -487,23 +538,18 @@ progress {
 }
 
 .app-note a:hover {
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	color: var(--primary);
 }
 
-/* Links inherit the surrounding colour; buttons keep their own. Without the
-   :not(.button), the hover rule outranks `.button` and paints the primary
-   button's label teal on its teal background. */
+/* Links inherit the surrounding colour and never underline; buttons keep
+   their own colours. */
 main a:not(.button) {
 	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 2px;
-	text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+	text-decoration: none;
 }
 
 main a:not(.button):hover {
 	color: var(--primary);
-	text-decoration-color: currentColor;
 }
 
 code {
@@ -522,42 +568,71 @@ pre {
 	line-height: 1.5;
 }
 
-.products {
+.downloads-list {
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--line);
+}
+
+.download-item {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-	gap: 1rem;
-	margin: 1rem 0 0;
+	grid-template-columns: 2rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--line);
 }
 
-.product {
+.download-icon {
+	width: 1.75rem;
+	height: 1.75rem;
+	fill: var(--fg);
+}
+
+.download-info {
+	min-width: 0;
+}
+
+.download-name {
 	display: block;
-	padding: 1rem 1.15rem;
-	border: 1px solid var(--line);
-	border-radius: 0.75rem;
-	background: var(--card);
-	color: inherit;
-	text-decoration: none;
-	transition: border-color 120ms ease;
-}
-
-.product:hover {
-	border-color: var(--primary);
-}
-
-.products .product {
-	text-decoration: none;
-}
-
-.product strong {
-	display: block;
+	color: var(--fg);
 	font-weight: 600;
 }
 
-.product span {
+.download-info > span:not(.download-name) {
 	display: block;
 	margin-top: 0.15rem;
 	color: var(--muted);
 	font-size: 0.875rem;
+}
+
+.download-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}
+
+.download-sections {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1.75rem 2rem;
+	margin-top: 2.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+.download-section h2 {
+	margin: 0 0 0.35rem;
+	font-size: 0.875rem;
+	letter-spacing: normal;
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.download-section p {
+	margin: 0;
 }
 
 .points {
@@ -598,45 +673,22 @@ pre {
 
 footer {
 	width: 100%;
-	max-width: var(--page);
-	margin: 0 auto;
-	padding: 0 1.25rem 3rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-	gap: 1.75rem;
+	height: 50px;
+	margin: 0;
+	padding: 0 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	border-top: 1px solid var(--line);
-	padding-top: 1.5rem;
 	font-size: 0.875rem;
 }
 
-footer.compact {
+.footer-links {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	justify-content: center;
-	gap: 0.5rem 1rem;
-	width: 100%;
-	max-width: var(--page);
-	margin: 0 auto;
-	padding: 1.5rem 1.25rem 3rem;
-	border-top: 1px solid var(--line);
-	font-size: 0.875rem;
-}
-
-footer.wide {
-	max-width: var(--page-wide);
-}
-
-.footer-group {
-	display: flex;
-	flex-direction: column;
-	gap: 0.4rem;
-}
-
-.footer-title {
-	margin: 0 0 0.2rem;
-	font-weight: 600;
-	font-size: 0.8125rem;
-	color: var(--fg);
+	gap: 0.5rem 0.75rem;
 }
 
 footer a {
@@ -646,23 +698,29 @@ footer a {
 
 footer a:hover {
 	color: var(--fg);
-	text-decoration: underline;
-	text-underline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 52rem) {
 	.site-header {
-		flex-wrap: wrap;
+		grid-template-columns: minmax(0, 1fr) auto;
+		row-gap: 0.75rem;
 	}
 
 	.site-header .search-form {
-		flex-basis: 100%;
-		width: 100%;
-		order: 2;
+		grid-column: 1 / -1;
+		grid-row: 2;
+		max-width: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.download-item {
+		grid-template-columns: 2rem minmax(0, 1fr);
 	}
 
-	.site-nav {
-		gap: 0.9rem;
+	.download-actions {
+		grid-column: 1 / -1;
+		justify-content: flex-start;
 	}
 
 	.result {

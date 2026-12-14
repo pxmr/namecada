@@ -1,5 +1,5 @@
 import { pageFor } from '#lib/render.mjs';
 
 export function load() {
-	return { page: pageFor('/linux/') };
+	return { page: pageFor('/linux') };
 }

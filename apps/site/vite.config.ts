@@ -72,7 +72,7 @@ export default defineConfig({
 				precompress: false,
 				strict: true
 			}),
-			prerender: { entries: ['*', '/sitemap.xml', '/robots.txt', '/404/'] }
+			prerender: { entries: ['*', '/sitemap.xml', '/robots.txt', '/404'] }
 		}),
 		serverOnlyReload(),
 		fixtures()

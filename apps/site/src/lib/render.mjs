@@ -17,37 +17,37 @@ import {
 
 export const STATIC_PATHS = [
 	'/',
-	'/download/',
-	'/android/',
-	'/linux/',
-	'/macos/',
-	'/windows/',
-	'/extension/',
-	'/about/',
-	'/privacy/',
-	'/legal/',
-	'/404.html'
+	'/download',
+	'/android',
+	'/linux',
+	'/macos',
+	'/windows',
+	'/extension',
+	'/about',
+	'/privacy',
+	'/legal',
+	'/404'
 ];
 
 export function pageFor(pathname) {
 	const data = load();
 	const name = pathname.replace(/\/index\.html$/, '/');
 
-	if (name === '/download/' || name === '/download') return download(data);
-	if (name === '/android/' || name === '/android') return android(data);
-	if (name === '/linux/' || name === '/linux') return linux(data);
-	if (name === '/macos/' || name === '/macos') return macos(data);
-	if (name === '/windows/' || name === '/windows') return windows(data);
-	if (name === '/extension/' || name === '/extension') return extension(data);
-	if (name === '/about/' || name === '/about') return about(data);
-	if (name === '/privacy/' || name === '/privacy') return privacy(data);
-	if (name === '/legal/' || name === '/legal') return legal(data);
-	if (name.endsWith('404.html')) return notFound(data);
+	if (name === '/download' || name === '/download') return download(data);
+	if (name === '/android' || name === '/android') return android(data);
+	if (name === '/linux' || name === '/linux') return linux(data);
+	if (name === '/macos' || name === '/macos') return macos(data);
+	if (name === '/windows' || name === '/windows') return windows(data);
+	if (name === '/extension' || name === '/extension') return extension(data);
+	if (name === '/about' || name === '/about') return about(data);
+	if (name === '/privacy' || name === '/privacy') return privacy(data);
+	if (name === '/legal' || name === '/legal') return legal(data);
+	if (name === '/404' || name.endsWith('404.html')) return notFound(data);
 	return null;
 }
 
 export function sitemap() {
-	const entries = STATIC_PATHS.filter((path) => path !== '/404.html')
+	const entries = STATIC_PATHS.filter((path) => path !== '/404')
 		.map((path) => `\t<url><loc>${SITE.url}${path}</loc></url>`)
 		.join('\n');
 	return `<?xml version="1.0" encoding="UTF-8"?>

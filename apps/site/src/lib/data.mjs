@@ -13,11 +13,25 @@ const FIXTURES = path.resolve(process.cwd(), '../../fixtures');
 
 // release is filled by the layout load before any page renders; its fallback
 // points at the release page so a failed lookup still links somewhere useful.
+const latest = `${REPO}/releases/latest`;
 let release = {
 	version: null,
-	page: `${REPO}/releases/latest`,
-	universal: `${REPO}/releases/latest`,
-	arm64: `${REPO}/releases/latest`
+	page: latest,
+	universal: latest,
+	arm64: latest,
+	linux: latest,
+	macos: latest,
+	windows: latest,
+	sums: latest,
+	// If the build-time lookup fails, the buttons still open the release page.
+	present: {
+		universal: true,
+		arm64: true,
+		linux: true,
+		macos: true,
+		windows: true,
+		sums: true
+	}
 };
 
 export function setRelease(resolved) {

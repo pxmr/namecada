@@ -1,73 +1,113 @@
 // One function per page. Each returns a full document description: the head
 // meta plus the `main` markup; the layout adds the chrome.
 
-import { REPO } from './constants.mjs';
+import { ICONS } from './icons.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
 
+// One row on the downloads page: platform mark, copy, and the action(s).
+function downloadItem(icon, name, detail, actions) {
+	return `<li class="download-item">
+			<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[icon]}" /></svg>
+			<div class="download-info">
+				<span class="download-name">${name}</span>
+				${detail ? `<span>${detail}</span>` : ''}
+			</div>
+			<div class="download-actions">${actions}</div>
+		</li>`;
+}
+
+// A download button points at the expected asset URL even when the release
+// does not carry the file yet; missing builds stay visible but disabled.
+function downloadButton(url, label, present, secondary = false) {
+	const cls = `button${secondary ? ' secondary' : ''}`;
+	return present
+		? `<a class="${cls}" href="${url}">${label}</a>`
+		: `<a class="${cls}" href="${url}" aria-disabled="true" tabindex="-1">${label}</a>`;
+}
+
 export function download(data) {
+	const r = data.release;
+	const present = r.present;
+	const actions = (links) =>
+		`<div class="download-actions">${links.filter(Boolean).join('')}</div>`;
+
+	const apkLinks = [downloadButton(r.universal, 'Universal APK', present.universal)];
+
 	return {
-		path: '/download/',
+		path: '/download',
 		title: 'Downloads | Namecada',
-		description: 'Every Namecada surface: Android, desktop, the browser extension and the web.',
-		main: `<main>
+		description: 'Download Namecada for Android, Linux, macOS, Windows and Chrome.',
+		main: `<main class="download">
 	<h1>Downloads</h1>
-	<p class="lede">
-		Install the app on your platform. It is the only complete checker; the web checker
-		covers what a browser can read, and the extension covers the status-only sources.
-	</p>
 
-	<div class="products">
-		<a class="product" href="/android/">
-			<strong>Android</strong>
-			<span>Android app, all ${data.checked} sources</span>
-		</a>
-		<a class="product" href="/linux/">
-			<strong>Linux</strong>
-			<span>AppImage for 64-bit x86</span>
-		</a>
-		<a class="product" href="/macos/">
-			<strong>macOS</strong>
-			<span>Universal disk image</span>
-		</a>
-		<a class="product" href="/windows/">
-			<strong>Windows</strong>
-			<span>Per-user installer</span>
-		</a>
-		<a class="product" href="/extension/">
-			<strong>Extension</strong>
-			<span>${data.status} sources in the browser, prototype</span>
-		</a>
-	</div>
+	<ul class="downloads-list">
+		${downloadItem('android', 'Android', '', actions(apkLinks))}
+		${downloadItem(
+			'linux',
+			'Linux',
+			'',
+			actions([downloadButton(r.linux, 'Download AppImage', present.linux)])
+		)}
+		${downloadItem(
+			'apple',
+			'macOS',
+			'',
+			actions([downloadButton(r.macos, 'Download DMG', present.macos)])
+		)}
+		${downloadItem(
+			'windows',
+			'Windows',
+			'',
+			actions([downloadButton(r.windows, 'Download installer', present.windows)])
+		)}
+		${downloadItem(
+			'googlechrome',
+			'Chrome extension',
+			'',
+			actions([`<span class="button" aria-disabled="true">Download extension</span>`])
+		)}
+	</ul>
 
-	<p class="note">
-		Android APKs: <a href="${data.release.universal}">universal</a> or
-		<a href="${data.release.arm64}">arm64</a>, direct from the latest release. Desktop
-		installers are attached to each release. The extension is not published yet.
-		No install? <a href="/">Try the web check</a>.
-	</p>
+	${
+		present.sums
+			? `<div class="download-sections">
+		<section class="download-section">
+			<h2>Checksums</h2>
+			<p><a href="${r.sums}">SHA256SUMS</a></p>
+		</section>
+		<section class="download-section">
+			<h2>Verify downloads</h2>
+			<p>Check the checksum before running.</p>
+		</section>
+	</div>`
+			: ''
+	}
 </main>`
 	};
 }
 
 export function android(data) {
+	const r = data.release;
+	const universal = r.present.universal ? r.universal : r.page;
+	const arm64 = r.present.arm64 ? r.arm64 : r.page;
 	return {
-		path: '/android/',
+		path: '/android',
 		title: 'Namecada for Android',
 		description:
 			'Namecada for Android: every check on the phone, no account and no server in between.',
 		main: `<main>
 	<h1>Namecada for Android</h1>
-	<p class="lede">
+	<p>
 		${data.checked} sources, checked on the phone. No account, and no server between you
 		and the source.
 	</p>
 
 	<div class="actions">
-		<a class="button" href="${data.release.universal}">Download universal APK</a>
-		<a class="button secondary" href="${data.release.arm64}">arm64 APK</a>
+		<a class="button" href="${universal}">Download universal APK</a>
+		<a class="button secondary" href="${arm64}">arm64 APK</a>
 	</div>
-	<p class="note">
+	<p>
 		Signed APK${data.release.version ? ` (v${data.release.version})` : ''}: universal runs on
 		any device (about 24 MB); arm64 is the smaller build (about 7 MB). Every asset ships
 		with a <code>.sha256</code> file; the
@@ -76,16 +116,15 @@ export function android(data) {
 
 	<h2>Updates</h2>
 	<p>
-		The app does not update itself. Add <a href="${REPO}">pxmr/namecada</a> in
-		<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> and every new tag installs
-		itself; the release notes say which ABI is which.
+		The app does not update itself. Each new tag has to be installed over the current
+		build; the release notes say which ABI is which.
 	</p>
 
 	<h2>What it checks</h2>
 	<p>
 		The same ${data.checked} sources as the desktop app. ${data.total - data.checked} are
 		not checked (${data.missing} without a keyless signal, ${data.keyed} keyed);
-		<a href="/about/">what a verdict means</a>.
+		<a href="/about">what a verdict means</a>.
 	</p>
 
 	<h2>Requirements</h2>
@@ -135,20 +174,20 @@ const DESKTOP = {
 function desktopPage(data, key) {
 	const os = DESKTOP[key];
 	return {
-		path: `/${key}/`,
+		path: `/${key}`,
 		title: os.title,
 		description: os.description,
 		main: `<main>
 	<h1>${os.title}</h1>
-	<p class="lede">
+	<p>
 		The same ${data.checked}-source registry as the phone, running on your machine.
 	</p>
 
 	<div class="actions">
 		<a class="button" href="${data.release.page}">Latest release</a>
-		<a class="button secondary" href="/download/">All downloads</a>
+		<a class="button secondary" href="/download">All downloads</a>
 	</div>
-	<p class="note">
+	<p>
 		Installers are attached to each tagged release. If the latest one predates the desktop
 		pipeline, build from source below.
 	</p>
@@ -170,16 +209,15 @@ function desktopPage(data, key) {
 
 	<h2>Verify</h2>
 	<p>
-		Each release carries <code>SHA256SUMS</code> and a build-provenance attestation:
-		<code>gh attestation verify &lt;file&gt; --repo pxmr/namecada</code>.
+		Each release carries <code>SHA256SUMS</code> and a build-provenance attestation.
 	</p>
 
 	<h2>Build from source</h2>
 	<pre><code>npm install
 npm run tauri:build</code></pre>
-	<p class="note">
-		Tauri needs the WebKitGTK development headers on Linux; the repository's CI lists the
-		package names.
+	<p>
+		Tauri needs the WebKitGTK development headers on Linux; the CI lists the package
+		names.
 	</p>
 </main>`
 	};
@@ -199,18 +237,18 @@ export function windows(data) {
 
 export function extension(data) {
 	return {
-		path: '/extension/',
-		title: 'Extension | Namecada',
+		path: '/extension',
+		title: 'Namecada for Chrome',
 		description: 'A browser prototype that checks the status-only sources without a server.',
 		main: `<main>
-	<h1>Browser extension</h1>
-	<p class="lede">
+	<h1>Namecada for Chrome</h1>
+	<p>
 		A prototype that checks the ${data.status} status-only sources from the browser, with
 		no server. It is not published yet.
 	</p>
-	<p class="note">
+	<p>
 		Chrome first: build it with <code>npm run extension:build</code> and load
-		<code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.
+		<code>apps/extensiondist</code> unpacked from <code>chrome://extensions</code>.
 	</p>
 
 	<h2>What it covers</h2>
@@ -230,8 +268,7 @@ export function extension(data) {
 	<h2>Why it exists</h2>
 	<p>
 		The web checker runs the readable subset; host permissions lift the CORS limit for
-		every status source. The build and the limits are in
-		<a href="${REPO}/blob/main/docs/extension.md">docs/extension.md</a>.
+		every status source.
 	</p>
 </main>`
 	};
@@ -239,13 +276,13 @@ export function extension(data) {
 
 export function about(data) {
 	return {
-		path: '/about/',
+		path: '/about',
 		title: 'About | Namecada',
 		description:
 			'What Namecada checks, what a verdict means, and why some sources are not checked.',
 		main: `<main class="prose">
 	<h1>About</h1>
-	<p class="lede">
+	<p>
 		Namecada checks one name against the domains, usernames and package registries that
 		carry it, in one pass. The app does it on your device: no account, no server, no
 		tracking.
@@ -282,7 +319,7 @@ export function about(data) {
 		${data.total - data.checked} sources are not checked: ${data.missing} have no keyless
 		signal, ${data.keyed} need a key. They stay named instead of being hidden. A surface can
 		also be unable to reach a source the app can, which is why the results page and the
-		<a href="/extension/">extension</a> say what they cover.
+		<a href="/extension">extension</a> say what they cover.
 	</p>
 
 	<h2>Two machines can disagree</h2>
@@ -292,26 +329,23 @@ export function about(data) {
 		moment and never presents a cached verdict as a promise.
 	</p>
 
-	<h2>Open source</h2>
-	<p>
-		MIT or Apache-2.0, at your option. The source, every provider rule and the release
-		mechanics are at <a href="${REPO}">${REPO.replace('https://', '')}</a>.
-	</p>
+	<h2>License</h2>
+	<p>MIT or Apache-2.0, at your option.</p>
 </main>`
 	};
 }
 
 export function privacy() {
 	return {
-		path: '/privacy/',
+		path: '/privacy',
 		title: 'Privacy | Namecada',
 		description:
 			'No account, no analytics, no tracking. Checks leave your device directly for the source.',
 		main: `<main class="prose">
 	<h1>Privacy</h1>
-	<p class="lede">No account, no analytics, no tracking. Nothing about a name you check is sent
+	<p>No account, no analytics, no tracking. Nothing about a name you check is sent
 		to us.</p>
-	<p class="note">
+	<p>
 		Controller: ${esc(LEGAL.controller)} —
 		<a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>. Last updated
 		${esc(LEGAL.updated)}. This notice covers this site, the app and the extension.
@@ -356,8 +390,7 @@ export function privacy() {
 	<p>
 		Releases are served by GitHub, so downloading one follows GitHub's own privacy policy.
 		The download URLs are resolved when this site is built; the page itself makes no request
-		to GitHub until you click a link. The source is public at
-		<a href="${REPO}">${REPO.replace('https://', '')}</a>.
+		to GitHub until you click a link.
 	</p>
 
 	<h2>Your rights</h2>
@@ -368,9 +401,9 @@ export function privacy() {
 		to the supervisory authority in your country; in ${esc(LEGAL.jurisdiction)} that is the
 		CNIL.
 	</p>
-	<p class="note">
+	<p>
 		There are no cookies to consent to, so this site shows no banner. See the
-		<a href="/legal/">legal notice</a> for the publisher and host.
+		<a href="/legal">legal notice</a> for the publisher and host.
 	</p>
 </main>`
 	};
@@ -378,7 +411,7 @@ export function privacy() {
 
 export function legal() {
 	return {
-		path: '/legal/',
+		path: '/legal',
 		title: 'Legal notice | Namecada',
 		description: 'Who publishes Namecada, who hosts it, and under which license.',
 		main: `<main class="prose">
@@ -403,7 +436,7 @@ export function legal() {
 
 	<h2>Personal data and cookies</h2>
 	<p>
-		No account, no cookies, no analytics. The <a href="/privacy/">privacy notice</a>
+		No account, no cookies, no analytics. The <a href="/privacy">privacy notice</a>
 		describes the host's access logs and your rights.
 	</p>
 </main>`
@@ -412,15 +445,15 @@ export function legal() {
 
 export function notFound() {
 	return {
-		path: '/404.html',
+		path: '/404',
 		title: 'Not found | Namecada',
 		description: 'That page does not exist.',
 		main: `<main>
 	<h1>Not found</h1>
-	<p class="lede">That page does not exist.</p>
+	<p>That page does not exist.</p>
 	<div class="actions">
 		<a class="button" href="/">Home</a>
-		<a class="button secondary" href="/android/">Android</a>
+		<a class="button secondary" href="/android">Android</a>
 	</div>
 </main>`
 	};

@@ -93,8 +93,8 @@ export const WEB_TOTAL = checks.length;
 export const CATEGORIES = [
 	{ id: 'all', label: 'All', count: categoryCount('all') },
 	{ id: 'domains', label: 'Domains', count: categoryCount('domains') },
-	{ id: 'packages', label: 'Packages', count: categoryCount('packages') },
-	{ id: 'handles', label: 'Handles', count: categoryCount('handles') }
+	{ id: 'handles', label: 'Social usernames', count: categoryCount('handles') },
+	{ id: 'packages', label: 'Packages', count: categoryCount('packages') }
 ];
 
 /**

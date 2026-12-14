@@ -26,9 +26,37 @@
 	let running = $state(false);
 	let complete = $state(false);
 	let category = $state('all');
+	$effect(() => {
+		if (!browser) return;
+		const fromUrl = page.url.searchParams.get('category');
+		const valid = CATEGORIES.some((item) => item.id === fromUrl);
+		category = fromUrl && valid ? fromUrl : 'all';
+	});
+
+	function setCategory(id) {
+		category = id;
+		const url = new URL(page.url);
+		if (id === 'all') url.searchParams.delete('category');
+		else url.searchParams.set('category', id);
+		goto(`${url.pathname}${url.search}`, { replaceState: true, noScroll: true, keepFocus: true });
+	}
 	let status = $state('all');
 	let sort = $state('status');
 	const cache = new Map();
+
+	// Fold a display name to the letters that decide its alphabetical position:
+	// case, punctuation and digits are ignored, so ".com" sorts as "com" and
+	// "9GAG" as "gag". The raw name is the tie-breaker.
+	function sortKey(name) {
+		return name.toLowerCase().replace(/[^\p{L}]/gu, '');
+	}
+
+	function byName(a, b) {
+		return (
+			sortKey(a.platformName).localeCompare(sortKey(b.platformName)) ||
+			a.platformName.localeCompare(b.platformName)
+		);
+	}
 
 	const visible = $derived.by(() => {
 		const list = rows.filter(
@@ -37,12 +65,10 @@
 				(status === 'all' || row.status === status)
 		);
 		if (sort === 'name') {
-			return list.sort((a, b) => a.platformName.localeCompare(b.platformName));
+			return list.sort(byName);
 		}
 		const rank = { available: 0, taken: 1, unknown: 2, invalid: 3 };
-		return list.sort(
-			(a, b) => rank[a.status] - rank[b.status] || a.platformName.localeCompare(b.platformName)
-		);
+		return list.sort((a, b) => rank[a.status] - rank[b.status] || byName(a, b));
 	});
 
 	$effect(() => {
@@ -50,7 +76,11 @@
 
 		const name = query;
 		if (!name) {
-			goto('/', { replaceState: true });
+			rows = [];
+			counts = { available: 0, taken: 0, unknown: 0, invalid: 0 };
+			done = 0;
+			running = false;
+			complete = false;
 			return;
 		}
 
@@ -110,9 +140,24 @@
 	description={query
 		? `Where ${query} is available across domains, package registries and usernames.`
 		: 'Check a name across domains, package registries and usernames.'}
-	path="/check/"
+	path="/check"
 	noindex
 />
+
+{#snippet categoryTabs()}
+	<div class="tabs" role="group" aria-label="Filter by category">
+		{#each CATEGORIES as item}
+			<button
+				type="button"
+				aria-pressed={category === item.id}
+				onclick={() => setCategory(item.id)}
+			>
+				{item.label}
+				<span>{item.count}</span>
+			</button>
+		{/each}
+	</div>
+{/snippet}
 
 <main class="check">
 	<noscript>
@@ -122,6 +167,7 @@
 	{#if !query}
 		<h1>Check a name</h1>
 		<p class="empty">Enter a name above to check it.</p>
+		{@render categoryTabs()}
 	{:else}
 		<header class="result-head">
 			<h1>Results for {query}</h1>
@@ -153,22 +199,11 @@
 		{#if complete}
 			<p class="app-note">
 				{CHECKED_TOTAL - WEB_TOTAL} sources need the app.
-				<a href="/download/">Check all {CHECKED_TOTAL} →</a>
+				<a href="/download">Check all {CHECKED_TOTAL} →</a>
 			</p>
 		{/if}
 
-		<div class="tabs" role="group" aria-label="Filter by category">
-			{#each CATEGORIES as item}
-				<button
-					type="button"
-					aria-pressed={category === item.id}
-					onclick={() => (category = item.id)}
-				>
-					{item.label}
-					<span>{item.count}</span>
-				</button>
-			{/each}
-		</div>
+		{@render categoryTabs()}
 
 		<div class="filters">
 			<label>

@@ -1,60 +1,48 @@
 <script>
-	import { REPO } from '#lib/constants.mjs';
+	import Brand from '#lib/Brand.svelte';
+	import { CATEGORIES } from '#lib/checker.js';
 	import PageHead from '#lib/PageHead.svelte';
+	import SearchForm from '#lib/SearchForm.svelte';
 
-	let { data } = $props();
+	const categories = CATEGORIES.filter((item) => item.id !== 'all');
 </script>
 
 <PageHead
 	title="Check a name across the open web | Namecada"
-	description={`Check a name across domain registries, package registries and usernames. ${data.web} sources run in your browser; the app checks all ${data.checked}.`}
+	description="Check whether a name is available as a domain, a username or a package name."
 	path="/"
 />
 
 <main class="home">
-	<section class="home-intro">
-		<h1>Check a name across the open web.</h1>
-		<p class="lede">
-			Domains, package registries and usernames. {data.web} sources checked in your browser; the app checks
-			all {data.checked}.
-		</p>
-	</section>
-
-	<ul class="points">
-		<li>
-			<strong>Every source documented</strong>
-			<span>Each request and the rule behind its verdict are public.</span>
-		</li>
-		<li>
-			<strong>On your device</strong>
-			<span>No account and no server between you and the source.</span>
-		</li>
-		<li>
-			<strong>Open source</strong>
-			<span>MIT or Apache-2.0; the whole project is on GitHub.</span>
-		</li>
-	</ul>
-
-	<section class="home-apps">
-		<h2>Get the full checker</h2>
-		<div class="products">
-			<a class="product" href="/android/">
-				<strong>Android</strong>
-				<span>All {data.checked} sources on the phone</span>
+	<Brand large linked={false} />
+	<p class="home-tagline">Check if a name is available as a domain, username or package name.</p>
+	<div class="home-search">
+		<SearchForm />
+	</div>
+	<nav class="home-filters" aria-label="Scan a category">
+		{#each categories as item (item.id)}
+			<a href={`/check?category=${item.id}`}>
+				{#if item.id === 'domains'}
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="12" r="10" />
+						<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+						<path d="M2 12h20" />
+					</svg>
+				{:else if item.id === 'handles'}
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="12" r="4" />
+						<path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+					</svg>
+				{:else}
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+						<path d="m7.5 4.27 9 5.15" />
+						<path d="m3.3 7 8.7 5 8.7-5" />
+						<path d="M12 22V12" />
+					</svg>
+				{/if}
+				<span>{item.label}</span>
 			</a>
-			<a class="product" href="/download/">
-				<strong>Desktop</strong>
-				<span>Linux, macOS and Windows</span>
-			</a>
-			<a class="product" href="/extension/">
-				<strong>Extension</strong>
-				<span>Status-only sources in the browser, prototype</span>
-			</a>
-		</div>
-	</section>
-
-	<p class="home-project">
-		Open project: <a href="/about/">about</a> ·
-		<a href={REPO}>GitHub</a>
-	</p>
+		{/each}
+	</nav>
 </main>

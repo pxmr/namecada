@@ -1,31 +1,23 @@
 <script>
 	import { goto } from '$app/navigation';
 
-	let { value = '', compact = false, autofocus = false } = $props();
+	let { value = '', compact = false, category = 'all' } = $props();
 
 	let input;
 
-	$effect(() => {
-		if (autofocus) input?.focus();
-	});
-
 	function submit(event) {
-		const query = input?.value.trim() ?? '';
-		if (!query) {
-			event.preventDefault();
-			input?.focus();
-			return;
-		}
-
 		event.preventDefault();
-		goto(`/check/?q=${encodeURIComponent(query)}`);
+		const query = input?.value.trim() ?? '';
+		const params = new URLSearchParams({ q: query });
+		if (category && category !== 'all') params.set('category', category);
+		goto(`/check?${params.toString()}`);
 	}
 </script>
 
 <form
 	class="search-form"
 	class:compact
-	action="/check/"
+	action="/check"
 	method="get"
 	role="search"
 	onsubmit={submit}
@@ -42,7 +34,6 @@
 		autocapitalize="none"
 		spellcheck="false"
 		enterkeyhint="search"
-		required
 	/>
 	<button class="button search-submit" type="submit" aria-label="Check">
 		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
