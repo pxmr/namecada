@@ -1,16 +1,26 @@
 <script>
 	import { goto } from '$app/navigation';
 
-	let { value = '', compact = false, category = 'all' } = $props();
+	let { value = '', compact = false, category = 'all', clearable = false } = $props();
 
 	let input;
+	let current = $state('');
+
+	$effect(() => {
+		current = value;
+	});
 
 	function submit(event) {
 		event.preventDefault();
-		const query = input?.value.trim() ?? '';
+		const query = current.trim();
 		const params = new URLSearchParams({ q: query });
 		if (category && category !== 'all') params.set('category', category);
 		goto(`/check?${params.toString()}`);
+	}
+
+	function clear() {
+		current = '';
+		input?.focus();
 	}
 </script>
 
@@ -25,7 +35,7 @@
 	<label class="sr-only" for="search-name">Name to check</label>
 	<input
 		bind:this={input}
-		{value}
+		bind:value={current}
 		id="search-name"
 		name="q"
 		type="text"
@@ -35,6 +45,13 @@
 		spellcheck="false"
 		enterkeyhint="search"
 	/>
+	{#if clearable && current}
+		<button class="search-clear" type="button" aria-label="Clear name" onclick={clear}>
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+				<path d="M18 6 6 18M6 6l12 12" />
+			</svg>
+		</button>
+	{/if}
 	<button class="button search-submit" type="submit" aria-label="Check">
 		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 			<circle cx="11" cy="11" r="7" />

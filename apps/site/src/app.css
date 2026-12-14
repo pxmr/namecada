@@ -38,6 +38,16 @@
 	box-sizing: border-box;
 }
 
+/* Keep the vertical scrollbar visible on content pages so the layout does not
+   jump between short and long pages; the home hero stays clean. */
+html {
+	overflow-y: scroll;
+}
+
+html:has(main.home) {
+	overflow-y: auto;
+}
+
 body {
 	min-height: 100vh;
 	min-height: 100dvh;
@@ -53,9 +63,14 @@ body {
 
 .site-header {
 	width: 100%;
+	margin: 0;
+	padding: 2rem 1.25rem 0;
+}
+
+.site-header-inner {
+	width: 100%;
 	max-width: var(--page-wide);
 	margin: 0 auto;
-	padding: 2rem 1.25rem 0;
 	/* Equal side tracks centre the search regardless of what sits left or
 	   right; the middle track caps it so it never spans the whole header. */
 	display: grid;
@@ -64,22 +79,45 @@ body {
 	gap: 1.5rem;
 }
 
-.site-header > .brand {
+.site-header-inner > .brand {
 	justify-self: start;
 }
 
-/* Pages without a search bar keep brand left and nav right. */
-.site-header.no-search {
+.header-categories {
+	grid-column: 2;
+	grid-row: 2;
+	display: flex;
+	gap: 0.25rem;
+	overflow-x: auto;
+}
+
+.header-categories a {
+	flex: 0 0 auto;
+	padding: 0.45rem 0.75rem 0.6rem;
+	border-bottom: 2px solid transparent;
+	color: var(--muted);
+	font-size: 0.875rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.header-categories a:hover {
+	color: var(--fg);
+}
+
+.header-categories a[aria-current='page'] {
+	border-bottom-color: var(--primary);
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.site-header.no-search .site-header-inner {
 	grid-template-columns: 1fr;
 }
 
 .site-header.check-header {
-	position: sticky;
-	top: 0;
-	z-index: 10;
 	padding-top: 1rem;
-	padding-bottom: 0.85rem;
-	background: var(--bg);
+	padding-bottom: 0;
 	border-bottom: 1px solid var(--line);
 }
 
@@ -151,10 +189,16 @@ main.home {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	padding: 2rem 1.25rem 12rem;
-	padding-top: calc(2rem + env(safe-area-inset-top));
+	justify-content: flex-start;
+	padding: 0 1.25rem 2rem;
+	padding-top: calc(clamp(4rem, 26vh, 18rem) + env(safe-area-inset-top));
 	text-align: center;
+}
+
+.home-top {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 }
 
 .home-tagline {
@@ -176,7 +220,7 @@ main.home {
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 0.5rem;
-	margin-top: 1.25rem;
+	margin-top: 1.5rem;
 }
 
 .home-filters a {
@@ -321,6 +365,16 @@ main.home {
 	stroke-linecap: round;
 }
 
+.search-form button.search-clear {
+	border: 0;
+	background: transparent;
+	color: var(--muted);
+}
+
+.search-form button.search-clear:hover {
+	color: var(--fg);
+}
+
 .search-form button:disabled {
 	opacity: 0.6;
 	cursor: default;
@@ -414,37 +468,6 @@ progress::-moz-progress-bar {
 	border-radius: 999px;
 }
 
-.tabs {
-	display: flex;
-	gap: 0.25rem;
-	overflow-x: auto;
-	margin: 1.5rem 0 0;
-	border-bottom: 1px solid var(--line);
-}
-
-.tabs button {
-	flex: 0 0 auto;
-	padding: 0.55rem 0.75rem;
-	border: 0;
-	border-bottom: 2px solid transparent;
-	background: none;
-	color: var(--muted);
-	font: inherit;
-	cursor: pointer;
-	white-space: nowrap;
-}
-
-.tabs button span {
-	margin-left: 0.25rem;
-	font-size: 0.8em;
-	color: var(--muted);
-}
-
-.tabs button[aria-pressed='true'] {
-	color: var(--fg);
-	border-bottom-color: var(--primary);
-}
-
 .filters {
 	display: flex;
 	flex-wrap: wrap;
@@ -526,19 +549,32 @@ progress::-moz-progress-bar {
 	color: var(--muted);
 }
 
-.app-note {
-	margin: 0.85rem 0 0;
-	color: var(--muted);
+.app-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: 0 0 1.5rem;
+	padding: 0.65rem 0.75rem 0.65rem 1rem;
+	border-radius: 0.85rem;
+	background: color-mix(in oklch, var(--primary) 16%, transparent);
+	color: var(--fg);
 	font-size: 0.9375rem;
-}
-
-.app-note a {
-	color: var(--primary);
 	text-decoration: none;
 }
 
-.app-note a:hover {
-	color: var(--primary);
+.app-banner:hover {
+	background: color-mix(in oklch, var(--primary) 24%, transparent);
+}
+
+.app-banner-cta {
+	padding: 0.4rem 0.85rem;
+	border-radius: 0.55rem;
+	background: var(--primary);
+	color: var(--on-primary);
+	font-size: 0.875rem;
+	font-weight: 600;
 }
 
 /* Links inherit the surrounding colour and never underline; buttons keep
@@ -701,15 +737,20 @@ footer a:hover {
 }
 
 @media (max-width: 52rem) {
-	.site-header {
-		grid-template-columns: minmax(0, 1fr) auto;
+	.site-header-inner {
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0.75rem;
 	}
 
-	.site-header .search-form {
-		grid-column: 1 / -1;
+	.site-header-inner .search-form {
+		grid-column: 1;
 		grid-row: 2;
 		max-width: none;
+	}
+
+	.header-categories {
+		grid-column: 1;
+		grid-row: 3;
 	}
 }
 

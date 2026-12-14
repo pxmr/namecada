@@ -5,6 +5,7 @@
 	import SearchForm from '#lib/SearchForm.svelte';
 
 	const categories = CATEGORIES.filter((item) => item.id !== 'all');
+
 </script>
 
 <PageHead
@@ -14,8 +15,10 @@
 />
 
 <main class="home">
-	<Brand large linked={false} />
-	<p class="home-tagline">Check if a name is available as a domain, username or package name.</p>
+	<div class="home-top">
+		<Brand large linked={false} />
+		<p class="home-tagline">Check if a name is available as a domain, username or package name.</p>
+	</div>
 	<div class="home-search">
 		<SearchForm />
 	</div>
@@ -32,6 +35,11 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 						<circle cx="12" cy="12" r="4" />
 						<path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+					</svg>
+				{:else if item.id === 'web3'}
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+						<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
 					</svg>
 				{:else}
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

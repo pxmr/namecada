@@ -1,16 +1,27 @@
 <script>
 	import { browser } from '$app/env';
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import PageHead from '#lib/PageHead.svelte';
-	import { CATEGORIES, CHECKED_TOTAL, WEB_TOTAL, scan } from '#lib/checker.js';
+	import { CATEGORIES, CHECKED_TOTAL, SOURCES, WEB_TOTAL, scan } from '#lib/checker.js';
 
 	const STATUS_LABEL = {
+		idle: 'Not checked',
+		checking: 'Checking…',
 		available: 'Available',
 		taken: 'Taken',
 		unknown: 'Unknown',
 		invalid: 'Invalid'
 	};
+
+	function baseRows() {
+		return SOURCES.map((source) => ({
+			...source,
+			status: 'idle',
+			detail: '',
+			url: '',
+			name: ''
+		}));
+	}
 	const STATUS_OPTIONS = [
 		['all', 'All statuses'],
 		['available', 'Available'],
@@ -20,7 +31,7 @@
 	];
 
 	let query = $derived(browser ? (page.url.searchParams.get('q') ?? '').trim() : '');
-	let rows = $state([]);
+	let rows = $state(baseRows());
 	let counts = $state({ available: 0, taken: 0, unknown: 0, invalid: 0 });
 	let done = $state(0);
 	let running = $state(false);
@@ -33,13 +44,6 @@
 		category = fromUrl && valid ? fromUrl : 'all';
 	});
 
-	function setCategory(id) {
-		category = id;
-		const url = new URL(page.url);
-		if (id === 'all') url.searchParams.delete('category');
-		else url.searchParams.set('category', id);
-		goto(`${url.pathname}${url.search}`, { replaceState: true, noScroll: true, keepFocus: true });
-	}
 	let status = $state('all');
 	let sort = $state('status');
 	const cache = new Map();
@@ -67,7 +71,14 @@
 		if (sort === 'name') {
 			return list.sort(byName);
 		}
-		const rank = { available: 0, taken: 1, unknown: 2, invalid: 3 };
+		const rank = {
+			available: 0,
+			taken: 1,
+			unknown: 2,
+			invalid: 3,
+			checking: 4,
+			idle: 4
+		};
 		return list.sort((a, b) => rank[a.status] - rank[b.status] || byName(a, b));
 	});
 
@@ -76,7 +87,7 @@
 
 		const name = query;
 		if (!name) {
-			rows = [];
+			rows = baseRows();
 			counts = { available: 0, taken: 0, unknown: 0, invalid: 0 };
 			done = 0;
 			running = false;
@@ -86,8 +97,8 @@
 
 		const cached = cache.get(name);
 		if (cached) {
-			rows = cached.rows;
-			counts = cached.counts;
+			rows = cached.rows.map((row) => ({ ...row }));
+			counts = { ...cached.counts };
 			done = WEB_TOTAL;
 			running = false;
 			complete = true;
@@ -95,7 +106,7 @@
 		}
 
 		const controller = new AbortController();
-		rows = [];
+		rows = baseRows().map((row) => ({ ...row, status: 'checking' }));
 		counts = { available: 0, taken: 0, unknown: 0, invalid: 0 };
 		done = 0;
 		running = true;
@@ -104,7 +115,9 @@
 		void scan(name, {
 			signal: controller.signal,
 			onResult(row) {
-				rows.push(row);
+				rows = rows.map((existing) =>
+					existing.id === row.id ? { ...existing, ...row } : existing
+				);
 				counts[row.status] += 1;
 				done += 1;
 			}
@@ -113,10 +126,18 @@
 				if (controller.signal.aborted) return;
 				running = false;
 				complete = true;
-				cache.set(name, { rows: [...rows], counts: { ...counts } });
+				cache.set(name, {
+					rows: rows.map((row) => ({ ...row })),
+					counts: { ...counts }
+				});
 			})
 			.catch(() => {
 				if (controller.signal.aborted) return;
+				rows = rows.map((row) =>
+					row.status === 'checking'
+						? { ...row, status: 'unknown', detail: 'request failed' }
+						: row
+				);
 				running = false;
 				complete = true;
 			});
@@ -125,6 +146,7 @@
 	});
 
 	function detail(row) {
+		if (row.status === 'idle' || row.status === 'checking') return '';
 		if (row.status === 'invalid') return 'not valid for this source';
 		if (row.status === 'unknown') {
 			return row.detail === 'timed out' ? 'timed out' : 'request failed';
@@ -144,22 +166,12 @@
 	noindex
 />
 
-{#snippet categoryTabs()}
-	<div class="tabs" role="group" aria-label="Filter by category">
-		{#each CATEGORIES as item}
-			<button
-				type="button"
-				aria-pressed={category === item.id}
-				onclick={() => setCategory(item.id)}
-			>
-				{item.label}
-				<span>{item.count}</span>
-			</button>
-		{/each}
-	</div>
-{/snippet}
-
 <main class="check">
+	<a class="app-banner" href="/download">
+		<span>Check all {CHECKED_TOTAL} sources with the app</span>
+		<span class="app-banner-cta">Download</span>
+	</a>
+
 	<noscript>
 		<p class="empty">Namecada checks from your browser. Enable JavaScript to see results.</p>
 	</noscript>
@@ -167,7 +179,6 @@
 	{#if !query}
 		<h1>Check a name</h1>
 		<p class="empty">Enter a name above to check it.</p>
-		{@render categoryTabs()}
 	{:else}
 		<header class="result-head">
 			<h1>Results for {query}</h1>
@@ -196,51 +207,47 @@
 			{/if}
 		</header>
 
-		{#if complete}
-			<p class="app-note">
-				{CHECKED_TOTAL - WEB_TOTAL} sources need the app.
-				<a href="/download">Check all {CHECKED_TOTAL} →</a>
-			</p>
-		{/if}
+	{/if}
 
-		{@render categoryTabs()}
+	<div class="filters">
+		<label>
+			Status
+			<select bind:value={status}>
+				{#each STATUS_OPTIONS as [value, label]}
+					<option {value}>{label}</option>
+				{/each}
+			</select>
+		</label>
+		<label>
+			Sort
+			<select bind:value={sort}>
+				<option value="status">Available first</option>
+				<option value="name">Name A–Z</option>
+			</select>
+		</label>
+	</div>
 
-		<div class="filters">
-			<label>
-				Status
-				<select bind:value={status}>
-					{#each STATUS_OPTIONS as [value, label]}
-						<option {value}>{label}</option>
-					{/each}
-				</select>
-			</label>
-			<label>
-				Sort
-				<select bind:value={sort}>
-					<option value="status">Available first</option>
-					<option value="name">Name A–Z</option>
-				</select>
-			</label>
-		</div>
-
-		<div class="result-body" aria-busy={running}>
-			{#if visible.length > 0}
-				<ul class="result-list" aria-label="Checked sources">
-					{#each visible as row (row.id)}
-						<li class="result status-{row.status}">
+	<div class="result-body" aria-busy={running}>
+		{#if visible.length > 0}
+			<ul class="result-list" aria-label="Sources">
+				{#each visible as row (row.id)}
+					<li class="result status-{row.status}">
+						{#if row.url}
 							<a class="result-name" href={row.url} target="_blank" rel="noreferrer noopener">
 								{row.platformName}
 							</a>
-							<span class="result-status">{STATUS_LABEL[row.status]}</span>
-							<span class="result-detail">{detail(row)}</span>
-						</li>
-					{/each}
-				</ul>
-			{:else if running}
-				<p class="empty">Checking sources…</p>
-			{:else}
-				<p class="empty">No sources match this filter.</p>
-			{/if}
-		</div>
-	{/if}
+						{:else}
+							<span class="result-name">{row.platformName}</span>
+						{/if}
+						<span class="result-status">{STATUS_LABEL[row.status]}</span>
+						<span class="result-detail">{detail(row)}</span>
+					</li>
+				{/each}
+			</ul>
+		{:else if running}
+			<p class="empty">Checking sources…</p>
+		{:else}
+			<p class="empty">No sources match this filter.</p>
+		{/if}
+	</div>
 </main>

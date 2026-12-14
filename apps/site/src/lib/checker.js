@@ -46,12 +46,26 @@ const PACKAGES = new Set([
 	'macports'
 ]);
 
+// Blockchain naming systems are their own category so the TLD list stays pure
+// and these don't masquerade as social handles.
+const WEB3 = new Set([
+	'ens',
+	'sns',
+	'hns',
+	'namecoin',
+	'lens',
+	'farcaster',
+	'algorand-nfd',
+	'ton-dns'
+]);
+
 const checked = inventory.checked.length;
 const readable = new Set(cors.filter((row) => row.verdict === 'readable').map((row) => row.id));
 const byId = new Map(manifest.sources.map((source) => [source.id, source]));
 
 function category(source) {
-	if (source.platform === 'domains' || source.id === 'ton-dns') return 'domains';
+	if (WEB3.has(source.id)) return 'web3';
+	if (source.platform === 'domains') return 'domains';
 	return PACKAGES.has(source.id) ? 'packages' : 'handles';
 }
 
@@ -90,11 +104,17 @@ const categoryCount = (id) =>
 
 export const CHECKED_TOTAL = checked;
 export const WEB_TOTAL = checks.length;
+export const SOURCES = checks.map(({ source, category }) => ({
+	id: source.id,
+	platformName: source.platformName,
+	category
+}));
 export const CATEGORIES = [
 	{ id: 'all', label: 'All', count: categoryCount('all') },
 	{ id: 'domains', label: 'Domains', count: categoryCount('domains') },
-	{ id: 'handles', label: 'Social usernames', count: categoryCount('handles') },
-	{ id: 'packages', label: 'Packages', count: categoryCount('packages') }
+	{ id: 'handles', label: 'Usernames', count: categoryCount('handles') },
+	{ id: 'packages', label: 'Packages', count: categoryCount('packages') },
+	{ id: 'web3', label: 'Web3', count: categoryCount('web3') }
 ];
 
 /**
