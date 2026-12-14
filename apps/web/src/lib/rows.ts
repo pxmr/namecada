@@ -113,7 +113,9 @@ export function settlePending(rows: Row[]): Row[] {
 // visible is what the list shows: the status filter applied, in stable order.
 export function visible(rows: Row[], filter: Filter): Row[] {
 	if (filter.length === 0) return [];
-	return rows.filter((row) => matchesStatus(row, filter)).toSorted(byPlatformName);
+	// sort after filter (filter already copies): toSorted is ES2023 and older
+	// Android WebViews (Chrome 109) do not have it.
+	return rows.filter((row) => matchesStatus(row, filter)).sort(byPlatformName);
 }
 
 // announce is the screen-reader summary of the current selection.

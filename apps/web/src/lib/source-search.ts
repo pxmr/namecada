@@ -57,7 +57,9 @@ function byName(a: SourceChoice, b: SourceChoice): number {
  * the row out from under the finger that just tapped it.
  */
 export function orderSources(sources: SourceChoice[], pinned: ReadonlySet<string>): SourceChoice[] {
-	return sources.toSorted(
+	// Copy before sorting: sources is a prop, and toSorted is ES2023 (missing
+	// on older Android WebViews).
+	return [...sources].sort(
 		(a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)) || byName(a, b)
 	);
 }
