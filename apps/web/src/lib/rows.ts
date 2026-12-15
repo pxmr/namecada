@@ -69,7 +69,7 @@ export const DEFAULT_FILTER: Filter = ['available', 'taken', 'unknown', 'unsuppo
 // the list stays stable as results stream in. The name is compared on its
 // sort key, so punctuation and digits do not move a row: ".ai" sorts with
 // "ai" and "9GAG" with "gag". Ties break on the raw display name and then the
-// provider URL, so the order is deterministic regardless of arrival order —
+// provider URL, so the order is deterministic regardless of arrival order -
 // e.g. Hex sorts packages/ before users/.
 export function byPlatformName(a: Row, b: Row): number {
 	const left = sortKey(a.platformName);

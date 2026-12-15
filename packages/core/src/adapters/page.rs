@@ -187,8 +187,8 @@ pub(crate) fn check_telegram(
         url: landed,
     } = get_follow(transport, &url, HTML_ANY_ACCEPT)?;
 
-    // A handle Telegram cannot use — too short, or an underscore at either end
-    // or doubled — is not answered with 404: t.me bounces it to the homepage.
+    // A handle Telegram cannot use - too short, or an underscore at either end
+    // or doubled - is not answered with 404: t.me bounces it to the homepage.
     if landed.contains("telegram.org") {
         return Ok(Outcome::new(Status::Invalid));
     }

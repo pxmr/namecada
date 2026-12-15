@@ -90,7 +90,7 @@ fn backlog_lists_each_platform_once() {
             .strip_prefix("- [x] ")
             .or_else(|| line.strip_prefix("- [ ] "));
         let Some(rest) = rest else { continue };
-        let Some((name, _)) = rest.split_once(" — ") else {
+        let Some((name, _)) = rest.split_once(" - ") else {
             continue;
         };
         let key = name.trim().to_lowercase();

@@ -77,7 +77,7 @@ from a fresh clone without `android init`. Run `npx tauri android init` only to
 regenerate it after a Tauri CLI upgrade, and commit the diff: that is where
 `compileSdk`, the manifest and the Gradle plugins are visible for review.
 
-For development with hot reload, use the wrapper — it sources the environment,
+For development with hot reload, use the wrapper - it sources the environment,
 refuses to start without an authorized device, and re-applies the reverse rule
 that a replug drops:
 
@@ -97,8 +97,8 @@ Neither build touches the other's data.
 
 `devUrl` is `http://localhost:5221`. On a physical device the CLI picks the
 host's default-route address (a VPN interface on this machine), which the phone
-cannot reach, so the wrapper passes `--host 127.0.0.1` — that replaces the
-`devUrl` host and exports `TAURI_DEV_HOST`, which `web/vite.config.ts` binds —
+cannot reach, so the wrapper passes `--host 127.0.0.1` - that replaces the
+`devUrl` host and exports `TAURI_DEV_HOST`, which `web/vite.config.ts` binds -
 and reverses the port.
 
 ### Optional: one tunnel for every project
@@ -107,7 +107,7 @@ Like `dev:host` on the desktop, `android:dev:host` routes the WebView through
 devhost instead of a per-project port: `tauri android dev --host` only accepts
 an IP, so the phone loads `127.0.0.1:7357` and devhost maps that bare-IP host to
 the project named by its `phone` key. Its hook runs the root `dev:host`, so the
-same command also gives you the browser at `namecada.localhost:7357` — Vite on
+same command also gives you the browser at `namecada.localhost:7357` - Vite on
 5220 plus the Rust `serve` on 8080. It reverses `tcp:7357`, so the rule is
 shared across projects.
 
@@ -118,7 +118,7 @@ The trade-off is that devhost serves one project at a time on the phone, and
 
 `android dev` polls `adb shell pidof …` while it runs. When a client resolves
 `localhost` to `::1` it misses the IPv4 listener, starts a second server, and
-that one aborts when it loses the 5037 bind — which surfaces as a DrKonqi
+that one aborts when it loses the 5037 bind - which surfaces as a DrKonqi
 "fatal error" notification even with no core written. `scripts/android-env.sh`
 pins `ADB_SERVER_SOCKET=tcp:127.0.0.1:5037`, and the loop stops.
 
@@ -126,7 +126,7 @@ Separately, platform-tools 37.0.1 aborts inside libadbmdns (Google issue
 573133666, fixed in 37.0.2); the same file exports `ADB_MDNS=0` for that. Drop
 it once `sdkmanager "platform-tools"` offers 37.0.2.
 
-A full scan — 107 checked sources at 16 in flight — reaches completion in about
+A full scan - 107 checked sources at 16 in flight - reaches completion in about
 three seconds on the A015 (Android 14, WebView 148), so the phone keeps the whole
 source set; the 30 s deadline only exists for stalled hosts.
 
@@ -179,8 +179,8 @@ outside the repository and its passwords live only in CI secrets.
 Tagged releases are built and signed by `.github/workflows/android.yml`, which
 attaches a universal APK and one APK per ABI to the GitHub release for
 Obtainium. Stores build from the same source: the Fastlane listing lives in
-`fastlane/metadata/android/en-US/`. The tag, key and submission rules — and the
-F-Droid recipe — are in [Distribution](distribution.md). The download page at `namecada.com`
+`fastlane/metadata/android/en-US/`. The tag, key and submission rules - and the
+F-Droid recipe - are in [Distribution](distribution.md). The download page at `namecada.com`
 lives in `apps/site/`: static files, an nginx image and a compose file for the
 edge host.
 

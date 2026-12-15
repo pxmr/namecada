@@ -9,7 +9,7 @@ as it resolves, so one slow or failing source never blocks the others. Nothing
 waits for the whole set.
 
 The app is a static client of one server process: `POST /v1/check` with
-`{name, sources}` streams NDJSON events — a `manifest`, one `result` per source,
+`{name, sources}` streams NDJSON events - a `manifest`, one `result` per source,
 then `done` or `pending`. A plain `GET /v1/check?name=<label>` still works and
 scans the default source set. The manifest lists every source (checked, keyed or
 deferred) with its URL, so the page renders the full report before checks finish
@@ -49,27 +49,27 @@ previous verdicts instead of rescanning.
 `packages/core` is the engine; `apps/cli` is a development harness around it.
 The root Cargo workspace holds both:
 
-- `packages/core/src/provider.rs` — the `Provider` and `Transport` contracts and
+- `packages/core/src/provider.rs` - the `Provider` and `Transport` contracts and
   the result/status types.
-- `packages/core/src/adapters/` — one module per source shape: `status.rs`
+- `packages/core/src/adapters/` - one module per source shape: `status.rs`
   (verdict is the status code), `api.rs` (JSON/XML/GraphQL endpoints), `page.rs`
   (server-rendered HTML), `domains.rs` (RDAP), `dns.rs` (wildcard subdomains).
   `shared.rs` holds the request helpers and `spec.rs` the id → check table.
-- `packages/core/src/registry.rs` — the compiled registry: live providers and stats.
-- `packages/core/src/engine.rs` — bounded-concurrency scan engine with its one-hour
+- `packages/core/src/registry.rs` - the compiled registry: live providers and stats.
+- `packages/core/src/engine.rs` - bounded-concurrency scan engine with its one-hour
   verdict cache; streams each result as it resolves. `DEFAULT_CONCURRENCY`
   caps a scan at 32 checks in flight and `DEFAULT_DEADLINE` closes one pass at
   30 s, reporting anything unresolved as `pending`. A non-definitive answer
   (transport error or `unknown`) gets one retry after 200 ms before it is
   reported, because most first-pass misses are a burst or a reset.
-- `packages/core/src/jobs.rs` — resumable `ScanJob`s: one scan per label that
+- `packages/core/src/jobs.rs` - resumable `ScanJob`s: one scan per label that
   outlives a response, plus the `Jobs` registry the transports keep.
-- `packages/core/src/http.rs` — production HTTP transport: a 10 s global bound with
+- `packages/core/src/http.rs` - production HTTP transport: a 10 s global bound with
   4 s connect and 5 s read bounds so a stalled host frees its worker. It connects
   over IPv4 first and retries with every address family when nothing connected,
   because a resolver that returns AAAA first lets a broken IPv6 route eat the
   connect budget.
-- `apps/cli/src/bin/serve.rs` — the NDJSON HTTP server; `capture.rs` records
+- `apps/cli/src/bin/serve.rs` - the NDJSON HTTP server; `capture.rs` records
   fixtures; `probe.rs` checks the sources that have no provider yet;
   `inventory.rs` writes the provider ids the site reads (`npm run inventory`);
   `cors.rs` reports which providers a browser could read (`npm run cors`);
@@ -111,7 +111,7 @@ response as current.
 ## Caching
 
 `serve` caches results per provider, keyed `provider:label` (e.g. `lemy:acema`),
-with a 1-hour TTL. Only definitive verdicts are cached — `unknown` and `pending`
+with a 1-hour TTL. Only definitive verdicts are cached - `unknown` and `pending`
 are never stored, so transient rate-limit or network errors self-heal and a
 deadline cut is retried on the next page. A fresh entry is served without
 touching the network.
@@ -142,29 +142,29 @@ row that never answers.
 
 ## Layout
 
-- `packages/core/` — the engine: `Provider`/`Transport` contracts, adapters,
+- `packages/core/` - the engine: `Provider`/`Transport` contracts, adapters,
   registry, engine, cache, HTTP transport, events and fixture replay.
-- `apps/cli/` — the `serve`, `capture` and `probe` binaries. It and
+- `apps/cli/` - the `serve`, `capture` and `probe` binaries. It and
   `packages/core` make up the root Cargo workspace; see `packages/README.md`.
-- `apps/desktop/src-tauri/` — the Tauri shell, its own Cargo workspace, driven
+- `apps/desktop/src-tauri/` - the Tauri shell, its own Cargo workspace, driven
   by `apps/desktop/package.json`. On desktop it also registers the updater and
   process plugins; Android updates come from Obtainium, so they are compiled
   and registered there only.
-- `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte (maia) app, and the
+- `apps/web/` - Svelte 5 + Vite + Tailwind + shadcn-svelte (maia) app, and the
   source for the web app at `app.namecada.com` (see [Hosts](#hosts)).
-  - `src/lib/platforms.ts` — the result types (`Status`, `ProviderResult`),
+  - `src/lib/platforms.ts` - the result types (`Status`, `ProviderResult`),
     `toLabel`, and `suggestLabel`. The display name in `platformName` and the
     `paid` flag come from the manifest stream; the report renders one
     alphabetical list and marks paid rows.
-  - `src/lib/api.ts` — the event contract and the `CheckClient` transport seam.
+  - `src/lib/api.ts` - the event contract and the `CheckClient` transport seam.
     `streamFromApi` (the `httpCheckClient`) consumes the `serve` API
     (`POST /v1/check` with `{name, sources}`, NDJSON events); a native shell can
     inject its own client without touching the UI or lookup state.
-  - `src/lib/recent.ts` — the recent labels, kept in `localStorage`
+  - `src/lib/recent.ts` - the recent labels, kept in `localStorage`
     (case-insensitively deduped, newest first) and separate from the engine's
     verdict cache so a label outlives the one-hour ttl. The report header shows
     them in a menu with a clear action.
-- `apps/site/` — the SvelteKit site for `namecada.com`: a landing page with the
+- `apps/site/` - the SvelteKit site for `namecada.com`: a landing page with the
   web checker at `/check/`, one page per surface (Android, Linux, macOS,
   Windows, extension), a downloads index, an about page, a privacy page
   and a legal notice.
@@ -173,11 +173,11 @@ row that never answers.
   `fixtures/`; there is no backend. It is its own package
   (`apps/site/package.json`, its own lockfile, not a root workspace),
   so the image build installs Vite and nothing from `apps/web` or Tauri.
-- `apps/extension/` — a Chrome MV3 prototype. `npm run extension:build` reads
+- `apps/extension/` - a Chrome MV3 prototype. `npm run extension:build` reads
   `fixtures/sources.json` and `fixtures/status-specs.json` and writes a
   generated page that fetches the status-only sources and applies the code map;
   no provider rule is duplicated. See `docs/extension.md`.
-- `fixtures/` — captured source inventory and raw HTTP snapshots; see
+- `fixtures/` - captured source inventory and raw HTTP snapshots; see
   [Fixtures](#fixtures).
 
 ## Hosts
@@ -285,7 +285,7 @@ With the machine-level dev proxy used here
 (devhost, `~/.config/dev`), the two surfaces are
 `http://app.namecada.localhost:7357` (app, upstream `5220`) and
 `http://namecada.localhost:7357` (site, upstream `5222`): the bare name is the
-page a visitor would see, as in production — one hostname and one `adb reverse`
+page a visitor would see, as in production - one hostname and one `adb reverse`
 per surface, so the phone opens the same URLs.
 
 ## Adding a source
@@ -293,7 +293,7 @@ per surface, so the phone opens the same URLs.
 1. Add the source metadata to `fixtures/sources.json`: `id`, `platform`,
    `platformName`, `nameTemplate`, `urlTemplate`, `paid`, `minLength`,
    `maxLength`, and `keyed`. A source with no provider is listed as
-   "not checked" automatically — `checked` is derived from the provider
+   "not checked" automatically - `checked` is derived from the provider
    registry, never stored. The registry is compiled into the binary, so rebuild
    after editing.
 2. Implement the check in `packages/core`:

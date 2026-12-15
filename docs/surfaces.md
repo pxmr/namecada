@@ -73,9 +73,9 @@ engine, so both transports agree.
 Today a row is either checked or "not checked" (`SourceEvent::checked`,
 `note`). The ladder needs two absences:
 
-- **not checked** — no provider anywhere (keyed, bot-walled, dead). Keep the
+- **not checked** - no provider anywhere (keyed, bot-walled, dead). Keep the
   existing `note`; this is a property of the source.
-- **not here** — a provider exists, this client cannot reach it. Show the
+- **not here** - a provider exists, this client cannot reach it. Show the
   reason and a call to action with a count ("12 sources need the extension").
   This is a property of the client, and it is derived.
 

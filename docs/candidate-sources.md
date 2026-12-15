@@ -40,7 +40,7 @@ Deduped by registrable domain and diffed against the 211 rows in
 
 - **3,350** distinct domains are not in the catalogue. Most are dead, NSFW,
   regional or duplicates of an existing platform under another host.
-- **154** appear in all three corpora — the high-confidence shortlist.
+- **154** appear in all three corpora - the high-confidence shortlist.
 - **395** appear in two.
 
 Quality signal inside the 154: 152 are detected by a page string rather than a
@@ -49,22 +49,22 @@ already covers that shape, but a text marker is a maintenance liability, so
 live behaviour beats corpus metadata for grading.
 
 Live probes: 47 new candidates and all 36 deferred rows in the manifest
-(`status.rs` is not the place to look them up — see §6).
+(`status.rs` is not the place to look them up - see §6).
 
 ## 2. Ways to find more sources, rated
 
 | #   | Method                                                                                 | Yield                                            | Effort                                                 | Rating                                                                         |
 | --- | -------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| 1   | Mine the three enumeration corpora and dedupe by registrable domain                    | 154 high-confidence candidates, ~1,400 plausible | 1 day, scripted                                        | **A** — cheapest, already scored, and it self-updates as the corpora grow      |
-| 2   | Add **namespace variants** on platforms we already cover (orgs, groups, teams, scopes) | ~10 clean, high-reach rows from 3 days of work   | low                                                    | **A** — different namespace, same adapter, no new docs research                |
-| 3   | Promote the 36 deferred manifest rows                                                  | ~5 actually checkable today                      | very low per row (metadata, docs, limits already done) | **A for the 5, F for the rest** — 14 of 29 probed returned 403                 |
-| 4   | Package / artifact / model registries we do not cover                                  | ~15 realistic                                    | medium                                                 | **B+** — boring but stable, clean status codes, good long-tail value           |
-| 5   | TLD/RDAP expansion                                                                     | 1 row per TLD, unlimited                         | low per TLD                                            | **B** — high yield, low marginal value; a name is a name in every TLD          |
-| 6   | Category-gap sweep against Namechk / KnowEm / Instant Username                         | a few dozen                                      | medium                                                 | **C** — their lists are derivative of Sherlock; the gaps are mostly 403-walled |
-| 7   | Regional / non-English platforms (CN, JP, KR, RU, BR, ID)                              | 50+, real reach outside our audience             | high (per-site research, unstable endpoints)           | **C** — do it only with a target audience in mind                              |
-| 8   | Web3 name services (Basenames, Space ID, NFD, Tezos, Stacks)                           | 5–8                                              | medium                                                 | **C** — endpoints churn fast; 3 of 5 hosts I tried are already dead            |
-| 9   | App-store / marketplace seller namespaces (Play, App Store, Amazon, Etsy)              | 5                                                | high                                                   | **D** — auth or JS-only in practice                                            |
-| 10  | Dorking for `/user/{name}`, `/@{name}`, `/u/{name}` patterns                           | unbounded                                        | high                                                   | **D** — no way to separate dead sites from live ones at scale                  |
+| 1   | Mine the three enumeration corpora and dedupe by registrable domain                    | 154 high-confidence candidates, ~1,400 plausible | 1 day, scripted                                        | **A** - cheapest, already scored, and it self-updates as the corpora grow      |
+| 2   | Add **namespace variants** on platforms we already cover (orgs, groups, teams, scopes) | ~10 clean, high-reach rows from 3 days of work   | low                                                    | **A** - different namespace, same adapter, no new docs research                |
+| 3   | Promote the 36 deferred manifest rows                                                  | ~5 actually checkable today                      | very low per row (metadata, docs, limits already done) | **A for the 5, F for the rest** - 14 of 29 probed returned 403                 |
+| 4   | Package / artifact / model registries we do not cover                                  | ~15 realistic                                    | medium                                                 | **B+** - boring but stable, clean status codes, good long-tail value           |
+| 5   | TLD/RDAP expansion                                                                     | 1 row per TLD, unlimited                         | low per TLD                                            | **B** - high yield, low marginal value; a name is a name in every TLD          |
+| 6   | Category-gap sweep against Namechk / KnowEm / Instant Username                         | a few dozen                                      | medium                                                 | **C** - their lists are derivative of Sherlock; the gaps are mostly 403-walled |
+| 7   | Regional / non-English platforms (CN, JP, KR, RU, BR, ID)                              | 50+, real reach outside our audience             | high (per-site research, unstable endpoints)           | **C** - do it only with a target audience in mind                              |
+| 8   | Web3 name services (Basenames, Space ID, NFD, Tezos, Stacks)                           | 5–8                                              | medium                                                 | **C** - endpoints churn fast; 3 of 5 hosts I tried are already dead            |
+| 9   | App-store / marketplace seller namespaces (Play, App Store, Amazon, Etsy)              | 5                                                | high                                                   | **D** - auth or JS-only in practice                                            |
+| 10  | Dorking for `/user/{name}`, `/@{name}`, `/u/{name}` patterns                           | unbounded                                        | high                                                   | **D** - no way to separate dead sites from live ones at scale                  |
 
 Rule of thumb confirmed by the probes: **a public, unauthenticated JSON or HTML
 endpoint that answers 200/404 without Cloudflare is the only shape that
@@ -73,13 +73,13 @@ networks left in the corpora fail that test.
 
 ## 3. Rating rubric
 
-- **Signal** — measured today with two names (one known-taken, one random):
+- **Signal** - measured today with two names (one known-taken, one random):
   5 = clean split, 4 = split with a header/API detail, 3 = split only on body
   text, 2 = 403/429/needs JS, 1 = no signal.
-- **Reach** — how often a person checking a brand would care (editorial).
-- **Effort** — S = one `spec(...)` line; M = new adapter path or request
+- **Reach** - how often a person checking a brand would care (editorial).
+- **Effort** - S = one `spec(...)` line; M = new adapter path or request
   detail; L = bespoke/auth.
-- **Grade** — A: ship now; B: good, one wrinkle; C: niche or fragile; D: no.
+- **Grade** - A: ship now; B: good, one wrinkle; C: niche or fragile; D: no.
 
 ## 4. Shortlist
 
@@ -88,7 +88,7 @@ networks left in the corpora fail that test.
 | Source        | Endpoint                               | Probed                      | Signal | Effort   | Grade |
 | ------------- | -------------------------------------- | --------------------------- | ------ | -------- | ----- |
 | Docker Hub    | `hub.docker.com/u/{name}`              | 200 / 404                   | 4      | S        | **A** |
-| ~~GitHub orgs~~ | `api.github.com/orgs/{name}` — redundant: `users/{name}` already answers for orgs, and `orgs/{name}` 404s for personal accounts, so it reports taken names as free | 200 / 404 | — | — | **D** |
+| ~~GitHub orgs~~ | `api.github.com/orgs/{name}` - redundant: `users/{name}` already answers for orgs, and `orgs/{name}` 404s for personal accounts, so it reports taken names as free | 200 / 404 | - | - | **D** |
 | GitLab groups | `gitlab.com/api/v4/groups/{name}`      | 200 / 404                   | 5      | S        | **A** |
 | npm orgs      | `registry.npmjs.org/-/org/{name}/user` | 200 / 404                   | 5      | S        | **A** |
 | PyPI orgs     | `pypi.org/org/{name}/`                 | 200 / 404                   | 4      | S        | **A** |
@@ -107,10 +107,10 @@ networks left in the corpora fail that test.
 | Monkeytype    | `monkeytype.com/profile/{name}`        | 200 / 404                   | 4      | S        | **C** |
 | Scratch       | `scratch.mit.edu/users/{name}`         | 200 + marker / 200 + marker | 3      | S (page) | **B** |
 | TryHackMe     | `tryhackme.com/p/{name}`               | 429 / 429                   | 2      | M        | **C** |
-| Weblate       | `weblate.org/user/{name}/`             | 403 / 403                   | 1      | —        | **D** |
+| Weblate       | `weblate.org/user/{name}/`             | 403 / 403                   | 1      | -        | **D** |
 | LeetCode      | `leetcode.com/{name}/`                 | 400 / 400 (JS)              | 1      | L        | **D** |
 | Hashnode      | `hashnode.com/@{name}`                 | 200 / 200                   | 2      | M (API)  | **C** |
-| Keybase       | `keybase.io/{name}`                    | 200 / 200 (site is inert)   | 1      | —        | **D** |
+| Keybase       | `keybase.io/{name}`                    | 200 / 200 (site is inert)   | 1      | -        | **D** |
 
 ### Social, reading, lifestyle
 
@@ -127,10 +127,10 @@ networks left in the corpora fail that test.
 | Flightradar24 | `flightradar24.com/{name}`       | 200 / 404                   | 4      | S        | **C** |
 | IFTTT         | `ifttt.com/{name}`               | 200 / 404                   | 4      | S        | **C** |
 | Plurk         | `plurk.com/{name}`               | 200 / 200                   | 2      | M        | **C** |
-| Letterboxd    | `letterboxd.com/{name}/`         | 403 / 403                   | 1      | —        | **D** |
-| Untappd       | `untappd.com/user/{name}`        | 403 / 403                   | 1      | —        | **D** |
-| VSCO          | `vsco.co/{name}`                 | 403 / 403                   | 1      | —        | **D** |
-| SlideShare    | `slideshare.net/{name}`          | 406 / 406                   | 1      | —        | **D** |
+| Letterboxd    | `letterboxd.com/{name}/`         | 403 / 403                   | 1      | -        | **D** |
+| Untappd       | `untappd.com/user/{name}`        | 403 / 403                   | 1      | -        | **D** |
+| VSCO          | `vsco.co/{name}`                 | 403 / 403                   | 1      | -        | **D** |
+| SlideShare    | `slideshare.net/{name}`          | 406 / 406                   | 1      | -        | **D** |
 | Wikidot       | `{name}.wikidot.com`             | 200 / 200                   | 2      | M        | **D** |
 
 ### Creative, media, money
@@ -147,9 +147,9 @@ networks left in the corpora fail that test.
 | Venmo           | `venmo.com/u/{name}`           | 200 / 404 | 4      | S       | **C** (US only) |
 | Unsplash        | `unsplash.com/@{name}`         | 401 / 401 | 2      | M (key) | **C**           |
 | Imgur           | `imgur.com/user/{name}`        | 429 / 429 | 2      | M       | **C**           |
-| Buy Me a Coffee | `buymeacoffee.com/{name}`      | 404 / 404 | 1      | —       | **D**           |
-| Coroflot        | `coroflot.com/{name}`          | 403 / 403 | 1      | —       | **D**           |
-| FurAffinity     | `furaffinity.net/user/{name}`  | 403 / 403 | 1      | —       | **D**           |
+| Buy Me a Coffee | `buymeacoffee.com/{name}`      | 404 / 404 | 1      | -       | **D**           |
+| Coroflot        | `coroflot.com/{name}`          | 403 / 403 | 1      | -       | **D**           |
+| FurAffinity     | `furaffinity.net/user/{name}`  | 403 / 403 | 1      | -       | **D**           |
 
 ### Gaming
 
@@ -160,13 +160,13 @@ networks left in the corpora fail that test.
 | Xbox gamertag | `xboxgamertag.com/search/{name}`   | 200 / 404 | 4      | S      | **C** (aggregator) |
 | TETR.IO       | `tetr.io/@{name}`                  | 200 / 404 | 4      | S      | **C**              |
 | Nightbot      | `nightbot.tv/dashboard/{name}`     | 200 / 404 | 4      | S      | **C**              |
-| Speedrun.com  | `speedrun.com/user/{name}`         | 403 / 403 | 1      | —      | **D**              |
-| Newgrounds    | `newgrounds.com/{name}`            | 403 / 403 | 1      | —      | **D**              |
-| PSNProfiles   | `psnprofiles.com/{name}`           | 403 / 403 | 1      | —      | **D**              |
-| Wowhead       | `wowhead.com/user/{name}`          | 403 / 403 | 1      | —      | **D**              |
-| RuneScape     | `apps.runescape.com/...`           | DNS gone  | 1      | —      | **D**              |
+| Speedrun.com  | `speedrun.com/user/{name}`         | 403 / 403 | 1      | -      | **D**              |
+| Newgrounds    | `newgrounds.com/{name}`            | 403 / 403 | 1      | -      | **D**              |
+| PSNProfiles   | `psnprofiles.com/{name}`           | 403 / 403 | 1      | -      | **D**              |
+| Wowhead       | `wowhead.com/user/{name}`          | 403 / 403 | 1      | -      | **D**              |
+| RuneScape     | `apps.runescape.com/...`           | DNS gone  | 1      | -      | **D**              |
 
-## 5. Namespace variants — the cheapest wins
+## 5. Namespace variants - the cheapest wins
 
 These are _new rows_, not new providers: each reuses an existing adapter and
 adds a namespace the app currently misses.
@@ -192,11 +192,11 @@ promotion is the cheapest possible source. Probed today:
 | Figma Community                                                                                                                | 200 / 404            | **A**                                     |
 | itch.io                                                                                                                        | 200 / 404            | **A**                                     |
 | PyPI users                                                                                                                     | 200 / 200            | needs a body check                        |
-| Reddit                                                                                                                         | 403 / 200            | JSON 403, page is a reCAPTCHA shell; `about.json` 200/404 is IP-gated — see `platforms.md` |
-| Pinterest                                                                                                                      | 200 / 400            | **A**, promoted: keyless oEmbed split — see `sources.md` |
-| Facebook                                                                                                                       | 302 / 302            | login wall both ways; a `facebookexternalhit` UA resolves public Pages only, so taken-only — see `platforms.md` |
+| Reddit                                                                                                                         | 403 / 200            | JSON 403, page is a reCAPTCHA shell; `about.json` 200/404 is IP-gated - see `platforms.md` |
+| Pinterest                                                                                                                      | 200 / 400            | **A**, promoted: keyless oEmbed split - see `sources.md` |
+| Facebook                                                                                                                       | 302 / 302            | login wall both ways; a `facebookexternalhit` UA resolves public Pages only, so taken-only - see `platforms.md` |
 | OpenSea, Product Hunt, Tumblr, Genius, Medium, Patreon, Kickstarter, CodeSandbox, npm users, Fandom, Epic, Etsy, eBay, CodePen | 403 / 403            | Cloudflare/Akamai                         |
-| LinkedIn                                                                                                                       | 200 / 999            | public profile 200; free/private/blocked 999; IPv4-only — taken-only, see `platforms.md` |
+| LinkedIn                                                                                                                       | 200 / 999            | public profile 200; free/private/blocked 999; IPv4-only - taken-only, see `platforms.md` |
 | Trakt, Last.fm, Lemon Squeezy, Unstoppable, Etsy-adjacent                                                                      | same code both names | no usable signal                          |
 
 ~14 of 29 are bot-walled. Promote the four that work; do not chase the rest
@@ -211,18 +211,18 @@ bootstrap entry, and the probe pattern generalises:
 | ------ | ------------------------------------ | -------------------------------------------- |
 | `.xyz` | `rdap.centralnic.com/xyz`            | 200 / 404                                    |
 | `.io`  | `rdap.identitydigital.services/rdap` | 200 / 404 (already covered)                  |
-| `.me`  | `rdap.nic.me`                        | host no longer resolves — needs re-discovery |
+| `.me`  | `rdap.nic.me`                        | host no longer resolves - needs re-discovery |
 | `.now` | `rdap.centralnic.com/now`            | 404 / 404, response shape changed            |
 
-Verdict: the mechanism is cheap but almost entirely a data problem — IANA's
+Verdict: the mechanism is cheap but almost entirely a data problem - IANA's
 bootstrap file lists ~1,200 TLDs, most with no RDAP. Pick the handful the
 audience actually asks for (`.co`, `.xyz`, `.me`, `.gg`, `.tv`, `.uk`, `.de`,
 `.fr`, `.nl`, `.eu`) rather than trying to cover the namespace.
 
 ## 8. What I would do next
 
-1. **Ship the five namespace variants** (§5) — no new adapter, 5 rows, high reach.
-2. **Promote Linktree, Vimeo, Figma, itch.io** (§6) — the docs already exist.
+1. **Ship the five namespace variants** (§5) - no new adapter, 5 rows, high reach.
+2. **Promote Linktree, Vimeo, Figma, itch.io** (§6) - the docs already exist.
 3. **Add the A/B rows from §4**: Docker Hub, MyAnimeList, ArtStation, osu!,
    Replit, HackerRank, TradingView, OpenStreetMap, Trello, Freesound, Geocaching.
 4. Re-run `npm run probe` before each PR; these endpoints rot within months.

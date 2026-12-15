@@ -23,8 +23,8 @@ pub const DEFAULT_READ_TIMEOUT: Duration = Duration::from_secs(5);
 /// It connects over IPv4 first and only falls back to every address family
 /// when that cannot connect. The resolver hands ureq the AAAA records first on
 /// most hosts, and ureq tries the addresses one at a time, sharing the connect
-/// budget in address order. Where a VPN or ISP blackholes IPv6 — the packets
-/// vanish instead of being refused — the AAAA attempts spend the whole budget
+/// budget in address order. Where a VPN or ISP blackholes IPv6 - the packets
+/// vanish instead of being refused - the AAAA attempts spend the whole budget
 /// and a perfectly reachable host reports `unknown`. Browsers hide that with
 /// Happy Eyeballs; ureq has no such racing, so preferring A records is the fix.
 /// A host with no A record still works, through the fallback.

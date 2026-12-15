@@ -515,10 +515,10 @@ deliberately not wired in, because it would add a second request and a runtime
 failure mode to every domain check. Domains are **paid**
 sources: a registration costs money, and the amount varies (premium names cost
 more). ENS
-(`.eth`) is likewise paid — registering costs ETH. SNS (`.sol`) is paid too —
-registering costs SOL. HNS is paid as well — a new Handshake name is won in an
+(`.eth`) is likewise paid - registering costs ETH. SNS (`.sol`) is paid too -
+registering costs SOL. HNS is paid as well - a new Handshake name is won in an
 auction, and an expired one is reclaimed the same way. Namecoin (`.bit`) is paid
-too — registering a `d/` name costs NMC. Heroku is also paid (its free
+too - registering a `d/` name costs NMC. Heroku is also paid (its free
 tier ended in November 2022) but is still surfaced. Every handle, package and
 social source is **free** to register. Each source carries a `paid` flag; the
 report marks paid rows and otherwise renders one alphabetical list.
@@ -527,7 +527,7 @@ The free-subdomain sources (eu.org, DuckDNS, No-IP, dynv6, noted.lol,
 is-a-good.dev, Cloudflare Pages, Fly.io, ddns.net, Dynu, ddnsgeek.com,
 hopto.org, myftp.org, zapto.org) have no wildcard DNS, so they resolve
 `{name}.{host}` and treat a successful answer as taken and an NXDOMAIN as free.
-Because that is a DNS lookup, the label is sent to the resolver — the same
+Because that is a DNS lookup, the label is sent to the resolver - the same
 privacy exposure as looking the name up directly.
 
 GitHub users and organizations share a single namespace, so one signup check
@@ -537,13 +537,13 @@ covers both.
 
 Ordered by preference when adding one:
 
-1. Official keyless API — the default. Verify each on the taken/free response.
-2. Body-parse a server-rendered page — fallback when there is no API: match a
+1. Official keyless API - the default. Verify each on the taken/free response.
+2. Body-parse a server-rendered page - fallback when there is no API: match a
    stable marker (e.g. `og:title`/`"username"`), never localized "not found"
    text; return `unknown` on ambiguity.
-3. Keyed API — **currently omitted**: no row, request, or cache entry. Add one
+3. Keyed API - **currently omitted**: no row, request, or cache entry. Add one
    only when neither (1) nor (2) can answer and the source is high-value.
-4. Headless-browser scraping — avoid; slow, brittle, usually bot-blocked. Never
+4. Headless-browser scraping - avoid; slow, brittle, usually bot-blocked. Never
    scrape behind a login.
 
 An endpoint a site's own front end calls but its documentation never publishes
@@ -564,7 +564,7 @@ promises the route survives.
   account holds, so that row means "cannot be claimed". Every four-character
   spelling sampled (24 of 24, random ones included, two confirmed by hand in
   the client) came back taken, while four five-character spellings all came
-  back free — a cliff at four, whether from saturation of a small space or
+  back free - a cliff at four, whether from saturation of a small space or
   from Discord holding the short names back. The endpoint agrees with the
   client's own username field, so the verdict is real even though the cause
   cannot be read from outside.

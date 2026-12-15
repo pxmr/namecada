@@ -23,7 +23,7 @@ const FRESH: Duration = Duration::from_secs(60 * 60);
 pub const DEFAULT_CONCURRENCY: usize = 32;
 
 /// DEFAULT_DEADLINE bounds one pass. Whatever has not resolved by then is
-/// reported pending — which is never cached, so a later scan retries it — and
+/// reported pending - which is never cached, so a later scan retries it - and
 /// one stalled host cannot stretch the report to a minute.
 pub const DEFAULT_DEADLINE: Duration = Duration::from_secs(30);
 

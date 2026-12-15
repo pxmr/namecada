@@ -6,7 +6,7 @@ export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 # adb 37.0.1 aborts its server inside libadbmdns (Google issue 573133666);
-# fixed in platform-tools 37.0.2. Until that ships, keep mDNS off — USB only.
+# fixed in platform-tools 37.0.2. Until that ships, keep mDNS off - USB only.
 export ADB_MDNS=0
 
 # Pin every client to the IPv4 server socket: a client that resolves localhost

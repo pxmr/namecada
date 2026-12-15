@@ -6,7 +6,7 @@ checked-in fixtures are the parity oracle.
 ## Status
 
 - Working: manifest loading, the provider/transport contract, the
-  bounded-concurrency engine, fixture replay, **107 keyless providers** — 63
+  bounded-concurrency engine, fixture replay, **107 keyless providers** - 63
   status-only, 36 custom (JSON/XML/GraphQL, server-rendered HTML, 6 RDAP
   domains) and 8 DNS wildcard subdomains.
 - The production HTTP transport (`ureq`), the one-hour verdict cache and the
@@ -17,10 +17,10 @@ checked-in fixtures are the parity oracle.
 
 ## Layout
 
-- `packages/core/` — `namecada-core`: the `Provider`/`Transport` traits,
+- `packages/core/` - `namecada-core`: the `Provider`/`Transport` traits,
   `adapters/` (status, custom, domains, DNS), the manifest, engine, cache, HTTP
   transport and fixture replay.
-- `apps/cli/` — the `namecada` crate: the `serve`, `capture` and `probe`
+- `apps/cli/` - the `namecada` crate: the `serve`, `capture` and `probe`
   binaries.
 
 Both are members of the root Cargo workspace. The desktop shell

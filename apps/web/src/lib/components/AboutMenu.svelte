@@ -97,7 +97,7 @@
 			</p>
 
 			<p class="mt-2 text-sm leading-5 text-muted-foreground">
-				Some sources can’t be checked automatically — sites behind a login, sites that block bots,
+				Some sources can’t be checked automatically: sites behind a login, sites that block bots,
 				and sites that answer the same for every name.
 			</p>
 

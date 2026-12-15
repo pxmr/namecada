@@ -10,20 +10,20 @@ repository; see `docs/architecture.md#hosts`.
 
 ## Layout
 
-- `apps/web/` — Svelte 5 + Vite + Tailwind + shadcn-svelte app. A thin client of the
+- `apps/web/` - Svelte 5 + Vite + Tailwind + shadcn-svelte app. A thin client of the
   server (streams `POST /v1/check` NDJSON events:
   `manifest` → `result`* → `done`). The UI depends on the `CheckClient` seam in
   `src/lib/api.ts`; `httpCheckClient` is the development adapter.
-- `packages/core/` — the engine: the `Provider`/`Transport` contracts, the
+- `packages/core/` - the engine: the `Provider`/`Transport` contracts, the
   status/custom/DNS adapters, the engine, cache, HTTP transport, shared stream
   events (`events.rs`), the live registry (`registry.rs`), and fixture replay.
-- `apps/cli/` — the `namecada` crate: the `serve`, `capture` and `probe`
+- `apps/cli/` - the `namecada` crate: the `serve`, `capture` and `probe`
   binaries. It and `packages/core` form the root Cargo workspace.
-- `apps/desktop/src-tauri/` — the desktop shell. It builds the same registry via
+- `apps/desktop/src-tauri/` - the desktop shell. It builds the same registry via
   `live_providers` and streams `events.rs` shapes over an IPC channel from the
   `check` command; it has its own Cargo workspace (Tauri's `src-tauri` layout)
   and is driven by `apps/desktop/package.json`.
-- `apps/site/` — the SvelteKit site served at `namecada.com`: a landing page
+- `apps/site/` - the SvelteKit site served at `namecada.com`: a landing page
   with the browser checker on `/check/`, one page per surface (Android, Linux,
   macOS, Windows, extension), a downloads index, an about page, a privacy
   page and a legal notice. `adapter-static` prerenders every route into
@@ -34,15 +34,15 @@ repository; see `docs/architecture.md#hosts`.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.
-- `apps/extension/` — a Chrome MV3 prototype for the status-only sources. It is
+- `apps/extension/` - a Chrome MV3 prototype for the status-only sources. It is
   generated from `fixtures/` and executes `fixtures/status-specs.json`
   generically; no provider rule is restated in JS. See `docs/extension.md`.
-- `fixtures/` — captured source inventory plus raw HTTP snapshots. These are a
+- `fixtures/` - captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.
-- `docs/sources.md` — every checked source with its request and verdict rule.
-- `docs/architecture.md` — engine, adapters, caching, fixtures, adding a source.
-- `docs/platforms.md` — the full source catalogue and per-source notes.
+- `docs/sources.md` - every checked source with its request and verdict rule.
+- `docs/architecture.md` - engine, adapters, caching, fixtures, adding a source.
+- `docs/platforms.md` - the full source catalogue and per-source notes.
 
 ## Commands
 
@@ -107,9 +107,9 @@ resolved at build time). See `docs/distribution.md`.
 
 ## Conventions
 
-- **Commits** — Conventional Commits: `type(scope): summary`. Scopes are `web`,
+- **Commits** - Conventional Commits: `type(scope): summary`. Scopes are `web`,
   `rust`, or `root`. Hooks are not pushed; only commit when asked.
-- **Formatting** — Rust uses `cargo fmt`, run via `npm run format` or
+- **Formatting** - Rust uses `cargo fmt`, run via `npm run format` or
   `npm run rust:fmt`. The repo uses **prettier** (`useTabs: true`, single quotes,
   no trailing comma, printWidth 100, set once in the root `prettier.config.js`).
   `apps/web/prettier.config.js` imports that base and adds the Svelte and
@@ -118,18 +118,18 @@ resolved at build time). See `docs/distribution.md`.
   `.prettierignore`; never run prettier's markdown pass over it. Husky's
   `pre-commit` hook runs lint-staged, which prettifies + eslint-fixes staged web
   files and cargo-fmts Rust files.
-- **Provider HTTP** — adapters live under `packages/core/src/adapters/`, one module
+- **Provider HTTP** - adapters live under `packages/core/src/adapters/`, one module
   per shape: `status.rs` (request template plus a `CodeMap`), `api.rs`
   (JSON/XML/GraphQL), `page.rs` (server-rendered HTML), `domains.rs` (RDAP),
   `dns.rs` (wildcard subdomains). Request helpers live in `adapters/shared.rs`
   and the id → check table in `adapters/spec.rs`. Use the shared `Transport`
   seam; never call the HTTP client from a provider directly.
-- **Status** — a `Check` maps a response to `available` / `taken` / `unknown`;
+- **Status** - a `Check` maps a response to `available` / `taken` / `unknown`;
 the engine adds `invalid` when the name cannot exist on a source.
   `unknown` is never cached, so transient failures self-heal. Match the
   documented semantics in the README (domain rows report registry state, handle
   rows mean "the name exists").
-- **Keyed sources** — intentionally omitted for now. Do not add a row, request,
+- **Keyed sources** - intentionally omitted for now. Do not add a row, request,
   or cache entry for a credential-gated source. If they return, keep secrets in
   request headers only and out of results, logs, and tests.
 
@@ -144,7 +144,7 @@ flags the ones that now return a real signal. Promoting one is still manual.
    short reason the app shows beside "not checked". Record where
    `minLength`/`maxLength` come from in
    `docs/platforms.md` (a documented rule with a link, or "determined
-   empirically") — never guess a limit. Mark `caseSensitive: true` only when
+   empirically") - never guess a limit. Mark `caseSensitive: true` only when
    the source's namespace is case-sensitive (CPAN); everything else folds to
    lowercase. A deferred/manual source stops here: with no provider
    it is listed as "not checked" automatically (`checked` is derived, never
@@ -162,4 +162,4 @@ flags the ones that now return a real signal. Promoting one is still manual.
    a row "checked" from it, and a core test fails when it drifts). If the
    source is status-only, also run `npm run specs` for the extension table.
    Then add the source row to `docs/sources.md` and `docs/platforms.md` and run
-   `npm run verify` — the tree must stay green.
+   `npm run verify` - the tree must stay green.

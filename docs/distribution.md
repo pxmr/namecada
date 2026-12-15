@@ -52,7 +52,7 @@ Obtainium then needs nothing from us: point it at
 every check. Add Obtainium's own repository
 (`https://github.com/ImranR98/Obtainium`) the same way so the updater updates
 itself. The universal APK is the safe default; the per-ABI files exist
-because a store may cap the download size — a universal build is about 24 MB,
+because a store may cap the download size - a universal build is about 24 MB,
 arm64 alone about 7 MB.
 
 The site links the APKs directly. Since the asset names carry the version, the
@@ -73,7 +73,7 @@ workflows run on every release.
 
 ## Desktop releases
 
-`.github/workflows/desktop.yml` builds on a `v*` tag, on native runners —
+`.github/workflows/desktop.yml` builds on a `v*` tag, on native runners -
 Tauri cannot cross-compile:
 
 | runner | artifact |
@@ -103,7 +103,7 @@ before the first desktop tag:
 1. Add the `TAURI_SIGNING_PRIVATE_KEY` secret (and the Apple secrets if you
    have them).
 2. Run **Desktop** from the Actions tab on `main` (`workflow_dispatch`).
-3. Expect all three build jobs to pass and `publish` to be skipped — it only
+3. Expect all three build jobs to pass and `publish` to be skipped - it only
    runs on tags.
 4. Download the three `desktop-*` artifacts and check each carries the bundle
    and its signature (`.AppImage.sig`, `.app.tar.gz.sig`, `-setup.exe.sig`).
@@ -154,10 +154,10 @@ no `.deb`: a package-manager install would not update itself.
 F-Droid and IzzyOnDroid both read `fastlane/metadata/android/en-US/` from the
 repository, so the listing lives next to the code:
 
-- `short_description.txt` — at most 80 characters
+- `short_description.txt` - at most 80 characters
 - `full_description.txt`
-- `images/icon.png` — 512×512
-- `images/phoneScreenshots/` — at least two portrait screenshots
+- `images/icon.png` - 512×512
+- `images/phoneScreenshots/` - at least two portrait screenshots
 
 Screenshots must show the app on a phone. Grab them from the device rather than
 reusing the desktop captures in `docs/`:
@@ -184,7 +184,7 @@ Two of their rules matter here:
 ## F-Droid
 
 F-Droid builds from source on its own server and signs with its own key, so its
-APK cannot replace an Obtainium one — switching means uninstalling.
+APK cannot replace an Obtainium one - switching means uninstalling.
 
 The build recipe lives in `fdroiddata` as
 `metadata/com.namecada.app.yml`. A starting point, based on other Tauri apps in
