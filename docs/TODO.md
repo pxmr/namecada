@@ -3,19 +3,6 @@
 Working notes for changes that are agreed but not made. Anything that grows past
 a paragraph belongs in the issue tracker.
 
-## Operations
-
-- **Re-enable the site auto-deploy timer.** `edge-apps.timer` on the edge host
-  (`54.37.84.33`) was stopped and disabled when a site push (`f326a16`) was
-  rolled back locally; `origin/main` is at `50a0599`, `/srv/namecada` and the
-  running container are on the old image, and `namecada.com` serves the old
-  site. The workflow run had already pushed the new image to
-  `ghcr.io/pxmr/namecada-site:latest`, so before re-enabling the timer make
-  sure `latest` matches what should be live (re-run the Site workflow on the
-  desired `main` commit) and then on the host run
-  `sudo systemctl enable --now edge-apps.timer`; confirm the container is
-  healthy and the site is updated.
-
 ## Surfaces
 
 - **Deploy the web app at `app.namecada.com`.** The host split is in
