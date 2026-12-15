@@ -13,6 +13,9 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: 'Etc/UTC'
     open-pull-requests-limit: 5
     groups:
       npm-minor:
@@ -34,6 +37,9 @@ updates:
     directory: '/apps/site'
     schedule:
       interval: weekly
+      day: tuesday
+      time: '06:00'
+      timezone: 'Etc/UTC'
     groups:
       site-minor:
         patterns: ['*']
@@ -43,6 +49,9 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
+      day: wednesday
+      time: '06:00'
+      timezone: 'Etc/UTC'
     open-pull-requests-limit: 5
     groups:
       cargo-patch:
@@ -53,6 +62,9 @@ updates:
     directory: '/apps/desktop/src-tauri'
     schedule:
       interval: weekly
+      day: thursday
+      time: '06:00'
+      timezone: 'Etc/UTC'
     groups:
       desktop-patch:
         patterns: ['*']
@@ -62,6 +74,9 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
+      day: friday
+      time: '06:00'
+      timezone: 'Etc/UTC'
     groups:
       actions:
         patterns: ['*']
