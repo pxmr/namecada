@@ -52,6 +52,8 @@ worth confirming with the host and a lawyer.
 
 ## Current implementation
 
-`apps/site/src/legal.mjs` holds the placeholders. The legal notice already uses
-the LCEN anonymity wording; the privacy notice shows the controller placeholder
-until it is decided. `docs/todo.md` carries the task.
+`apps/site/src/legal.mjs` holds the host details, the contact address
+`namecada@proton.me` and the provisional controller name `Namecada`. The legal
+notice already uses the LCEN anonymity wording. `docs/TODO.md` records the task
+to replace `Namecada` with a legally compliant individual or entity identity
+before the project scales.

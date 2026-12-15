@@ -189,10 +189,16 @@ main.home {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: flex-start;
-	padding: 0 1.25rem 2rem;
-	padding-top: calc(clamp(4rem, 26vh, 18rem) + env(safe-area-inset-top));
+	justify-content: center;
+	padding: calc(2rem + env(safe-area-inset-top)) 1.25rem clamp(4rem, 14vh, 8rem);
 	text-align: center;
+}
+
+@media (max-height: 34rem) {
+	main.home {
+		justify-content: flex-start;
+		padding-top: clamp(3rem, 14vh, 6rem);
+	}
 }
 
 .home-top {
@@ -213,6 +219,10 @@ main.home {
 
 .home-search .search-form {
 	margin-top: 0;
+}
+
+.home-search .button:active {
+	transform: none;
 }
 
 .home-filters {
@@ -487,6 +497,75 @@ progress::-moz-progress-bar {
 	font: inherit;
 }
 
+.segmented-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.segmented-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.15rem;
+	padding: 0.15rem;
+	border: 1px solid var(--line);
+	border-radius: 0.55rem;
+	background: var(--card);
+}
+
+.segmented-option {
+	position: relative;
+	cursor: pointer;
+}
+
+.segmented-option input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.segmented-option > span {
+	display: block;
+	padding: 0.25rem 0.55rem;
+	border-radius: 0.4rem;
+	color: var(--muted);
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.segmented-option:hover > span {
+	color: var(--fg);
+}
+
+.segmented-option input:checked + span {
+	background: color-mix(in oklch, var(--primary) 18%, transparent);
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.segmented-option input:focus-visible + span {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.segmented-count {
+	margin-left: 0.25rem;
+	color: var(--muted);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+.segmented-option input:checked + span .segmented-count {
+	color: inherit;
+	opacity: 0.75;
+}
+
 .result-body {
 	margin: 1.25rem 0 0;
 }
@@ -656,7 +735,6 @@ pre {
 	gap: 1.75rem 2rem;
 	margin-top: 2.5rem;
 	padding-top: 1.5rem;
-	border-top: 1px solid var(--line);
 }
 
 .download-section h2 {

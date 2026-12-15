@@ -29,8 +29,8 @@ export const STATIC_PATHS = [
 	'/404'
 ];
 
-export function pageFor(pathname) {
-	const data = load();
+export async function pageFor(pathname) {
+	const data = await load();
 	const name = pathname.replace(/\/index\.html$/, '/');
 
 	if (name === '/download' || name === '/download') return download(data);

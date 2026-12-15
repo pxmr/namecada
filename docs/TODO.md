@@ -58,19 +58,22 @@ a paragraph belongs in the issue tracker.
 
 ## Legal
 
-- **Fill `apps/site/src/legal.mjs` before the site goes live.** The host is
-  OVH SAS; three placeholders remain:
-  - `contact` — a monitored email address;
-  - `hostRetention` — the access-log retention, matched to the edge host's log
-    rotation;
-  - `controller` — the privacy notice's controller: the individual (the
-    address can stay private) or a legal entity.
+- **Replace the provisional controller name `Namecada`.** The privacy notice
+  currently renders `Controller: Namecada` with contact `namecada@proton.me`.
+  `Namecada` is only a provisional project name while the project is small and
+  has no users; it is not a legally sufficient natural or legal person under
+  GDPR art. 13(1)(a). Replace it before the project has real users or scales
+  with the individual's name (the address can stay private; the legal notice
+  can stay anonymous under LCEN) or with a properly formed legal entity whose
+  name, registered office and contact are published.
 - **Anonymity is settled for the legal notice, not the privacy notice.** LCEN
   art. 1-1 II lets a non-professional publish only the host's details if the
   identity was given to the host (the judicial authority can obtain it; there
   is no public on-demand right). GDPR art. 13(1)(a) and the CNIL still require
   the controller's identity and contact in the privacy notice, so full
   anonymity is not compatible with it. See [Legal](legal.md).
+  The host is OVH SAS; `hostRetention` is `30 days` (the edge host's Caddy log
+  rotation, `roll_keep_for 720h`).
 - **Ship the license texts with the app bundles.** The license lives in the
   repository (`LICENSE-MIT`, `LICENSE-APACHE`); the binaries have not been checked
   for it. A one-line mention on `/about` is enough for the site.
@@ -84,6 +87,6 @@ a paragraph belongs in the issue tracker.
   hand-written payloads, so a shape change would not show up: `npm run capture
   -- google --source discord` and the same for `zzqxnvcx` would replay both
   branches for real. It needs an IP that is not in the signup endpoint's
-  cooldown. A fixture pins the response shape only, not the route — that route
+  cooldown. A fixture pins the response shape only, not the route - that route
   is undocumented and moved once already (`unique-username/unique-usernames`
   now 404s), so re-probe Discord by hand when its signup flow changes.

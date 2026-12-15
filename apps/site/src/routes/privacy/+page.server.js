@@ -1,5 +1,5 @@
 import { pageFor } from '#lib/render.mjs';
 
-export function load() {
-	return { page: pageFor('/privacy') };
+export async function load() {
+	return { page: await pageFor('/privacy') };
 }

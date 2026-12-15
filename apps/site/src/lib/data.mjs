@@ -6,15 +6,17 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 
 import { REPO } from './constants.mjs';
+import { resolveRelease } from './release.mjs';
 
 // The site is built from apps/site, so the fixtures are two levels up; in the
 // image the site lives at /site and the fixtures at /fixtures.
 const FIXTURES = path.resolve(process.cwd(), '../../fixtures');
 
-// release is filled by the layout load before any page renders; its fallback
-// points at the release page so a failed lookup still links somewhere useful.
+// The release lookup runs at build time and is memoized across prerendered
+// pages; its fallback points at the release page so a failed lookup still
+// links somewhere useful.
 const latest = `${REPO}/releases/latest`;
-let release = {
+const fallbackRelease = {
 	version: null,
 	page: latest,
 	universal: latest,
@@ -34,15 +36,18 @@ let release = {
 	}
 };
 
-export function setRelease(resolved) {
-	if (resolved) release = resolved;
+let releasePromise;
+
+async function getRelease() {
+	releasePromise ??= resolveRelease().then((resolved) => resolved ?? fallbackRelease);
+	return releasePromise;
 }
 
 function readJson(name) {
 	return JSON.parse(readFileSync(path.join(FIXTURES, name), 'utf8'));
 }
 
-export function load() {
+export async function load() {
 	const { sources } = readJson('sources.json');
 	const checked = new Set(readJson('inventory.json').checked);
 	const table = readJson('status-specs.json');
@@ -76,6 +81,7 @@ export function load() {
 	}));
 
 	const count = (predicate) => rows.filter(predicate).length;
+	const release = await getRelease();
 	return {
 		total: rows.length,
 		checked: count((row) => row.checked),

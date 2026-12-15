@@ -51,7 +51,9 @@
 
 <footer>
 	<nav class="footer-links" aria-label="Footer">
-		<a href="/">Home</a>
+		{#if !onHome}
+			<a href="/">Home</a>
+		{/if}
 		<a href="/download">Download</a>
 		<a href="/about">About</a>
 		<a href="/privacy">Privacy</a>

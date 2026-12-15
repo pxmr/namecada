@@ -346,7 +346,7 @@ export function privacy() {
 	<p>No account, no analytics, no tracking. Nothing about a name you check is sent
 		to us.</p>
 	<p>
-		Controller: ${esc(LEGAL.controller)} —
+		Controller: ${esc(LEGAL.controller)}. Contact:
 		<a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>. Last updated
 		${esc(LEGAL.updated)}. This notice covers this site, the app and the extension.
 	</p>

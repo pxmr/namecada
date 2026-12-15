@@ -9,17 +9,18 @@
 // and give their contact details.
 
 export const LEGAL = {
-	// The privacy notice's controller. A name or entity, plus the contact below;
-	// "the publisher of Namecada" alone is not an identity.
-	controller: 'TODO: controller identity for the privacy notice',
-	contact: 'TODO: contact email',
+	// The privacy notice's controller. "Namecada" is a provisional project name,
+	// not a legally sufficient identity; replace it with the individual's name
+	// or a legal entity as recorded in docs/TODO.md.
+	controller: 'Namecada',
+	contact: 'namecada@proton.me',
 	// OVHcloud's published legal entity, address and support number.
 	hostName: 'OVH SAS (OVHcloud)',
 	hostAddress: '2 rue Kellermann, 59100 Roubaix, France',
 	hostPhone: '+33 9 72 10 10 07 (1007 from France)',
-	hostRetention: 'TODO: access-log retention',
+	hostRetention: '30 days',
 	jurisdiction: 'France',
-	updated: '13 December 2026'
+	updated: '15 December 2026'
 };
 
 const REQUIRED = ['controller', 'contact', 'hostName', 'hostAddress', 'hostPhone', 'hostRetention'];

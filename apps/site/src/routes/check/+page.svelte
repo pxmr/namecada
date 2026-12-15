@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import PageHead from '#lib/PageHead.svelte';
 	import { CATEGORIES, CHECKED_TOTAL, SOURCES, WEB_TOTAL, scan } from '#lib/checker.js';
+	import { popularityScore } from '#lib/popularity.js';
 
 	const STATUS_LABEL = {
 		idle: 'Not checked',
@@ -23,11 +24,16 @@
 		}));
 	}
 	const STATUS_OPTIONS = [
-		['all', 'All statuses'],
+		['all', 'All'],
 		['available', 'Available'],
 		['taken', 'Taken'],
 		['unknown', 'Unknown'],
 		['invalid', 'Invalid']
+	];
+	const SORT_OPTIONS = [
+		['popularity', 'Popularity'],
+		['status', 'Available first'],
+		['name', 'Name A–Z']
 	];
 
 	let query = $derived(browser ? (page.url.searchParams.get('q') ?? '').trim() : '');
@@ -45,7 +51,7 @@
 	});
 
 	let status = $state('all');
-	let sort = $state('status');
+	let sort = $state('popularity');
 	const cache = new Map();
 
 	// Fold a display name to the letters that decide its alphabetical position:
@@ -62,12 +68,23 @@
 		);
 	}
 
+	function byPopularity(a, b) {
+		return popularityScore(b.id) - popularityScore(a.id) || byName(a, b);
+	}
+
+	function statusCount(value) {
+		return value === 'all' ? rows.length : (counts[value] ?? 0);
+	}
+
 	const visible = $derived.by(() => {
 		const list = rows.filter(
 			(row) =>
 				(category === 'all' || row.category === category) &&
 				(status === 'all' || row.status === status)
 		);
+		if (sort === 'popularity') {
+			return list.sort(byPopularity);
+		}
 		if (sort === 'name') {
 			return list.sort(byName);
 		}
@@ -210,21 +227,31 @@
 	{/if}
 
 	<div class="filters">
-		<label>
-			Status
-			<select bind:value={status}>
+		<div class="segmented-filter" role="radiogroup" aria-labelledby="status-label">
+			<span id="status-label">Status</span>
+			<div class="segmented-options">
 				{#each STATUS_OPTIONS as [value, label]}
-					<option {value}>{label}</option>
+					<label class="segmented-option">
+						<input type="radio" name="status" {value} bind:group={status} />
+						<span>
+							{label}
+							<span class="segmented-count">{statusCount(value)}</span>
+						</span>
+					</label>
 				{/each}
-			</select>
-		</label>
-		<label>
-			Sort
-			<select bind:value={sort}>
-				<option value="status">Available first</option>
-				<option value="name">Name A–Z</option>
-			</select>
-		</label>
+			</div>
+		</div>
+		<div class="segmented-filter" role="radiogroup" aria-labelledby="sort-label">
+			<span id="sort-label">Sort</span>
+			<div class="segmented-options">
+				{#each SORT_OPTIONS as [value, label]}
+					<label class="segmented-option">
+						<input type="radio" name="sort" {value} bind:group={sort} />
+						<span>{label}</span>
+					</label>
+				{/each}
+			</div>
+		</div>
 	</div>
 
 	<div class="result-body" aria-busy={running}>
