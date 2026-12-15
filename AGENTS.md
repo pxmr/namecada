@@ -72,6 +72,8 @@ Root scripts (run from the repo root):
 | `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
 | `npm run specs` | regenerate `fixtures/status-specs.json`, the table the extension executes |
 | `npm run extension:build` | build the Chrome prototype into `apps/extension/dist` |
+| `npm run deps:check` | list outdated npm packages and Cargo crates (`cargo update --dry-run`) |
+| `npm run deps:audit` | audit shipped npm deps and both Cargo lockfiles (needs `cargo-audit`) |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |
 | `npm run tauri:build` | bundle the desktop app |
 | `npm run site:dev` | site dev server with hot reload on port `5222` |
@@ -94,9 +96,10 @@ CI splits that into three jobs in `.github/workflows/ci.yml`: `verify`
 (`verify:ci`, which skips the desktop crate), `desktop` (fmt and clippy for
 `apps/desktop/src-tauri`, with the GTK/WebKitGTK headers installed) and `audit`
 (`cargo audit` over both lockfiles, `npm audit --omit=dev` for the root and the
-site). Dependabot owns the version bumps — `.github/dependabot.yml` covers both
-npm trees, both Cargo workspaces and the workflow actions — so do not hand-bump
-a dependency that a grouped PR already carries.
+site). Dependencies are maintained locally: `npm run deps:check` lists outdated
+packages across both npm trees and both Cargo workspaces, and `npm run
+deps:audit` runs the same advisory checks as CI. Bump, verify and commit by
+hand; workflow actions stay pinned to SHAs and are updated the same way.
 
 Releases are separate workflows: `android.yml` and `desktop.yml` on a `v*` tag,
 and `site.yml` on pushes to `main` plus `release: published` (the APK links are

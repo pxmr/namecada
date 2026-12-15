@@ -69,9 +69,9 @@ jobs:
       - run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
       - run: cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets -- -D warnings
 
-  # Dependabot only opens the PRs; this is what fails when an advisory lands in
-  # a lockfile, and it runs on every push so a plain `npm update` cannot walk
-  # into one either. Both Cargo workspaces carry their own lockfile.
+  # Fails when an advisory lands in a lockfile, on every push, so a plain
+  # `npm update` cannot walk into one either. Both Cargo workspaces carry their
+  # own lockfile; locally the same checks are `npm run deps:audit`.
   audit:
     runs-on: ubuntu-latest
     steps:
