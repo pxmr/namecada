@@ -72,7 +72,20 @@ export default defineConfig({
 				precompress: false,
 				strict: true
 			}),
-			prerender: { entries: ['*', '/sitemap.xml', '/robots.txt', '/llms.txt', '/404'] }
+			prerender: { entries: ['*', '/sitemap.xml', '/robots.txt', '/llms.txt', '/404'] },
+			csp: {
+				mode: 'hash',
+				directives: {
+					'default-src': ['self'],
+					'img-src': ['self', 'data:'],
+					'style-src': ['self'],
+					'script-src': ['self', 'https://stats.unrom.com'],
+					'font-src': ['self'],
+					'connect-src': ['self', 'https://stats.unrom.com', 'https:'],
+					'base-uri': ['none'],
+					'form-action': ['self']
+				}
+			}
 		}),
 		serverOnlyReload(),
 		fixtures()
