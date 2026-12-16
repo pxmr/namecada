@@ -78,7 +78,7 @@ export default defineConfig({
 				directives: {
 					'default-src': ['self'],
 					'img-src': ['self', 'data:'],
-					'style-src': ['self'],
+					'style-src': ['self', 'unsafe-inline'],
 					'script-src': ['self', 'https://stats.unrom.com'],
 					'font-src': ['self'],
 					'connect-src': ['self', 'https://stats.unrom.com', 'https:'],
