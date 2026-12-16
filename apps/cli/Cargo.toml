@@ -6,6 +6,10 @@ license.workspace = true
 default-run = "serve"
 
 [[bin]]
+name = "namecada-mcp"
+path = "src/bin/mcp.rs"
+
+[[bin]]
 name = "serve"
 path = "src/bin/serve.rs"
 
