@@ -13,7 +13,7 @@ COPY apps/site/ ./
 # The site reads ../../fixtures from its directory; from /site that is
 # /fixtures.
 COPY fixtures/ /fixtures/
-RUN npm run build
+RUN npm run build && npm run check:seo
 
 FROM nginx:1.29-alpine
 

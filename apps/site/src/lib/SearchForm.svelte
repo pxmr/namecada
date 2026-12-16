@@ -10,11 +10,18 @@
 		current = value;
 	});
 
+	export function focus() {
+		input?.focus();
+	}
+
 	function submit(event) {
 		event.preventDefault();
 		const query = current.trim();
 		const params = new URLSearchParams({ q: query });
 		if (category && category !== 'all') params.set('category', category);
+		if (typeof window !== 'undefined' && window.umami?.track) {
+			window.umami.track('check_submitted');
+		}
 		goto(`/check?${params.toString()}`);
 	}
 
@@ -33,6 +40,9 @@
 	onsubmit={submit}
 >
 	<label class="sr-only" for="search-name">Name to check</label>
+	{#if category && category !== 'all'}
+		<input type="hidden" name="category" value={category} />
+	{/if}
 	<input
 		bind:this={input}
 		bind:value={current}

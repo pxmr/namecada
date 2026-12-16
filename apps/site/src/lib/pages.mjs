@@ -1,11 +1,12 @@
-// One function per page. Each returns a full document description: the head
-// meta plus the `main` markup; the layout adds the chrome.
+// One function per existing page. Each returns a full document description:
+// head metadata, schema and the `main` markup; the layout adds the chrome.
 
 import { ICONS } from './icons.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
+import { UPDATED } from './constants.mjs';
+import { organization, website, webPage, graph } from './schema.mjs';
 
-// One row on the downloads page: platform mark, copy, and the action(s).
 function downloadItem(icon, name, detail, actions) {
 	return `<li class="download-item">
 			<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[icon]}" /></svg>
@@ -17,13 +18,12 @@ function downloadItem(icon, name, detail, actions) {
 		</li>`;
 }
 
-// A download button points at the expected asset URL even when the release
-// does not carry the file yet; missing builds stay visible but disabled.
-function downloadButton(url, label, present, secondary = false) {
+function downloadButton(url, label, present, secondary = false, event = '') {
 	const cls = `button${secondary ? ' secondary' : ''}`;
+	const data = event ? ` data-umami-event="${event}"` : '';
 	return present
-		? `<a class="${cls}" href="${url}">${label}</a>`
-		: `<a class="${cls}" href="${url}" aria-disabled="true" tabindex="-1">${label}</a>`;
+		? `<a class="${cls}" href="${url}"${data}>${label}</a>`
+		: `<span class="${cls} coming-soon" aria-disabled="true">${label} (coming soon)</span>`;
 }
 
 export function download(data) {
@@ -32,42 +32,71 @@ export function download(data) {
 	const actions = (links) =>
 		`<div class="download-actions">${links.filter(Boolean).join('')}</div>`;
 
-	const apkLinks = [downloadButton(r.universal, 'Universal APK', present.universal)];
+	const apkLinks = [
+		downloadButton(r.universal, 'Universal APK', present.universal, false, 'download-android')
+	];
 
 	return {
 		path: '/download',
-		title: 'Downloads | Namecada',
-		description: 'Download Namecada for Android, Linux, macOS, Windows and Chrome.',
+		title: 'Download Namecada for Android, Linux, macOS and Windows',
+		description:
+			'Get Namecada for Android, Linux, macOS or Windows and check one name across domains, usernames, packages and Web3 names on your device.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/download',
+				title: 'Download Namecada for Android, Linux, macOS and Windows',
+				description:
+					'Get Namecada for Android, Linux, macOS or Windows and check one name across domains, usernames, packages and Web3 names on your device.',
+				updated: UPDATED
+			})
+		),
 		main: `<main class="download">
-	<h1>Downloads</h1>
+	<h1>Download Namecada</h1>
+	<p>Get the same on-device name availability checker on your platform. No account, no tracking, no Namecada server between you and the source.</p>
 
 	<ul class="downloads-list">
-		${downloadItem('android', 'Android', '', actions(apkLinks))}
+		${downloadItem(
+			'android',
+			'Android',
+			'APK releases via GitHub; universal and arm64 builds plus checksums.',
+			actions(apkLinks)
+		)}
 		${downloadItem(
 			'linux',
 			'Linux',
-			'',
-			actions([downloadButton(r.linux, 'Download AppImage', present.linux)])
+			'AppImage for 64-bit x86.',
+			actions([
+				downloadButton(r.linux, 'Download AppImage', present.linux, false, 'download-linux')
+			])
 		)}
 		${downloadItem(
 			'apple',
 			'macOS',
-			'',
-			actions([downloadButton(r.macos, 'Download DMG', present.macos)])
+			'Universal disk image for Apple Silicon and Intel.',
+			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
 		)}
 		${downloadItem(
 			'windows',
 			'Windows',
-			'',
-			actions([downloadButton(r.windows, 'Download installer', present.windows)])
+			'Per-user installer for 64-bit Windows.',
+			actions([
+				downloadButton(r.windows, 'Download installer', present.windows, false, 'download-windows')
+			])
 		)}
 		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
-			'',
-			actions([`<span class="button" aria-disabled="true">Download extension</span>`])
+			'Status-only browser prototype; store release in preparation.',
+			actions([`<a class="button secondary" href="/extension">Extension details</a>`])
 		)}
 	</ul>
+
+	<section class="download-section download-guidance">
+		<h2>Installers still being published</h2>
+		<p>If a button says “coming soon”, the latest release does not carry that asset yet. Releases are published on the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page.</p>
+	</section>
 
 	${
 		present.sums
@@ -83,6 +112,12 @@ export function download(data) {
 	</div>`
 			: ''
 	}
+
+	<section class="download-section">
+		<h2>What it checks</h2>
+		<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
+		<p>Platform pages: <a href="/android">Android</a> · <a href="/linux">Linux</a> · <a href="/macos">macOS</a> · <a href="/windows">Windows</a> · <a href="/extension">Chrome</a>. New to Namecada? Read <a href="/guides/privacy-on-device-name-checking">how checks run on your device</a>.</p>
+	</section>
 </main>`
 	};
 }
@@ -93,19 +128,28 @@ export function android(data) {
 	const arm64 = r.present.arm64 ? r.arm64 : r.page;
 	return {
 		path: '/android',
-		title: 'Namecada for Android',
+		title: 'Namecada for Android: name availability checker',
 		description:
-			'Namecada for Android: every check on the phone, no account and no server in between.',
+			'Check domains, usernames, package names and Web3 names on Android. 520 sources checked on your phone; no account and no server in between.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/android',
+				title: 'Namecada for Android: name availability checker',
+				description:
+					'Check domains, usernames, package names and Web3 names on Android. 520 sources checked on your phone; no account and no server in between.',
+				updated: UPDATED
+			})
+		),
 		main: `<main>
 	<h1>Namecada for Android</h1>
-	<p>
-		${data.checked} sources, checked on the phone. No account, and no server between you
-		and the source.
-	</p>
+	<p>${data.checked} sources, checked on the phone. No account, and no server between you and the source.</p>
 
 	<div class="actions">
-		<a class="button" href="${universal}">Download universal APK</a>
-		<a class="button secondary" href="${arm64}">arm64 APK</a>
+		<a class="button" href="${universal}" data-umami-event="download-android">Download universal APK</a>
+		<a class="button secondary" href="${arm64}" data-umami-event="download-android">arm64 APK</a>
+		<a class="button secondary" href="/download">All downloads</a>
 	</div>
 	<p>
 		Signed APK${data.release.version ? ` (v${data.release.version})` : ''}: universal runs on
@@ -114,18 +158,14 @@ export function android(data) {
 		<a href="${data.release.page}">release page</a> lists them all.
 	</p>
 
-	<h2>Updates</h2>
-	<p>
-		The app does not update itself. Each new tag has to be installed over the current
-		build; the release notes say which ABI is which.
-	</p>
-
 	<h2>What it checks</h2>
 	<p>
-		The same ${data.checked} sources as the desktop app. ${data.total - data.checked} are
-		not checked (${data.missing} without a keyless signal, ${data.keyed} keyed);
-		<a href="/about">what a verdict means</a>.
+		The same ${data.checked} sources as the desktop app: ${data.byCategory.map((c) => c.checked + ' ' + c.label.toLowerCase()).join(', ')}. ${data.total - data.checked} listed sources are not checked (${data.missing} without a keyless signal, ${data.keyed} keyed); <a href="/about">what a verdict means</a>.
 	</p>
+	<p>Use the <a href="/domain-name-checker">domain checker</a>, <a href="/username-checker">username checker</a>, <a href="/package-name-checker">package name checker</a> and <a href="/web3-name-checker">Web3 checker</a> to explore supported sources.</p>
+
+	<h2>Updates</h2>
+	<p>The app does not update itself. Each new tag has to be installed over the current build; the release notes say which ABI is which.</p>
 
 	<h2>Requirements</h2>
 	<p>Android 7.0 (API 24) or newer. There is no iOS build yet.</p>
@@ -135,9 +175,9 @@ export function android(data) {
 
 const DESKTOP = {
 	linux: {
-		title: 'Namecada for Linux',
+		title: 'Namecada for Linux: name availability checker',
 		description:
-			'Install Namecada on Linux as an AppImage: the same on-device registry, no account.',
+			'Install Namecada on Linux as an AppImage and check one name across 520 sources on your machine. No account, no server, no tracking.',
 		file: 'the AppImage (<code>.AppImage</code>) for 64-bit x86',
 		install: 'Make it executable (<code>chmod +x namecada-*.AppImage</code>) and run it.',
 		trust:
@@ -146,9 +186,9 @@ const DESKTOP = {
 		requirements: 'A 64-bit desktop Linux; the build targets Ubuntu 22.04 and newer.'
 	},
 	macos: {
-		title: 'Namecada for macOS',
+		title: 'Namecada for macOS: name availability checker',
 		description:
-			'Install Namecada on macOS: universal app, the same on-device registry, no account.',
+			'Install Namecada on macOS as a universal app and check domains, usernames, packages and Web3 names on your Mac. No account, no tracking.',
 		file: 'the universal disk image (<code>.dmg</code>)',
 		install: 'Open the disk image and drag Namecada to Applications.',
 		trust:
@@ -158,9 +198,9 @@ const DESKTOP = {
 		requirements: 'macOS on Apple Silicon or Intel.'
 	},
 	windows: {
-		title: 'Namecada for Windows',
+		title: 'Namecada for Windows: name availability checker',
 		description:
-			'Install Namecada on Windows: per-user installer, the same on-device registry, no account.',
+			'Install Namecada on Windows with a per-user installer and check one name across 520 sources on your PC. No account, no tracking.',
 		file: 'the 64-bit installer (<code>.exe</code>)',
 		install:
 			'Run the installer. It installs for the current user and needs no administrator ' + 'rights.',
@@ -173,24 +213,40 @@ const DESKTOP = {
 
 function desktopPage(data, key) {
 	const os = DESKTOP[key];
+	const assetPresent = data.release.present?.[key] ?? false;
+	const downloadUrl = data.release[key] ?? data.release.page;
 	return {
 		path: `/${key}`,
 		title: os.title,
 		description: os.description,
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: `/${key}`,
+				title: os.title,
+				description: os.description,
+				updated: UPDATED
+			})
+		),
 		main: `<main>
 	<h1>${os.title}</h1>
-	<p>
-		The same ${data.checked}-source registry as the phone, running on your machine.
-	</p>
+	<p>The same ${data.checked}-source registry as the phone, running on your machine.</p>
 
 	<div class="actions">
-		<a class="button" href="${data.release.page}">Latest release</a>
+		${
+			assetPresent
+				? `<a class="button" href="${downloadUrl}" data-umami-event="download-${key}">Download ${key === 'windows' ? 'installer' : key === 'macos' ? 'DMG' : 'AppImage'}</a>`
+				: `<span class="button coming-soon" aria-disabled="true">Installer coming soon</span>`
+		}
+		<a class="button secondary" href="${data.release.page}">Latest release</a>
 		<a class="button secondary" href="/download">All downloads</a>
 	</div>
-	<p>
-		Installers are attached to each tagged release. If the latest one predates the desktop
-		pipeline, build from source below.
-	</p>
+	<p>${
+		assetPresent
+			? 'Installers are attached to each tagged release.'
+			: 'The desktop installers are being published in the coming days. If the latest release does not carry one yet, build from source below.'
+	}</p>
 
 	<h2>Install</h2>
 	<p>Grab ${os.file} from the latest release. ${os.install}</p>
@@ -202,23 +258,16 @@ function desktopPage(data, key) {
 	<p>${os.trust}</p>
 
 	<h2>Updates</h2>
-	<p>
-		The desktop app asks GitHub for a new release at startup; that request carries no name
-		or history. It asks before installing and restarts when it is done.
-	</p>
+	<p>The desktop app asks GitHub for a new release at startup; that request carries no name or history. It asks before installing and restarts when it is done.</p>
 
 	<h2>Verify</h2>
-	<p>
-		Each release carries <code>SHA256SUMS</code> and a build-provenance attestation.
-	</p>
+	<p>Each release carries <code>SHA256SUMS</code> and a build-provenance attestation when published.</p>
 
 	<h2>Build from source</h2>
 	<pre><code>npm install
 npm run tauri:build</code></pre>
-	<p>
-		Tauri needs the WebKitGTK development headers on Linux; the CI lists the package
-		names.
-	</p>
+	<p>Tauri needs the WebKitGTK development headers on Linux; the CI lists the package names.</p>
+	<p>Explore the <a href="/domain-name-checker">domain checker</a>, <a href="/username-checker">username checker</a>, <a href="/package-name-checker">package name checker</a> and <a href="/web3-name-checker">Web3 checker</a>.</p>
 </main>`
 	};
 }
@@ -226,11 +275,9 @@ npm run tauri:build</code></pre>
 export function linux(data) {
 	return desktopPage(data, 'linux');
 }
-
 export function macos(data) {
 	return desktopPage(data, 'macos');
 }
-
 export function windows(data) {
 	return desktopPage(data, 'windows');
 }
@@ -238,99 +285,101 @@ export function windows(data) {
 export function extension(data) {
 	return {
 		path: '/extension',
-		title: 'Namecada for Chrome',
-		description: 'A browser prototype that checks the status-only sources without a server.',
+		title: 'Namecada for Chrome: name checker extension',
+		description:
+			'The Namecada Chrome extension checks status-only sources in the browser. See its status and use the web checker or app while the store release is prepared.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/extension',
+				title: 'Namecada for Chrome: name checker extension',
+				description:
+					'The Namecada Chrome extension checks status-only sources in the browser. See its status and use the web checker or app while the store release is prepared.',
+				updated: UPDATED
+			})
+		),
 		main: `<main>
 	<h1>Namecada for Chrome</h1>
-	<p>
-		A prototype that checks the ${data.status} status-only sources from the browser, with
-		no server. It is not published yet.
-	</p>
-	<p>
-		Chrome first: build it with <code>npm run extension:build</code> and load
-		<code>apps/extensiondist</code> unpacked from <code>chrome://extensions</code>.
-	</p>
+	<p class="note">The Chrome extension is being prepared for release in the coming days. Until it is in the store, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
+	<p>A prototype that checks the ${data.status} status-only sources from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
 
 	<h2>What it covers</h2>
-	<p>
-		${data.status} of the ${data.checked} checked sources. The custom providers (including
-		the RDAP domains) and the DNS sources need the app; this only reads the status-only
-		table.
-	</p>
+	<p>${data.status} of the ${data.checked} checked sources. The custom providers (including RDAP domains) and the DNS sources need the app; the extension reads the generated status-only table.</p>
+	<p>Browse the <a href="/sources">source catalogue</a> to see which sources the browser checker can read today (${data.web} of ${data.checked}) and which need the app.</p>
 
 	<h2>Permissions</h2>
-	<p>
-		The prototype asks for access to all sites because status requests redirect across
-		hosts; a shipping build would scope that permission and justify it in the listing. It
-		sends no cookies and no referrer, and nothing to Namecada.
-	</p>
+	<p>The prototype asks for access to all sites because status requests redirect across hosts; a shipping build would scope that permission and justify it in the listing.</p>
 
 	<h2>Why it exists</h2>
-	<p>
-		The web checker runs the readable subset; host permissions lift the CORS limit for
-		every status source.
-	</p>
+	<p>The web checker runs the readable subset; host permissions lift the CORS limit for every status source. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>
+
+	<p>Build the prototype from the repository with <code>npm run extension:build</code> and load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.</p>
 </main>`
 	};
 }
 
 export function about(data) {
+	const count = (id) => data.byCategory.find((c) => c.id === id);
 	return {
 		path: '/about',
-		title: 'About | Namecada',
+		title: 'About Namecada, verdicts and source coverage',
 		description:
-			'What Namecada checks, what a verdict means, and why some sources are not checked.',
+			'How Namecada checks 520 sources, what available, taken, unknown and invalid mean, and what the service does not check.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/about',
+				title: 'About Namecada, verdicts and source coverage',
+				description:
+					'How Namecada checks 520 sources, what available, taken, unknown and invalid mean, and what the service does not check.',
+				type: 'AboutPage',
+				updated: UPDATED
+			})
+		),
 		main: `<main class="prose">
-	<h1>About</h1>
-	<p>
-		Namecada checks one name against the domains, usernames and package registries that
-		carry it, in one pass. The app does it on your device: no account, no server, no
-		tracking.
-	</p>
+	<h1>About Namecada</h1>
+	<p>Namecada checks one name against the domains, usernames, package registries and Web3 naming systems that carry it, in one pass. The app does it on your device: no account, no server, no tracking. The browser checker does the same for the sources a page can reach.</p>
+
+	<h2>Coverage at a glance</h2>
+	<ul class="points">
+		<li><strong>${data.total} listed namespaces.</strong> Metadata rows across domains, usernames/handles, package registries and Web3 systems.</li>
+		<li><strong>${data.checked} checked providers.</strong> ${data.status} status-only specs plus ${data.rdapCount} RDAP TLD endpoints and custom/DNS providers.</li>
+		<li><strong>${count('domains').checked} domain TLDs</strong> (${data.tlds.map((tld) => `.${esc(tld)}`).join(', ')}), <strong>${count('packages').checked} package sources</strong>, <strong>${count('handles').checked} username/handle sources</strong> and <strong>${count('web3').checked} Web3 sources</strong> are checked.</li>
+		<li><strong>${data.web} sources checkable in the browser.</strong> The CORS audit found ${data.corsCounts.readable ?? 0} browser-readable providers; the app covers all ${data.checked}.</li>
+		<li><strong>${data.total - data.checked} not checked:</strong> ${data.missing} have no keyless signal, ${data.keyed} need a key. They remain listed.</li>
+	</ul>
 
 	<h2>What a verdict means</h2>
 	<ul class="points">
-		<li>
-			<strong>Available.</strong> The source answered that the name is free.
-		</li>
-		<li>
-			<strong>Taken.</strong> The source answered that the name exists. For a handle that
-			means the name is in use; it does not say the account is active.
-		</li>
-		<li>
-			<strong>Unknown.</strong> The source answered something that cannot be read as either.
-			It is never cached, so a transient failure heals on the next pass.
-		</li>
-		<li>
-			<strong>Invalid.</strong> The name cannot exist on that source (too short, wrong
-			characters, wrong shape). The input is taken as-is; no other name is checked instead.
-		</li>
+		<li><strong>Available.</strong> The source answered that the name is free (no record / free signal). It is a lead, not a reservation.</li>
+		<li><strong>Taken.</strong> The source answered that the name exists or cannot be claimed. For a handle/package it does not prove the account is active; for domains it is registry state.</li>
+		<li><strong>Unknown.</strong> The source answered something that cannot be read as either, or was blocked/unreachable. It is never cached, so a transient failure heals on the next pass.</li>
+		<li><strong>Invalid.</strong> The name cannot exist on that source (too short, wrong characters, wrong shape). The input is taken as-is; no other spelling is checked.</li>
 	</ul>
 
 	<h2>Domains are registry state</h2>
-	<p>
-		A domain row reports what the registry says, not whether you can register the name. A
-		taken domain may be for sale; a free one may be premium. Re-check at the registrar before
-		committing to anything.
-	</p>
+	<p>A domain row reports what the registry says, not whether you can register the name. A taken domain may be for sale; a free one may be premium or reserved. Re-check at the registrar before committing to anything. See <a href="/guides/domain-availability-vs-registrability">domain availability vs registrability</a>.</p>
+
+	<h2>What Namecada does not check</h2>
+	<p>Namecada is not a trademark, company-registry or legal-clearance service. Company and trademark registries (for example Companies House, OpenCorporates or USPTO) are not part of the checked set. If legal rights matter to your launch, search the relevant registers and get qualified advice separately.</p>
 
 	<h2>Not checked, or not available here</h2>
-	<p>
-		${data.total - data.checked} sources are not checked: ${data.missing} have no keyless
-		signal, ${data.keyed} need a key. They stay named instead of being hidden. A surface can
-		also be unable to reach a source the app can, which is why the results page and the
-		<a href="/extension">extension</a> say what they cover.
-	</p>
+	<p>${data.total - data.checked} sources are not checked: ${data.missing} have no keyless signal, ${data.keyed} need a key. They are still named in the catalogue. A surface can also be unable to reach a source the app can, which is why the results page and the <a href="/extension">extension</a> say what they cover.</p>
+
+	<h2>How we keep the data honest</h2>
+	<p>Source coverage counts come from the frozen fixtures in the repository and the CORS audit; see the <a href="/research/source-coverage-2026">source coverage report 2026</a>, the <a href="/sources">source catalogue</a> and the <a href="/changelog">changelog</a> for dates and method. Corrections: email <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>
+	<p>Source rules and platform behaviour change. Individual source pages show the request/verdict rule and the last review date; unknown/ambiguous answers are reported as unknown, never guessed.</p>
 
 	<h2>Two machines can disagree</h2>
-	<p>
-		A verdict comes from the network the request left from. A different IP, user agent or TLS
-		fingerprint can pass or fail a bot wall differently, which is why the app records the
-		moment and never presents a cached verdict as a promise.
-	</p>
+	<p>A verdict comes from the network the request left from. A different IP, user agent or TLS fingerprint can pass or fail a bot wall differently, which is why the app records the moment and never presents a cached verdict as a promise.</p>
 
-	<h2>License</h2>
-	<p>MIT or Apache-2.0, at your option.</p>
+	<h2>Privacy</h2>
+	<p>Checks leave your device directly for the source. The site uses self-hosted Umami analytics with no cookies/persistent IDs and no checked names; see the <a href="/privacy">privacy notice</a>.</p>
+
+	<h2>License and source</h2>
+	<p>MIT or Apache-2.0, at your option. Source code: <a href="https://github.com/pxmr/namecada">github.com/pxmr/namecada</a>.</p>
 </main>`
 	};
 }
@@ -338,13 +387,23 @@ export function about(data) {
 export function privacy() {
 	return {
 		path: '/privacy',
-		title: 'Privacy | Namecada',
+		title: 'Privacy and data handling | Namecada',
 		description:
-			'No account, no analytics, no tracking. Checks leave your device directly for the source.',
+			'No account and no stored checked names. Checks leave your device directly; site analytics are cookieless and aggregate.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/privacy',
+				title: 'Privacy and data handling | Namecada',
+				description:
+					'No account and no stored checked names. Checks leave your device directly; site analytics are cookieless and aggregate.',
+				updated: UPDATED
+			})
+		),
 		main: `<main class="prose">
 	<h1>Privacy</h1>
-	<p>No account, no analytics, no tracking. Nothing about a name you check is sent
-		to us.</p>
+	<p>No account, and no tracking of who you are or which names you check. Checks leave your device directly for the source; nothing about a name you check is sent to us.</p>
 	<p>
 		Controller: ${esc(LEGAL.controller)}. Contact:
 		<a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>. Last updated
@@ -369,26 +428,27 @@ export function privacy() {
 		you grant it. It sends nothing to Namecada and stores no history.
 	</p>
 
-	<h2>This site</h2>
+	<h2>This site and cookieless analytics</h2>
 	<p>
-		This site is static and sets no cookies, analytics, advertising, third-party fonts or
-		scripts. The fonts are served from this host. Until you run a check, the page makes no
-		third-party request.
+		This site is static, uses self-hosted fonts and has no advertising, social widgets or third-party trackers. We use a self-hosted Umami analytics instance on our own infrastructure to count pageviews and aggregate actions (for example button clicks) so we can see which pages are useful.
+	</p>
+	<p>
+		Umami is configured without cookies and without persistent visitor identifiers; it does not create a profile of you or follow you across sites. The tracker reads a local “disabled” flag only if you set one to opt out, and <code>data-do-not-track</code> is honoured. Query strings and the names you check are excluded from analytics, and we do not send checked names to the analytics backend.
 	</p>
 	<p>
 		A web check sends the name directly from your browser to the sources, with no cookies and
-		no referrer. There is no Namecada server in between.
+		no referrer. There is no Namecada server in between. Because analytics loads on page view, the page contacts our analytics host; it does not receive your checked name.
 	</p>
 	<p>
 		The host, ${esc(LEGAL.hostName)}, keeps standard access logs (IP address, user agent,
-		requested path and time) for security and abuse prevention. The legal basis is our
-		legitimate interest in keeping the service available. Logs are kept for
+		requested path and time, with query strings stripped) for security and abuse prevention.
+		The legal basis is our legitimate interest in keeping the service available. Logs are kept for
 		${esc(LEGAL.hostRetention)} and are not used to profile visitors or names.
 	</p>
 
 	<h2>Downloads</h2>
 	<p>
-		Releases are served by GitHub, so downloading one follows GitHub's own privacy policy.
+		Releases are served by GitHub, so downloading one follows GitHub’s own privacy policy.
 		The download URLs are resolved when this site is built; the page itself makes no request
 		to GitHub until you click a link.
 	</p>
@@ -402,7 +462,7 @@ export function privacy() {
 		CNIL.
 	</p>
 	<p>
-		There are no cookies to consent to, so this site shows no banner. See the
+		There are no analytics cookies or advertising cookies to consent to, so this site shows no consent banner. See the
 		<a href="/legal">legal notice</a> for the publisher and host.
 	</p>
 </main>`
@@ -412,15 +472,27 @@ export function privacy() {
 export function legal() {
 	return {
 		path: '/legal',
-		title: 'Legal notice | Namecada',
-		description: 'Who publishes Namecada, who hosts it, and under which license.',
+		title: 'Legal notice and publisher | Namecada',
+		description:
+			'Who publishes Namecada, where it is hosted, its license and how personal data is handled.',
+		schema: graph(
+			organization(),
+			website(),
+			webPage({
+				path: '/legal',
+				title: 'Legal notice and publisher | Namecada',
+				description:
+					'Who publishes Namecada, where it is hosted, its license and how personal data is handled.',
+				updated: UPDATED
+			})
+		),
 		main: `<main class="prose">
 	<h1>Legal notice</h1>
 
 	<h2>Publisher</h2>
 	<p>
-		Namecada is published by an individual developer. In accordance with Article 1-1 II
-		of the LCEN, the publisher's identity and address are not published: they have been
+		Namecada is published by an individual developer under the provisional name "Namecada". In accordance with Article 1-1 II
+		of the LCEN, the publisher’s identity and address are not published: they have been
 		communicated to the hosting provider and are available to the judicial authority.
 	</p>
 	<p>
@@ -436,9 +508,11 @@ export function legal() {
 
 	<h2>Personal data and cookies</h2>
 	<p>
-		No account, no cookies, no analytics. The <a href="/privacy">privacy notice</a>
-		describes the host's access logs and your rights.
+		No account, no cookies, no advertising trackers. This site uses cookieless, aggregate self-hosted analytics and the host keeps standard access logs with query strings stripped. The <a href="/privacy">privacy notice</a> describes the data, logs and your rights.
 	</p>
+
+	<h2>License</h2>
+	<p>Namecada source code is available under MIT OR Apache-2.0, at your option. See the <a href="https://github.com/pxmr/namecada">repository</a>.</p>
 </main>`
 	};
 }
@@ -446,6 +520,7 @@ export function legal() {
 export function notFound() {
 	return {
 		path: '/404',
+		noindex: true,
 		title: 'Not found | Namecada',
 		description: 'That page does not exist.',
 		main: `<main>
@@ -453,7 +528,7 @@ export function notFound() {
 	<p>That page does not exist.</p>
 	<div class="actions">
 		<a class="button" href="/">Home</a>
-		<a class="button secondary" href="/android">Android</a>
+		<a class="button secondary" href="/sources">Sources</a>
 	</div>
 </main>`
 	};

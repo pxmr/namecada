@@ -43,6 +43,11 @@
 	let running = $state(false);
 	let complete = $state(false);
 	let category = $state('all');
+	const promptScope = $derived(
+		category === 'all'
+			? 'all categories'
+			: (CATEGORIES.find((item) => item.id === category)?.label.toLowerCase() ?? 'all categories')
+	);
 	$effect(() => {
 		if (!browser) return;
 		const fromUrl = page.url.searchParams.get('category');
@@ -151,9 +156,7 @@
 			.catch(() => {
 				if (controller.signal.aborted) return;
 				rows = rows.map((row) =>
-					row.status === 'checking'
-						? { ...row, status: 'unknown', detail: 'request failed' }
-						: row
+					row.status === 'checking' ? { ...row, status: 'unknown', detail: 'request failed' } : row
 				);
 				running = false;
 				complete = true;
@@ -195,7 +198,7 @@
 
 	{#if !query}
 		<h1>Check a name</h1>
-		<p class="empty">Enter a name above to check it.</p>
+		<p class="empty">Enter a name above to check {promptScope}.</p>
 	{:else}
 		<header class="result-head">
 			<h1>Results for {query}</h1>
@@ -223,58 +226,59 @@
 				<progress max={WEB_TOTAL} value={done} aria-label="Check progress"></progress>
 			{/if}
 		</header>
-
 	{/if}
 
-	<div class="filters">
-		<div class="segmented-filter" role="radiogroup" aria-labelledby="status-label">
-			<span id="status-label">Status</span>
-			<div class="segmented-options">
-				{#each STATUS_OPTIONS as [value, label]}
-					<label class="segmented-option">
-						<input type="radio" name="status" {value} bind:group={status} />
-						<span>
-							{label}
-							<span class="segmented-count">{statusCount(value)}</span>
-						</span>
-					</label>
-				{/each}
+	{#if query}
+		<div class="filters">
+			<div class="segmented-filter" role="radiogroup" aria-labelledby="status-label">
+				<span id="status-label">Status</span>
+				<div class="segmented-options">
+					{#each STATUS_OPTIONS as [value, label]}
+						<label class="segmented-option">
+							<input type="radio" name="status" {value} bind:group={status} />
+							<span>
+								{label}
+								<span class="segmented-count">{statusCount(value)}</span>
+							</span>
+						</label>
+					{/each}
+				</div>
+			</div>
+			<div class="segmented-filter" role="radiogroup" aria-labelledby="sort-label">
+				<span id="sort-label">Sort</span>
+				<div class="segmented-options">
+					{#each SORT_OPTIONS as [value, label]}
+						<label class="segmented-option">
+							<input type="radio" name="sort" {value} bind:group={sort} />
+							<span>{label}</span>
+						</label>
+					{/each}
+				</div>
 			</div>
 		</div>
-		<div class="segmented-filter" role="radiogroup" aria-labelledby="sort-label">
-			<span id="sort-label">Sort</span>
-			<div class="segmented-options">
-				{#each SORT_OPTIONS as [value, label]}
-					<label class="segmented-option">
-						<input type="radio" name="sort" {value} bind:group={sort} />
-						<span>{label}</span>
-					</label>
-				{/each}
-			</div>
-		</div>
-	</div>
 
-	<div class="result-body" aria-busy={running}>
-		{#if visible.length > 0}
-			<ul class="result-list" aria-label="Sources">
-				{#each visible as row (row.id)}
-					<li class="result status-{row.status}">
-						{#if row.url}
-							<a class="result-name" href={row.url} target="_blank" rel="noreferrer noopener">
-								{row.platformName}
-							</a>
-						{:else}
-							<span class="result-name">{row.platformName}</span>
-						{/if}
-						<span class="result-status">{STATUS_LABEL[row.status]}</span>
-						<span class="result-detail">{detail(row)}</span>
-					</li>
-				{/each}
-			</ul>
-		{:else if running}
-			<p class="empty">Checking sources…</p>
-		{:else}
-			<p class="empty">No sources match this filter.</p>
-		{/if}
-	</div>
+		<div class="result-body" aria-busy={running}>
+			{#if visible.length > 0}
+				<ul class="result-list" aria-label="Sources">
+					{#each visible as row (row.id)}
+						<li class="result status-{row.status}">
+							{#if row.url}
+								<a class="result-name" href={row.url} target="_blank" rel="noreferrer noopener">
+									{row.platformName}
+								</a>
+							{:else}
+								<span class="result-name">{row.platformName}</span>
+							{/if}
+							<span class="result-status">{STATUS_LABEL[row.status]}</span>
+							<span class="result-detail">{detail(row)}</span>
+						</li>
+					{/each}
+				</ul>
+			{:else if running}
+				<p class="empty">Checking sources…</p>
+			{:else}
+				<p class="empty">No sources match this filter.</p>
+			{/if}
+		</div>
+	{/if}
 </main>

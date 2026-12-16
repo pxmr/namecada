@@ -9,6 +9,7 @@ import cors from '../../../../fixtures/cors.json';
 import inventory from '../../../../fixtures/inventory.json';
 import manifest from '../../../../fixtures/sources.json';
 import table from '../../../../fixtures/status-specs.json';
+import { categoryOf } from './categories.mjs';
 
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 10_000;
@@ -18,56 +19,11 @@ const CHARS = {
 	handle: /^[a-z0-9._-]+$/i
 };
 
-// The small package group keeps the results page useful without inventing a
-// taxonomy for every provider: domains, package names, everything else.
-const PACKAGES = new Set([
-	'npm',
-	'pypi',
-	'crates',
-	'nuget',
-	'hex',
-	'hex-user',
-	'pub',
-	'homebrew',
-	'cpan',
-	'firefox',
-	'jsr',
-	'openvsx',
-	'racket-packages',
-	'visual-studio-marketplace',
-	'pypi-orgs',
-	'homebrew-cask',
-	'jenkins-plugins',
-	'modrinth',
-	'quay-org',
-	'scoop',
-	'zenodo-communities',
-	'alire',
-	'macports'
-]);
-
-// Blockchain naming systems are their own category so the TLD list stays pure
-// and these don't masquerade as social handles.
-const WEB3 = new Set([
-	'ens',
-	'sns',
-	'hns',
-	'namecoin',
-	'lens',
-	'farcaster',
-	'algorand-nfd',
-	'ton-dns'
-]);
-
 const checked = inventory.checked.length;
 const readable = new Set(cors.filter((row) => row.verdict === 'readable').map((row) => row.id));
 const byId = new Map(manifest.sources.map((source) => [source.id, source]));
 
-function category(source) {
-	if (WEB3.has(source.id)) return 'web3';
-	if (source.platform === 'domains') return 'domains';
-	return PACKAGES.has(source.id) ? 'packages' : 'handles';
-}
+const category = categoryOf;
 
 const checks = [];
 const seen = new Set();

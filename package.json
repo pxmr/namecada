@@ -59,7 +59,8 @@
 		"verify:ci": "npm run check && npm test && npm run lint && npm run extension:build && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
 		"deps:check": "npm outdated || true; npm --prefix apps/site outdated || true; cargo update --workspace --dry-run; cargo update --manifest-path apps/desktop/src-tauri/Cargo.toml --dry-run",
 		"deps:audit": "npm audit --omit=dev && npm --prefix apps/site audit --omit=dev && cargo audit && cargo audit --file apps/desktop/src-tauri/Cargo.lock",
-		"prepare": "husky"
+		"prepare": "husky",
+		"site:check": "npm --prefix apps/site run check:seo"
 	},
 	"lint-staged": {
 		"apps/web/**/*.{js,cjs,mjs,ts,svelte}": [

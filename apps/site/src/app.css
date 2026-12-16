@@ -214,10 +214,6 @@ main.home {
 	align-items: center;
 }
 
-.home-tagline {
-	margin: 1rem auto 0;
-}
-
 .home-search {
 	width: 100%;
 	max-width: 36rem;
@@ -245,15 +241,22 @@ main.home {
 	align-items: center;
 	gap: 0.4rem;
 	padding: 0.45rem 0.9rem;
+	border: 1px solid transparent;
 	border-radius: 999px;
 	background: var(--card);
 	color: var(--muted);
 	font-size: 0.875rem;
 	text-decoration: none;
-	outline: none;
+}
+
+.home-filters a:hover {
+	border-color: var(--line);
+	color: var(--fg);
 }
 
 .home-filters a:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
 	color: var(--fg);
 }
 
@@ -265,10 +268,6 @@ main.home {
 	stroke-width: 2;
 	stroke-linecap: round;
 	stroke-linejoin: round;
-}
-
-.home-filters a:hover {
-	color: var(--fg);
 }
 
 .actions {
@@ -874,4 +873,336 @@ footer a:hover {
 	.button {
 		transition: none;
 	}
+}
+
+/* --- Content pages, hubs, source pages, guides, research --- */
+.content-page {
+	max-width: var(--page-wide);
+	padding-top: 2rem;
+}
+
+.content-page-wide {
+	max-width: 68rem;
+}
+
+.breadcrumbs {
+	margin: 0 0 1.5rem;
+	font-size: 0.875rem;
+	color: var(--muted);
+}
+
+.breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+	content: '/';
+	margin-left: 0.35rem;
+	color: var(--line);
+}
+
+.breadcrumbs a {
+	color: var(--muted);
+}
+
+.breadcrumbs a:hover {
+	color: var(--fg);
+}
+
+.page-intro .lead,
+.lead {
+	max-width: 46rem;
+	margin: 1rem 0 0;
+	font-size: 1.125rem;
+	color: var(--fg);
+}
+
+.inline-check {
+	max-width: 46rem;
+	margin: 1.5rem 0 2rem;
+}
+
+.inline-check .search-form {
+	margin-top: 0;
+}
+
+.content-section {
+	margin-top: 2.5rem;
+}
+
+.content-section:first-of-type {
+	margin-top: 1.5rem;
+}
+
+.content-section h2 {
+	margin-top: 0;
+}
+
+.content-section p,
+.content-section li {
+	max-width: var(--measure);
+}
+
+.content-section .lead {
+	max-width: 46rem;
+}
+
+.note {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.65rem;
+	background: var(--card);
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.muted {
+	color: var(--muted);
+	font-weight: 400;
+}
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+	gap: 0.75rem;
+	margin: 1.25rem 0 1.25rem;
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--card);
+}
+
+.card > a {
+	display: block;
+	padding: 0.9rem 1rem;
+	height: 100%;
+}
+
+.card strong {
+	display: block;
+	font-size: 0.95rem;
+}
+
+.card span {
+	display: block;
+	margin-top: 0.3rem;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	max-width: none;
+}
+
+.card:hover {
+	border-color: color-mix(in oklch, var(--primary) 45%, var(--line));
+}
+
+.link-list,
+.list,
+.steps {
+	margin: 1rem 0 0;
+	padding-left: 1.2rem;
+}
+
+.steps {
+	padding-left: 1.4rem;
+}
+
+.link-list {
+	padding: 0;
+	list-style: none;
+}
+
+.link-list li {
+	margin-top: 0.4rem;
+	max-width: 46rem;
+}
+
+.link-list a {
+	font-weight: 600;
+}
+
+.verdict-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 0.75rem;
+	margin: 1.25rem 0;
+	padding: 0;
+	list-style: none;
+}
+
+.verdict-grid li {
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+	background: var(--card);
+}
+
+.verdict-grid strong,
+.verdict-grid span {
+	display: block;
+}
+
+.verdict-grid span {
+	margin-top: 0.2rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+	max-width: none;
+}
+
+.table-scroll {
+	overflow-x: auto;
+	margin: 1.25rem 0;
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--card);
+	font-size: 0.875rem;
+}
+
+.data-table th,
+.data-table td {
+	padding: 0.65rem 0.8rem;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.data-table th {
+	color: var(--muted);
+	font-weight: 600;
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.data-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.table-scroll .data-table {
+	margin: 0;
+	border-radius: 0;
+}
+
+.source-id {
+	display: block;
+	margin-top: 0.15rem;
+	color: var(--muted);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.72rem;
+}
+
+.fact-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	gap: 0.65rem;
+	margin: 1.25rem 0;
+}
+
+.fact {
+	padding: 0.7rem 0.8rem;
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+	background: var(--card);
+}
+
+.fact-label {
+	display: block;
+	color: var(--muted);
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.fact-value {
+	display: block;
+	margin-top: 0.2rem;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+details.qa {
+	margin-top: 0.6rem;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid var(--line);
+	border-radius: 0.65rem;
+	background: var(--card);
+}
+
+details.qa summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+details.qa p {
+	margin: 0.5rem 0 0;
+	color: var(--muted);
+}
+
+.coming-soon {
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+/* --- Homepage description (semantic h1) --- */
+.home-tagline {
+	max-width: 34rem;
+	margin: 1rem auto 0;
+	font-size: 1.05rem;
+	line-height: 1.5;
+	font-weight: 400;
+	letter-spacing: normal;
+}
+
+/* --- Footer groups --- */
+footer {
+	height: auto;
+	padding: 2rem 1.25rem 1.5rem;
+	font-size: 0.8125rem;
+}
+
+footer.home-footer {
+	padding: 1rem 1.25rem;
+	border-top-color: color-mix(in oklch, var(--line) 65%, transparent);
+}
+
+.footer-inner {
+	width: 100%;
+	max-width: var(--page-wide);
+	margin: 0 auto;
+}
+
+.footer-groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 1.25rem 2rem;
+}
+
+.footer-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.footer-title {
+	color: var(--fg);
+	font-weight: 600;
+	margin-bottom: 0.15rem;
+}
+
+footer a {
+	color: var(--muted);
 }

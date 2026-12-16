@@ -14,6 +14,11 @@ services:
   namecada:
     image: ghcr.io/pxmr/namecada-site:latest
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
     networks:
       - edge
     healthcheck:
