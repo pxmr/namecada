@@ -1,7 +1,7 @@
 import { load } from './data.mjs';
 import { sourcePagesByCategory } from './source-pages-index.mjs';
 import { esc } from './layout.mjs';
-import { UPDATED } from './constants.mjs';
+import { UPDATED, CONTENT_UPDATED } from './constants.mjs';
 import { organization, website, breadcrumbs, collectionPage, webPage, graph } from './schema.mjs';
 
 const HUBS = {
@@ -13,6 +13,11 @@ const HUBS = {
 			'Check a domain across 21 TLDs using live registry RDAP responses, alongside usernames, package names and Web3 names in one pass.',
 		lead: 'A domain availability checker asks the registry whether a name has a record. Namecada checks 21 TLDs through RDAP and reports available, taken, unknown and invalid honestly, without pretending a registry answer is a price quote.',
 		body: (data) => `
+		<section class="content-section quick-answer">
+			<h2>Quick answer</h2>
+			<p>To check if a domain is available, query the registry for the exact TLD through RDAP and then confirm the price and status at a registrar. No record does not guarantee standard registration: a free domain can still be premium or reserved, and a taken one may be for sale.</p>
+			<p>Namecada checks ${data.tlds.length} TLDs through RDAP and reports available, taken, unknown and invalid honestly. Checking a brand or project name? It can also check <a href="/username-checker">usernames</a>, <a href="/package-name-checker">package names</a> and <a href="/web3-name-checker">Web3 names</a> in the same pass.</p>
+		</section>
 		<section class="content-section">
 			<h2>What this checker covers</h2>
 			<p>Namecada checks <strong>${data.tlds.length} TLDs</strong> through each registry’s RDAP service: ${data.tlds.map((tld) => `.${esc(tld)}`).join(', ')}. These are the live registry endpoints the app uses; a browser check works for the TLDs whose registries send CORS headers.</p>
@@ -64,6 +69,11 @@ const HUBS = {
 			'Check one username across social networks, developer platforms and creator sites, with clear available, taken, unknown and invalid verdicts.',
 		lead: 'A username availability checker tests one handle across the places you might claim it. Namecada checks hundreds of username and profile sources in one pass and tells you the difference between available, taken, unknown and invalid.',
 		body: (data) => `
+		<section class="content-section quick-answer">
+			<h2>Quick answer</h2>
+			<p>To check if a username is available, screen one handle across the platforms that matter and confirm the important ones inside each platform’s own signup. A missing profile or 404 is not proof the handle is free: platforms can reserve names, hide private or suspended accounts, or block automated checks.</p>
+			<p>Namecada checks ${data.byCategory.find((c) => c.id === 'handles').checked} username and handle sources and reports available, taken, unknown and invalid honestly; <strong>unknown</strong> is never treated as free. Checking a brand or project name? It can also check <a href="/domain-name-checker">domains</a>, <a href="/package-name-checker">package names</a> and <a href="/web3-name-checker">Web3 names</a> in the same pass.</p>
+		</section>
 		<section class="content-section">
 			<h2>What this checker covers</h2>
 			<p>Namecada lists ${data.byCategory.find((c) => c.id === 'handles').total} username and handle sources, with ${data.byCategory.find((c) => c.id === 'handles').checked} checked providers. That includes social networks, creator platforms, developer sites and gaming names. The browser checker only covers sources whose endpoints allow CORS; the app covers all checked sources.</p>
@@ -118,6 +128,11 @@ const HUBS = {
 			'Check package names on npm, PyPI, crates.io, NuGet, RubyGems, Hex, pub.dev, Homebrew, JSR and more in one pass.',
 		lead: 'Package name availability matters before you publish a library, CLI or service. Namecada checks package registries alongside domains and handles, so you can spot collisions before writing the release post.',
 		body: (data) => `
+		<section class="content-section quick-answer">
+			<h2>Quick answer</h2>
+			<p>To check if a package name is available, look it up in each registry that matters (npm, PyPI, crates.io, NuGet, RubyGems and others) before publishing. A missing record is a lead, not a reservation: ownership, publish policies, scopes and registry naming rules still apply.</p>
+			<p>Namecada checks ${data.byCategory.find((c) => c.id === 'packages').checked} package sources and reports available, taken, unknown and invalid honestly. For ecosystem traps, read <a href="/guides/package-name-availability-for-developers">package name availability for developers</a>; to check a whole brand, it also covers <a href="/domain-name-checker">domains</a>, <a href="/username-checker">usernames</a> and <a href="/web3-name-checker">Web3 names</a>.</p>
+		</section>
 		<section class="content-section">
 			<h2>Registries covered</h2>
 			<p>Namecada lists ${data.byCategory.find((c) => c.id === 'packages').total} package sources, with ${data.byCategory.find((c) => c.id === 'packages').checked} checked providers across language ecosystems and package managers. Each registry has its own naming rules, normalisation and namespaces.</p>
@@ -171,6 +186,11 @@ const HUBS = {
 			'Check names on ENS, Solana Name Service, Handshake, Namecoin, Lens, Farcaster and other Web3 naming systems.',
 		lead: 'Web3 naming systems are separate registries with their own resolution rules, fees and wallets. Namecada checks several of them in the same pass as domains, usernames and packages, with clear caveats about paid registration.',
 		body: (data) => `
+		<section class="content-section quick-answer">
+			<h2>Quick answer</h2>
+			<p>To check if a Web3 name is available, query the naming system’s own resolver or registry for the exact name and confirm in its official app or wallet. An available result is not a reservation or price quote: many names require a paid on-chain transaction, auction bid or rent.</p>
+			<p>Namecada checks ${data.byCategory.find((c) => c.id === 'web3').checked} Web3 naming sources and reports available, taken, unknown and invalid honestly. It can also check <a href="/domain-name-checker">domains</a>, <a href="/username-checker">usernames</a> and <a href="/package-name-checker">package names</a> in the same pass.</p>
+		</section>
 		<section class="content-section">
 			<h2>Naming systems covered</h2>
 			<p>Namecada lists ${data.byCategory.find((c) => c.id === 'web3').total} Web3 naming sources, with ${data.byCategory.find((c) => c.id === 'web3').checked} checked providers. Each system resolves on a different network and many require a paid transaction or auction.</p>
@@ -263,17 +283,17 @@ export async function hubPage(id) {
 				title: def.title,
 				description: def.description,
 				items,
-				updated: UPDATED,
+				updated: CONTENT_UPDATED,
 				breadcrumb: true
 			}),
 			webPage({
 				path: def.path,
 				title: def.title,
 				description: def.description,
-				updated: UPDATED
+				updated: CONTENT_UPDATED
 			})
 		),
-		updated: UPDATED,
+		updated: CONTENT_UPDATED,
 		categoryCount: cat
 	};
 }

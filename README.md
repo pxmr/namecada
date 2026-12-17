@@ -1,6 +1,6 @@
 # Namecada
 
-**Check whether a name is available as a domain, username, package name or Web3 name — in one pass, with checks that run on your device.**
+**Namecada is an open-source name availability checker that checks domains, usernames, package registries and Web3 names in one pass, with no account required.** Checks run on your device: the app, CLI and local-first MCP server use one Rust core that talks directly to each source, with no Namecada server in between.
 
 [Website](https://namecada.com/) · [Source catalogue](https://namecada.com/sources) · [Guides](https://namecada.com/guides) · [MCP server](https://namecada.com/mcp) · [Privacy](https://namecada.com/privacy)
 
@@ -17,11 +17,11 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 
 ## Surfaces
 
-- `namecada.com` — static SvelteKit site: landing/search, four category hubs (domains, usernames, packages, Web3), the source catalogue with curated source pages, comparisons, guides, fixture-derived research, press/legal pages and the local-first MCP docs. Prerendered to static files; the web checker runs the CORS-readable subset (99 of 520).
-- Android — signed APK releases on the [releases page](https://github.com/pxmr/namecada/releases) (v0.9.1, 9 Dec 2026); no iOS build.
-- Desktop — Tauri shell in `apps/desktop`; installers are published through the desktop workflow as builds ship. See [`docs/distribution.md`](docs/distribution.md).
-- Chrome extension prototype — generated status-only checker in `apps/extension`; store release is being prepared. See [`docs/extension.md`](docs/extension.md).
-- Local-first MCP server — `namecada-mcp` (stdio JSON-RPC) exposes `check_name`, `list_sources`, `get_source` to assistants and coding agents; docs at `/mcp`.
+- `namecada.com`: static SvelteKit site: landing/search, four category hubs (domains, usernames, packages, Web3), the source catalogue with curated source pages, comparisons, guides, fixture-derived research, press/legal pages and the local-first MCP docs. Prerendered to static files; the web checker runs the CORS-readable subset (99 of 520).
+- Android: signed APK releases on the [releases page](https://github.com/pxmr/namecada/releases) (v0.9.1, 9 Dec 2026); no iOS build.
+- Desktop: Tauri shell in `apps/desktop`; installers are published through the desktop workflow as builds ship. See [`docs/distribution.md`](docs/distribution.md).
+- Chrome extension prototype: generated status-only checker in `apps/extension`; store release is being prepared. See [`docs/extension.md`](docs/extension.md).
+- Local-first MCP server: `namecada-mcp` (stdio JSON-RPC) exposes `check_name`, `list_sources`, `get_source` to assistants and coding agents; docs at `/mcp`.
 
 ## Documentation
 
@@ -32,7 +32,6 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 - [Platform backlog](docs/platforms.md): candidates and per-source notes.
 - [Android setup](docs/android.md): SDK, NDK and Rust target for the mobile build.
 - [Distribution](docs/distribution.md): tagged releases, the signing key and the store listings.
-- [SEO strategy and implementation record](seo/README.md): research, sources, scored plan and code specs (not part of the product runtime).
 - [TODO](docs/TODO.md): agreed changes that are not made yet.
 
 ## Development
@@ -44,6 +43,7 @@ npm install            # installs the web workspace and git hooks
 npm run dev            # Vite plus the development server
 npm run verify         # check, test, lint, cargo fmt/clippy/test
 npm run site:build     # build the static site into apps/site/build
+npm run site:preview   # preview the built site at http://127.0.0.1:4173
 npm run site:check     # build-time SEO/schema/sitemap/internal-link checks
 ```
 

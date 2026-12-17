@@ -29,6 +29,7 @@
 		"site:dev": "npm --prefix apps/site run dev",
 		"site:dev:host": "npm --prefix apps/site run dev:host",
 		"site:build": "npm --prefix apps/site run build",
+		"site:preview": "npm --prefix apps/site run preview -- --host 127.0.0.1 --port 4173",
 		"build": "npm run build -w @namecada/web",
 		"preview": "npm run preview -w @namecada/web",
 		"test": "npm run test -w @namecada/web",

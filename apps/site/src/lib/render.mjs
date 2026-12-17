@@ -1,6 +1,6 @@
 // Route table shared by the prerender loads, sitemap, robots and llms.txt.
 
-import { SITE, UPDATED } from './constants.mjs';
+import { SITE, UPDATED, CONTENT_UPDATED } from './constants.mjs';
 import { load, catalogue } from './data.mjs';
 import { organization, website, breadcrumbs, collectionPage, graph } from './schema.mjs';
 import {
@@ -17,7 +17,12 @@ import {
 } from './pages.mjs';
 import { hubPage, HUB_IDS } from './hubs.mjs';
 import { SOURCE_PAGE_SLUGS, sourcePage } from './source-pages.mjs';
-import { ALTERNATIVE_SLUGS, alternativePage, alternativesHub } from './alternatives.mjs';
+import {
+	ALTERNATIVE_SLUGS,
+	UPDATED_ALTERNATIVE_SLUGS,
+	alternativePage,
+	alternativesHub
+} from './alternatives.mjs';
 import { GUIDE_SLUGS, guidePage, guidesHub } from './guides.mjs';
 import { RESEARCH_SLUGS, researchPage, researchHub } from './research.mjs';
 import { pressPage, changelogPage, mcpPage } from './info-pages.mjs';
@@ -189,10 +194,38 @@ function schemaForCollection(path, title, description, crumbs, items) {
 	);
 }
 
+const UPDATED_CONTENT_PATHS = new Set([
+	'/',
+	'/about',
+	'/press',
+	'/changelog',
+	'/mcp',
+	'/guides',
+	'/alternatives',
+	'/research',
+	'/domain-name-checker',
+	'/username-checker',
+	'/package-name-checker',
+	'/web3-name-checker',
+	'/research/chatgpt-name-availability-citations-2026'
+]);
+
+function lastmodFor(path) {
+	if (UPDATED_CONTENT_PATHS.has(path)) return CONTENT_UPDATED;
+	if (path.startsWith('/guides/') || path.startsWith('/sources/')) return CONTENT_UPDATED;
+	if (path.startsWith('/alternatives/')) {
+		const slug = path.slice('/alternatives/'.length);
+		if (UPDATED_ALTERNATIVE_SLUGS.includes(slug)) return CONTENT_UPDATED;
+	}
+	return UPDATED;
+}
+
 export function sitemap() {
 	const paths = [...STATIC_PATHS, ...dynamicPaths()].filter((path) => path !== '/404');
 	const entries = paths
-		.map((path) => `\t<url><loc>${SITE.url}${path}</loc><lastmod>${UPDATED}</lastmod></url>`)
+		.map(
+			(path) => `\t<url><loc>${SITE.url}${path}</loc><lastmod>${lastmodFor(path)}</lastmod></url>`
+		)
 		.join('\n');
 	return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

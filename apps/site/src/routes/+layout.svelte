@@ -33,6 +33,8 @@
 	}
 </script>
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 {#if !onHome}
 	<header class="site-header" class:check-header={onCheck} class:no-search={!showSearch}>
 		<div class="site-header-inner">

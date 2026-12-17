@@ -19,7 +19,7 @@
 	ogImage={page.ogImage}
 />
 
-<main class={page.mainClass ?? 'content-page'}>
+<main id="main-content" class={page.mainClass ?? 'content-page'}>
 	{#if page.breadcrumbs?.length}
 		<Breadcrumbs items={page.breadcrumbs} />
 	{/if}

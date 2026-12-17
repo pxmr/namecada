@@ -186,7 +186,7 @@
 	noindex
 />
 
-<main class="check">
+<main id="main-content" class="check">
 	<a class="app-banner" href="/download">
 		<span>Check all {CHECKED_TOTAL} sources with the app</span>
 		<span class="app-banner-cta">Download</span>

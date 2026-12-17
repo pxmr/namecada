@@ -2,7 +2,7 @@ export const SITE = {
 	url: 'https://namecada.com',
 	name: 'Namecada',
 	description:
-		'Namecada checks whether a name is available as a domain, a username, a package name or a Web3 name, in one pass, with checks that run on your device.',
+		'Namecada is an open-source name availability checker that checks domains, usernames, package registries and Web3 names in one pass, with no account required.',
 	logo: '/logo.png'
 };
 
@@ -18,3 +18,4 @@ export const ANALYTICS = {
 };
 
 export const UPDATED = '2026-12-15';
+export const CONTENT_UPDATED = '2026-12-17';

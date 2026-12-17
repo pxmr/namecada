@@ -1,9 +1,9 @@
 import { sourcePagesByCategory } from './source-pages-index.mjs';
-import { SOURCE_COPY } from './source-copy.mjs';
+import { SOURCE_COPY, MANUAL_CHECKS } from './source-copy.mjs';
 import { catalogue } from './data.mjs';
 import { categoryOf, CATEGORY_META } from './categories.mjs';
 import { esc } from './layout.mjs';
-import { UPDATED } from './constants.mjs';
+import { UPDATED, CONTENT_UPDATED } from './constants.mjs';
 import { organization, website, breadcrumbs, webPage, graph } from './schema.mjs';
 
 export const SOURCE_PAGES = SOURCE_COPY.map((copy) => ({
@@ -93,13 +93,17 @@ export function sourcePage(slug) {
 		['Checked provider', row.checked ? 'Yes' : 'No'],
 		['Browser reach', reachLabel(row.cors)],
 		['Check method', requestLabel(row)],
-		['Last reviewed', UPDATED]
+		['Last reviewed', CONTENT_UPDATED]
 	];
 
 	const relatedHtml = related.length
 		? `<section class="content-section"><h2>Related sources</h2><ul class="link-list">${related
 				.map((item) => `<li><a href="/sources/${item.slug}">${esc(item.h1)}</a></li>`)
 				.join('')}</ul></section>`
+		: '';
+	const manual = MANUAL_CHECKS[copy.sourceId];
+	const manualHtml = manual
+		? `<section class="content-section"><h2>How to verify manually</h2><p>${esc(manual)}</p></section>`
 		: '';
 
 	const guideLink =
@@ -120,7 +124,7 @@ export function sourcePage(slug) {
 						}
 					: {
 							href: '/guides/why-a-username-looks-free-but-is-taken',
-							label: 'Why a username looks free but signup refuses it'
+							label: 'Is a username available if the profile returns 404?'
 						};
 
 	const body = `
@@ -157,6 +161,7 @@ export function sourcePage(slug) {
 		<p>Namecada reports source state, not legal or brand clearance. See <a href="${guideLink.href}">${esc(guideLink.label)}</a> and the <a href="${meta.hub}">${esc(meta.label.toLowerCase())} checker</a>.</p>
 	</section>
 
+	${manualHtml}
 	${relatedHtml}
 
 	<section class="content-section">
@@ -177,7 +182,7 @@ export function sourcePage(slug) {
 			organization(),
 			website(),
 			breadcrumbs(crumbs, path),
-			webPage({ path, title, description, updated: UPDATED, breadcrumb: true })
+			webPage({ path, title, description, updated: CONTENT_UPDATED, breadcrumb: true })
 		)
 	};
 }

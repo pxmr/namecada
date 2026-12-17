@@ -4,7 +4,7 @@
 import { ICONS } from './icons.mjs';
 import { LEGAL } from './legal.mjs';
 import { esc } from './layout.mjs';
-import { UPDATED } from './constants.mjs';
+import { UPDATED, CONTENT_UPDATED } from './constants.mjs';
 import { organization, website, webPage, graph } from './schema.mjs';
 
 function downloadItem(icon, name, detail, actions) {
@@ -52,7 +52,7 @@ export function download(data) {
 				updated: UPDATED
 			})
 		),
-		main: `<main class="download">
+		main: `<main id="main-content" class="download">
 	<h1>Download Namecada</h1>
 	<p>Get the same on-device name availability checker on your platform. No account, no tracking, no Namecada server between you and the source.</p>
 
@@ -142,7 +142,7 @@ export function android(data) {
 				updated: UPDATED
 			})
 		),
-		main: `<main>
+		main: `<main id="main-content">
 	<h1>Namecada for Android</h1>
 	<p>${data.checked} sources, checked on the phone. No account, and no server between you and the source.</p>
 
@@ -229,7 +229,7 @@ function desktopPage(data, key) {
 				updated: UPDATED
 			})
 		),
-		main: `<main>
+		main: `<main id="main-content">
 	<h1>${os.title}</h1>
 	<p>The same ${data.checked}-source registry as the phone, running on your machine.</p>
 
@@ -299,7 +299,7 @@ export function extension(data) {
 				updated: UPDATED
 			})
 		),
-		main: `<main>
+		main: `<main id="main-content">
 	<h1>Namecada for Chrome</h1>
 	<p class="note">The Chrome extension is being prepared for release in the coming days. Until it is in the store, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
 	<p>A prototype that checks the ${data.status} status-only sources from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
@@ -335,12 +335,13 @@ export function about(data) {
 				description:
 					'How Namecada checks 520 sources, what available, taken, unknown and invalid mean, and what the service does not check.',
 				type: 'AboutPage',
-				updated: UPDATED
+				updated: CONTENT_UPDATED
 			})
 		),
-		main: `<main class="prose">
+		main: `<main id="main-content" class="prose">
 	<h1>About Namecada</h1>
-	<p>Namecada checks one name against the domains, usernames, package registries and Web3 naming systems that carry it, in one pass. The app does it on your device: no account, no server, no tracking. The browser checker does the same for the sources a page can reach.</p>
+	<p>Namecada is an open-source name availability checker that checks one name against domains, usernames, package registries and Web3 naming systems in one pass. It reports <strong>available</strong>, <strong>taken</strong>, <strong>unknown</strong> and <strong>invalid</strong> honestly, with no account required.</p>
+	<p>The app, CLI and local-first MCP server run the same Rust core on your device: no Namecada server and no tracking of checked names. The browser checker does the same for the sources a page can reach directly; the <a href="/download">downloads page</a> lists each surface and its reach.</p>
 
 	<h2>Coverage at a glance</h2>
 	<ul class="points">
@@ -369,7 +370,7 @@ export function about(data) {
 	<p>${data.total - data.checked} sources are not checked: ${data.missing} have no keyless signal, ${data.keyed} need a key. They are still named in the catalogue. A surface can also be unable to reach a source the app can, which is why the results page and the <a href="/extension">extension</a> say what they cover.</p>
 
 	<h2>How we keep the data honest</h2>
-	<p>Source coverage counts come from the frozen fixtures in the repository and the CORS audit; see the <a href="/research/source-coverage-2026">source coverage report 2026</a>, the <a href="/sources">source catalogue</a> and the <a href="/changelog">changelog</a> for dates and method. Corrections: email <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>
+	<p>Source coverage counts come from the frozen fixtures in the repository and the CORS audit; see the <a href="/research/source-coverage-2026">source coverage report 2026</a>, the <a href="/sources">source catalogue</a> and the <a href="/changelog">changelog</a> for dates and method. For our 2026 ChatGPT retrieval and citation audit, see <a href="/research/chatgpt-name-availability-citations-2026">ChatGPT name-availability citations 2026</a>. Corrections: email <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>
 	<p>Source rules and platform behaviour change. Individual source pages show the request/verdict rule and the last review date; unknown/ambiguous answers are reported as unknown, never guessed.</p>
 
 	<h2>Two machines can disagree</h2>
@@ -401,7 +402,7 @@ export function privacy() {
 				updated: UPDATED
 			})
 		),
-		main: `<main class="prose">
+		main: `<main id="main-content" class="prose">
 	<h1>Privacy</h1>
 	<p>No account, and no tracking of who you are or which names you check. Checks leave your device directly for the source; nothing about a name you check is sent to us.</p>
 	<p>
@@ -434,6 +435,9 @@ export function privacy() {
 	</p>
 	<p>
 		Umami is configured without cookies and without persistent visitor identifiers; it does not create a profile of you or follow you across sites. The tracker reads a local “disabled” flag only if you set one to opt out, and <code>data-do-not-track</code> is honoured. Query strings and the names you check are excluded from analytics, and we do not send checked names to the analytics backend.
+	</p>
+	<p>
+		We also use Umami’s built-in performance measurement to monitor Core Web Vitals in aggregate. It records page-load timing metrics (TTFB, FCP, LCP, CLS, INP and load duration) with no cookies, no persistent visitor identifier, no query strings and no checked names. The existing retention and privacy rules apply.
 	</p>
 	<p>
 		A web check sends the name directly from your browser to the sources, with no cookies and
@@ -486,7 +490,7 @@ export function legal() {
 				updated: UPDATED
 			})
 		),
-		main: `<main class="prose">
+		main: `<main id="main-content" class="prose">
 	<h1>Legal notice</h1>
 
 	<h2>Publisher</h2>
@@ -523,7 +527,7 @@ export function notFound() {
 		noindex: true,
 		title: 'Not found | Namecada',
 		description: 'That page does not exist.',
-		main: `<main>
+		main: `<main id="main-content">
 	<h1>Not found</h1>
 	<p>That page does not exist.</p>
 	<div class="actions">

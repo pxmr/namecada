@@ -79,6 +79,7 @@ Root scripts (run from the repo root):
 | `npm run site:dev` | site dev server with hot reload on port `5222` |
 | `npm run site:dev:host` | proxied site mode: loopback `5222` for the dev proxy |
 | `npm run site:build` | build `apps/site/build` (the image's only input) |
+| `npm run site:preview` | preview the built site at `http://127.0.0.1:4173` (run after `site:build`) |
 
 Rust scripts require `cargo` on `PATH` (rustup, then a new shell or
 `source "$HOME/.cargo/env"`); `rust-toolchain.toml` pins the stable toolchain.
@@ -104,6 +105,60 @@ hand; workflow actions stay pinned to SHAs and are updated the same way.
 Releases are separate workflows: `android.yml` and `desktop.yml` on a `v*` tag,
 and `site.yml` on pushes to `main` plus `release: published` (the APK links are
 resolved at build time). See `docs/distribution.md`.
+
+## Web platform
+
+- **Browser support** - target modern evergreen browsers
+  (**Baseline Widely available**). Features that are not Baseline widely
+  available need a deliberate fallback or must be skipped; do not assume a
+  custom browser policy that the repo has not documented. Baseline 2026-era
+  CSS such as `oklch()`, `color-mix()`, `:has()`, `clamp()` and
+  `text-wrap: balance` is used already.
+- **Modern Web Guidance** - for web UI, CSS layout/animation or client-side JS
+  changes, search and retrieve the relevant guide with the
+  `modern-web-guidance` skill/CLI (`search` then `retrieve`) before writing an
+  ad-hoc solution. The guides are vanilla HTML/CSS/JS; adapt them to
+  SvelteKit/Svelte without dropping the modern platform feature. Do not run
+  `legacy-scan` for a targeted feature; use it only for broad modernization.
+- **Progressive enhancement** - site pages are prerendered static HTML and
+  must remain usable before hydration; JS enhances navigation and the checker.
+  The search form keeps a real GET fallback. Guard `window`/`HTMLElement` in
+  SSR code and load any polyfill client-side; never copy files from
+  `node_modules`.
+- **Fallbacks and polyfills** - prefer lightweight, case-specific fallbacks
+  (<50 LOC) or conditionally loaded polyfills over heavy third-party bundles
+  or legacy libraries. No polyfills are currently needed; revisit only when a
+  feature is required and below the Baseline target.
+- **Core Web Vitals** - target the 75th percentile of real page loads
+  (mobile and desktop): LCP `<= 2.5s`, INP `<= 200ms`, CLS `<= 0.1`. Keep
+  pages prerendered and lightweight so the lab baseline stays green; use
+  Lighthouse/DevTools for LCP/CLS and TBT (the lab proxy for INP), and treat
+  lab runs as no substitute for field data. The self-hosted Umami script has
+  its built-in performance tracker enabled (`data-performance="true"`):
+  aggregate TTFB/FCP/LCP/CLS/INP/duration via cookieless `fetch(keepalive)`
+  with no persistent visitor ID, DNT respected, and query strings/checked
+  names excluded; keep `/privacy` in sync if this payload changes.
+- **Accessibility** - use native HTML controls and landmarks; preserve labels,
+  `aria-*` state, keyboard operation, `:focus-visible` and
+  `prefers-reduced-motion`. Keep the skip-to-main-content link and the single
+  `<main id="main-content">` per page. For reusable components, generate
+  per-instance IDs rather than global fixed IDs. Run contrast/axe checks when
+  touching colours or controls.
+- **Browser/CSP/CORS quirks** - the site is static and self-hosted with a
+  hashed-script CSP; `style-src` permits `'unsafe-inline'` only as documented
+  for SvelteKit/announcer inline styles, so prefer stylesheet classes to new
+  inline styles and avoid new inline scripts. Only the self-hosted analytics
+  host (`stats.unrom.com`) is allowed as a script/connect origin; fonts and
+  assets are self-hosted. The browser checker is limited by source CORS (99
+  checkable sources in the current audit; the app covers all 520), so do not
+  imply browser parity with the app. Dark mode uses `color-scheme` and
+  `prefers-color-scheme`; `forced-colors`/`prefers-contrast` have not been
+  specifically audited yet.
+- **Quirks to keep in mind** - `user-select: none` is reserved for the
+  wordmark and UI pills, not prose/inputs; homepage footer definition stays
+  selectable. Modern guidance notes platform limits such as `fetchLater()`
+  payload quotas and macOS scrollbar behaviour; document new ones in this
+  section when encountered.
 
 ## Conventions
 

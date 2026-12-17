@@ -356,3 +356,52 @@ export const SOURCE_COPY = [
 		caveats: `TON DNS can auction short/valuable names, and the public TON API can rate-limit or change response shapes. A free result is not a price quote or reservation. Confirm with a TON wallet/DNS marketplace before bidding or buying.`
 	}
 ];
+
+// Manual verification guidance for priority source pages. Keep these factual
+// and aligned with docs/platforms.md; the source-page template renders them in
+// a "How to verify manually" section when present.
+export const MANUAL_CHECKS = {
+	'domain.com': `Open a registrar’s .com search for the exact label, or query the Verisign .com RDAP endpoint; then confirm price, premium/reserved status and renewal at the registrar.`,
+	'domain.io': `Query the .io RDAP endpoint or a registrar search; a missing registry record can still be premium or reserved, so confirm the price at a registrar.`,
+	'domain.dev': `Query Google Registry .dev RDAP or a registrar search; confirm standard/premium pricing and plan HTTPS because the TLD is HSTS-preloaded.`,
+	npm: `Query registry.npmjs.org/{name} (200 exists, 404 no record) or run npm view {name}; scoped packages (@scope/name) and npm orgs are separate namespaces.`,
+	pypi: `Open pypi.org/project/{name}/ or pypi.org/pypi/{name}/json; also check punctuation and case variants because PyPI normalises project names.`,
+	crates: `Open crates.io/crates/{name} or crates.io/api/v1/crates/{name}; check hyphen/underscore and case variants before claiming the name.`,
+	nuget: `Open nuget.org/packages/{name} or api.nuget.org/v3-flatcontainer/{name}/index.json; IDs are case-insensitive and prefix reservation/policy still applies.`,
+	github: `Open github.com/signup with the exact spelling; use github.com/{name} only as a rough taken signal; reserved, suspended and recently deleted names can 404 there while signup still refuses them.`,
+	instagram: `Open instagram.com/{name}/ and compare it with a random name; every name answers 200, so judge the page body/title. Confirm the handle in Instagram’s own signup.`,
+	tiktok: `Open tiktok.com/@{name} or TikTok’s oEmbed response; the profile page is an always-200 shell, so confirm the handle in the app’s signup.`,
+	youtube: `Open youtube.com/@{name}; then confirm the handle in YouTube Studio/signup because reserved or held handles may still be unavailable.`,
+	x: `Open x.com/{name} and then x.com/signup; a 404 profile is only a lead because reservations, suspensions and logged-out rules can differ.`,
+	twitch: `Open twitch.tv/{name}; if a consent or bot page appears, treat it as unknown and check in Twitch’s settings/signup.`,
+	discord: `Use Discord’s signup/registration flow or client username check; profiles are ID-addressed, so there is no public /{name} profile page. Reserved names also read as taken.`,
+	gitlab: `Open gitlab.com and check both a user profile and the top-level group path; nested groups and project paths are additional namespaces.`,
+	roblox: `Open roblox.com and search the username or try signup; banned or inactive accounts may still block the name.`,
+	minecraft: `Check the Java profile at api.mojang.com/users/profiles/minecraft/{name} or namemc.com/profile/{name}; confirm in the official Microsoft/Minecraft account flow; Bedrock gamertags are separate.`,
+	telegram: `Open t.me/{name} and confirm in Telegram’s username settings/signup. Four-character names may be Fragment collectibles rather than ordinary signup names.`,
+	bluesky: `Open bsky.app or query the AT Protocol handle-availability endpoint for {name}.bsky.social; custom domains are a separate namespace.`,
+	mastodon: `Open mastodon.social/@{name}; this checks mastodon.social only, not other federated servers. Confirm in the signup flow.`,
+	pinterest: `Open pinterest.com/{name}/ or the Pinterest oEmbed response; confirm the handle in Pinterest’s signup.`,
+	rubygems: `Open rubygems.org/gems/{name} or rubygems.org/api/v1/gems/{name}.json; check punctuation variants and inspect ownership/activity before relying on the name.`,
+	hex: `Open hex.pm/packages/{name}; Hex packages and user profiles are separate namespaces; confirm in your Hex account/package settings.`,
+	pub: `Open pub.dev/packages/{name}; confirm publisher verification and package policy in your pub.dev account.`,
+	homebrew: `Check formulae.brew.sh/api/formula/{name}.json and formulae.brew.sh/api/cask/{name}.json; aliases and third-party taps are separate namespaces.`,
+	jsr: `Open the JSR scope/package UI for {name} and query jsr.io/api/scopes/{name}; package names inside the scope are checked separately.`,
+	ens: `Open app.ens.domains and search {name}.eth; registration needs an Ethereum transaction and gas/rent, and third-party resolver snapshots can lag.`,
+	sns: `Open the official SNS app and search {name}.sol, or query the SNS resolver; confirm current naming-transition rules and fees before buying.`,
+	farcaster: `Check fnames.farcaster.xyz/transfers/current?name={name} or a Farcaster client; confirm registration/transfer rules and fees in the app.`,
+	hns: `Query hnsscan.com/api/names/{name}/details or check a Handshake explorer; registration/auctions require HNS coins and on-chain confirmation.`,
+	namecoin: `Query explorer.namecoin.co/api/name/d%2F{name} or check a Namecoin wallet; .bit names live under the d/ namespace and require NMC transactions.`,
+	lens: `Check a Lens client or the Lens GraphQL API for username.localName; Lens handle rules, minting and fees can change; confirm in a Lens app.`,
+	'algorand-nfd': `Query api.nf.domains/nfd/{name}.algo and confirm in an Algorand wallet or NFD marketplace; registration/minting happens on Algorand and may cost fees.`,
+	'ton-dns': `Check the TON DNS marketplace or tonapi.io/v2/dns/{name}.ton; short or valuable names can be auctioned and require TON transaction fees.`,
+	'domain.ai': `Query the Identity Digital .ai RDAP record or a registrar search; .ai has many reserved/premium names, so confirm pricing and status at a registrar.`,
+	'domain.app': `Query Google Registry .app RDAP or a registrar search; confirm price and plan HTTPS because the TLD is HSTS-preloaded.`,
+	'domain.org': `Query the Public Interest Registry .org RDAP endpoint or a registrar search; confirm price, premium/reserved status and renewal at a registrar.`,
+	'domain.net': `Query the Verisign .net RDAP record or a registrar search; confirm price, premium/reserved status and renewal at a registrar.`,
+	'domain.xyz': `Query the CentralNic .xyz RDAP endpoint or a registrar search; check premium pricing and renewal terms before buying.`,
+	cocoapods: `Open cocoapods.org/pods/{name}; CocoaPods resolves some names case-insensitively and trunk policy can reject names; confirm in the CocoaPods UI or pod trunk before creating a spec.`,
+	cpan: `Query fastapi.metacpan.org/v1/module/{name} or MetaCPAN and confirm before uploading; CPAN module names are case-sensitive.`,
+	aur: `Open aur.archlinux.org/packages/{name}; check official Arch repositories, AUR submission rules and naming guidelines before submitting a PKGBUILD.`,
+	snapchat: `Open snapchat.com/@{name} and confirm in Snapchat’s signup; login/interstitial shells should be treated as unknown, not free.`
+};
