@@ -1,8 +1,9 @@
-<script>
+<script lang="ts">
 	import PageHead from './PageHead.svelte';
-	import { serializeJsonLd } from './schema.mjs';
+	import { serializeJsonLd } from './schema';
+	import type { SitePage } from './types';
 
-	let { page } = $props();
+	let { page }: { page: SitePage } = $props();
 	const schema = $derived(page.schema ? serializeJsonLd(page.schema) : null);
 </script>
 
@@ -17,4 +18,4 @@
 	ogImage={page.ogImage}
 />
 
-{@html page.main}
+{@html page.main ?? ''}

@@ -1,8 +1,8 @@
-<script>
+<script lang="ts">
 	import Brand from '#lib/Brand.svelte';
 	import PageHead from '#lib/PageHead.svelte';
 	import SearchForm from '#lib/SearchForm.svelte';
-	import { CATEGORY_META } from '#lib/categories.mjs';
+	import { CATEGORY_META } from '#lib/categories';
 	import {
 		organization,
 		website,
@@ -10,10 +10,11 @@
 		webPage,
 		graph,
 		serializeJsonLd
-	} from '#lib/schema.mjs';
-	import { CONTENT_UPDATED } from '#lib/constants.mjs';
+	} from '#lib/schema';
+	import { CONTENT_UPDATED } from '#lib/constants';
+	import type { SiteData } from '#lib/types';
 
-	let { data } = $props();
+	let { data }: { data: SiteData } = $props();
 
 	const title = 'Name availability checker | Namecada';
 	const description =

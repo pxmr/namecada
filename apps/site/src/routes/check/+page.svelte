@@ -1,11 +1,25 @@
-<script>
+<script lang="ts">
 	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import PageHead from '#lib/PageHead.svelte';
-	import { CATEGORIES, CHECKED_TOTAL, SOURCES, WEB_TOTAL, scan } from '#lib/checker.js';
-	import { popularityScore } from '#lib/popularity.js';
+	import { CATEGORIES, CHECKED_TOTAL, SOURCES, WEB_TOTAL, scan } from '#lib/checker';
+	import type { ScanRow, Verdict } from '#lib/checker';
+	import { popularityScore } from '#lib/popularity';
+	import type { CategoryId } from '#lib/types';
 
-	const STATUS_LABEL = {
+	type DisplayStatus = 'idle' | 'checking' | Verdict;
+
+	interface ResultRow {
+		id: string;
+		platformName: string;
+		category: CategoryId;
+		status: DisplayStatus;
+		detail: string;
+		url: string;
+		name: string;
+	}
+
+	const STATUS_LABEL: Record<DisplayStatus, string> = {
 		idle: 'Not checked',
 		checking: 'Checking…',
 		available: 'Available',
@@ -14,31 +28,36 @@
 		invalid: 'Invalid'
 	};
 
-	function baseRows() {
+	function baseRows(): ResultRow[] {
 		return SOURCES.map((source) => ({
 			...source,
-			status: 'idle',
+			status: 'idle' as const,
 			detail: '',
 			url: '',
 			name: ''
 		}));
 	}
-	const STATUS_OPTIONS = [
+	const STATUS_OPTIONS: [string, string][] = [
 		['all', 'All'],
 		['available', 'Available'],
 		['taken', 'Taken'],
 		['unknown', 'Unknown'],
 		['invalid', 'Invalid']
 	];
-	const SORT_OPTIONS = [
+	const SORT_OPTIONS: [string, string][] = [
 		['popularity', 'Popularity'],
 		['status', 'Available first'],
 		['name', 'Name A–Z']
 	];
 
 	let query = $derived(browser ? (page.url.searchParams.get('q') ?? '').trim() : '');
-	let rows = $state(baseRows());
-	let counts = $state({ available: 0, taken: 0, unknown: 0, invalid: 0 });
+	let rows = $state<ResultRow[]>(baseRows());
+	let counts = $state<Record<Verdict, number>>({
+		available: 0,
+		taken: 0,
+		unknown: 0,
+		invalid: 0
+	});
 	let done = $state(0);
 	let running = $state(false);
 	let complete = $state(false);
@@ -57,28 +76,28 @@
 
 	let status = $state('all');
 	let sort = $state('popularity');
-	const cache = new Map();
+	const cache = new Map<string, { rows: ResultRow[]; counts: Record<Verdict, number> }>();
 
 	// Fold a display name to the letters that decide its alphabetical position:
 	// case, punctuation and digits are ignored, so ".com" sorts as "com" and
 	// "9GAG" as "gag". The raw name is the tie-breaker.
-	function sortKey(name) {
+	function sortKey(name: string): string {
 		return name.toLowerCase().replace(/[^\p{L}]/gu, '');
 	}
 
-	function byName(a, b) {
+	function byName(a: ResultRow, b: ResultRow): number {
 		return (
 			sortKey(a.platformName).localeCompare(sortKey(b.platformName)) ||
 			a.platformName.localeCompare(b.platformName)
 		);
 	}
 
-	function byPopularity(a, b) {
+	function byPopularity(a: ResultRow, b: ResultRow): number {
 		return popularityScore(b.id) - popularityScore(a.id) || byName(a, b);
 	}
 
-	function statusCount(value) {
-		return value === 'all' ? rows.length : (counts[value] ?? 0);
+	function statusCount(value: string): number {
+		return value === 'all' ? rows.length : (counts[value as Verdict] ?? 0);
 	}
 
 	const visible = $derived.by(() => {
@@ -93,7 +112,7 @@
 		if (sort === 'name') {
 			return list.sort(byName);
 		}
-		const rank = {
+		const rank: Record<DisplayStatus, number> = {
 			available: 0,
 			taken: 1,
 			unknown: 2,
@@ -136,7 +155,7 @@
 
 		void scan(name, {
 			signal: controller.signal,
-			onResult(row) {
+			onResult(row: ScanRow) {
 				rows = rows.map((existing) =>
 					existing.id === row.id ? { ...existing, ...row } : existing
 				);
@@ -165,7 +184,7 @@
 		return () => controller.abort();
 	});
 
-	function detail(row) {
+	function detail(row: ResultRow): string {
 		if (row.status === 'idle' || row.status === 'checking') return '';
 		if (row.status === 'invalid') return 'not valid for this source';
 		if (row.status === 'unknown') {

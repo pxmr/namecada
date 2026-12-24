@@ -52,7 +52,7 @@ worth confirming with the host and a lawyer.
 
 ## Current implementation
 
-`apps/site/src/legal.mjs` holds the host details, the contact address
+`apps/site/src/lib/legal.ts` holds the host details, the contact address
 `namecada@proton.me` and the provisional controller name `Namecada`. The legal
 notice already uses the LCEN anonymity wording. `docs/TODO.md` records the task
 to replace `Namecada` with a legally compliant individual or entity identity

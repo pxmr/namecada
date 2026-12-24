@@ -1,7 +1,7 @@
 # Browser extension prototype
 
-A Chrome MV3 extension that checks the status-only sources from the browser,
-without a server. It exists to test the one browser surface the CORS audit did
+A Chrome MV3 TypeScript extension that checks the status-only sources from the
+browser, without a server. It exists to test the one browser surface the CORS audit did
 not rule out: an extension with host permissions can read the responses a page
 cannot.
 
@@ -17,7 +17,8 @@ additions if this ships.
 
 ```sh
 npm install                 # once
-npm run extension:build     # writes apps/extension/dist
+npm run extension:build     # compile and write apps/extension/dist
+npm run extension:check     # tsc typecheck only
 ```
 
 Then `chrome://extensions` → enable Developer mode → **Load unpacked** →

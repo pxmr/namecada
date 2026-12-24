@@ -1,5 +1,5 @@
-<script>
-	let { large = false, linked = true } = $props();
+<script lang="ts">
+	let { large = false, linked = true }: { large?: boolean; linked?: boolean } = $props();
 </script>
 
 {#snippet mark()}

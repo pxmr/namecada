@@ -3,6 +3,7 @@
 # Deployed on the edge host as its own stack (see ~/git/edge, "Adding an app"):
 #   git clone https://github.com/pxmr/namecada.git /srv/namecada
 #   cd /srv/namecada/apps/site && docker compose up -d
+# Override NAMECADA_SITE_IMAGE to use a self-hosted registry or a local build.
 #
 # The service name is what Caddy proxies to, so it must stay `namecada`.
 # Images are immutable: CI publishes ghcr.io/pxmr/namecada-site; the edge host's
@@ -12,7 +13,7 @@ name: namecada
 
 services:
   namecada:
-    image: ghcr.io/pxmr/namecada-site:latest
+    image: ${NAMECADA_SITE_IMAGE:-ghcr.io/pxmr/namecada-site:latest}
     restart: unless-stopped
     logging:
       driver: json-file

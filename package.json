@@ -20,7 +20,8 @@
 	},
 	"workspaces": [
 		"apps/web",
-		"apps/desktop"
+		"apps/desktop",
+		"apps/extension"
 	],
 	"scripts": {
 		"dev": "concurrently -k -n web,server -c blue,green \"npm:dev:web\" \"npm:rust:serve\"",
@@ -56,12 +57,14 @@
 		"specs": "cargo run -p namecada --bin specs -- --out fixtures/status-specs.json",
 		"extension:build": "npm --prefix apps/extension run build",
 		"capture": "cargo run -p namecada --bin capture",
-		"verify": "npm run check && npm test && npm run lint && npm run extension:build && npm run rust:fmt:check && npm run rust:clippy && npm run rust:test",
-		"verify:ci": "npm run check && npm test && npm run lint && npm run extension:build && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
+		"verify": "npm run check && npm test && npm run lint && npm run extension:build && npm run extension:check && npm run rust:fmt:check && npm run rust:clippy && npm run rust:test",
+		"verify:ci": "npm run check && npm test && npm run lint && npm run extension:build && npm run extension:check && npm run rust:fmt:check && npm run rust:clippy:core && npm run rust:test",
 		"deps:check": "npm outdated || true; npm --prefix apps/site outdated || true; cargo update --workspace --dry-run; cargo update --manifest-path apps/desktop/src-tauri/Cargo.toml --dry-run",
 		"deps:audit": "npm audit --omit=dev && npm --prefix apps/site audit --omit=dev && cargo audit && cargo audit --file apps/desktop/src-tauri/Cargo.lock",
 		"prepare": "husky",
-		"site:check": "npm --prefix apps/site run check:seo"
+		"site:check": "npm --prefix apps/site run check && npm --prefix apps/site run check:seo",
+		"site:verify": "npm --prefix apps/site run check && npm --prefix apps/site run build && npm --prefix apps/site run check:seo",
+		"extension:check": "npm --prefix apps/extension run check"
 	},
 	"lint-staged": {
 		"apps/web/**/*.{js,cjs,mjs,ts,svelte}": [

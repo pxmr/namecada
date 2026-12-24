@@ -37,6 +37,20 @@ jobs:
       - run: npm run verify:ci
       - run: npm run build
 
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/site/package-lock.json
+
+      - run: npm --prefix apps/site ci
+      - run: npm run site:verify
+
   # The desktop shell is its own Cargo workspace and is where a release-only
   # build break would otherwise hide: nothing else compiles it until a tag.
   desktop:

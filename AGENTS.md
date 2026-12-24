@@ -28,15 +28,19 @@ repository; see `docs/architecture.md#hosts`.
   macOS, Windows, extension), a downloads index, an about page, a privacy
   page and a legal notice. `adapter-static` prerenders every route into
   `apps/site/build`; the client router handles navigation after the first
-  load. Page data comes from `fixtures/` (inventory, status specs, CORS audit);
+  load. Page data comes from `fixtures/` (inventory, status specs, CORS audit)
+  and curated editorial copy lives in `apps/site/src/content/*.json`; the
+  modules in `apps/site/src/lib/` keep only page rendering and routing logic.
+  The site is TypeScript (`npm --prefix apps/site run check`).
   `npm run inventory` and `npm run specs` refresh the generated files and a
   core test fails on drift.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.
-- `apps/extension/` - a Chrome MV3 prototype for the status-only sources. It is
-  generated from `fixtures/` and executes `fixtures/status-specs.json`
-  generically; no provider rule is restated in JS. See `docs/extension.md`.
+- `apps/extension/` - a Chrome MV3 TypeScript prototype for the status-only
+  sources. It is generated from `fixtures/` and executes
+  `fixtures/status-specs.json` generically; no provider rule is restated in
+  extension code. See `docs/extension.md`.
 - `fixtures/` - captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.
@@ -72,6 +76,7 @@ Root scripts (run from the repo root):
 | `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
 | `npm run specs` | regenerate `fixtures/status-specs.json`, the table the extension executes |
 | `npm run extension:build` | build the Chrome prototype into `apps/extension/dist` |
+| `npm run extension:check` | typecheck the extension source |
 | `npm run deps:check` | list outdated npm packages and Cargo crates (`cargo update --dry-run`) |
 | `npm run deps:audit` | audit shipped npm deps and both Cargo lockfiles (needs `cargo-audit`) |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |
@@ -80,6 +85,8 @@ Root scripts (run from the repo root):
 | `npm run site:dev:host` | proxied site mode: loopback `5222` for the dev proxy |
 | `npm run site:build` | build `apps/site/build` (the image's only input) |
 | `npm run site:preview` | preview the built site at `http://127.0.0.1:4173` (run after `site:build`) |
+| `npm run site:check` | typecheck the site, then run its build-time SEO checks |
+| `npm run site:verify` | typecheck, build and run the site's SEO checks from a clean build |
 
 Rust scripts require `cargo` on `PATH` (rustup, then a new shell or
 `source "$HOME/.cargo/env"`); `rust-toolchain.toml` pins the stable toolchain.

@@ -8,7 +8,13 @@
 		"node": ">=24"
 	},
 	"scripts": {
-		"build": "node scripts/build.mjs"
+		"build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+		"check": "tsc -p tsconfig.json"
 	},
-	"license": "MIT OR Apache-2.0"
+	"license": "MIT OR Apache-2.0",
+	"devDependencies": {
+		"@types/chrome": "^0.3.10",
+		"@types/node": "^26.6.12",
+		"typescript": "^6.0.3"
+	}
 }

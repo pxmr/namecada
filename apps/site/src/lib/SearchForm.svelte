@@ -1,9 +1,16 @@
-<script>
+<script lang="ts">
 	import { goto } from '$app/navigation';
 
-	let { value = '', compact = false, category = 'all', clearable = false } = $props();
+	interface Props {
+		value?: string;
+		compact?: boolean;
+		category?: string;
+		clearable?: boolean;
+	}
 
-	let input;
+	let { value = '', compact = false, category = 'all', clearable = false }: Props = $props();
+
+	let input = $state<HTMLInputElement | undefined>();
 	let current = $state('');
 
 	$effect(() => {
@@ -14,7 +21,7 @@
 		input?.focus();
 	}
 
-	function submit(event) {
+	function submit(event: SubmitEvent) {
 		event.preventDefault();
 		const query = current.trim();
 		const params = new URLSearchParams({ q: query });

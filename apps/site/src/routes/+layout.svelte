@@ -1,15 +1,16 @@
-<script>
+<script lang="ts">
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
 	import { browser } from '$app/env';
 	import Brand from '#lib/Brand.svelte';
-	import { CATEGORIES } from '#lib/categories.mjs';
+	import { CATEGORIES } from '#lib/categories';
 	import SearchForm from '#lib/SearchForm.svelte';
 	import '../app.css';
+	import type { Snippet } from 'svelte';
 
-	let { children } = $props();
+	let { children }: { children: Snippet } = $props();
 
-	let headerSearch = $state();
+	let headerSearch = $state<{ focus: () => void } | undefined>();
 	const onCheck = $derived(page.url.pathname.startsWith('/check'));
 	const onHome = $derived(page.url.pathname === '/');
 	const showSearch = $derived(onCheck);
@@ -24,7 +25,7 @@
 		void tick().then(() => headerSearch?.focus());
 	});
 
-	function categoryHref(id) {
+	function categoryHref(id: string): string {
 		const params = new URLSearchParams();
 		if (query) params.set('q', query);
 		if (id !== 'all') params.set('category', id);

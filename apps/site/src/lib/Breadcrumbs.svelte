@@ -1,5 +1,7 @@
-<script>
-	let { items = [] } = $props();
+<script lang="ts">
+	import type { Breadcrumb } from './types';
+
+	let { items = [] }: { items?: Breadcrumb[] } = $props();
 </script>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

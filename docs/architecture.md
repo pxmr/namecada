@@ -170,7 +170,9 @@ row that never answers.
   and a legal notice.
   `adapter-static` prerenders every route into `build/`; the client router takes
   over after the first load. The footer links every page. Counts come from
-  `fixtures/`; there is no backend. It is its own package
+  `fixtures/`, and curated editorial copy is kept as data in
+  `apps/site/src/content/*.json`; the site modules and Svelte scripts are
+  TypeScript (`npm --prefix apps/site run check`). There is no backend. It is its own package
   (`apps/site/package.json`, its own lockfile, not a root workspace),
   so the image build installs Vite and nothing from `apps/web` or Tauri.
 - `apps/extension/` - a Chrome MV3 prototype. `npm run extension:build` reads
@@ -276,8 +278,10 @@ then `npm run site:dev` (hot reload on `:5222`) or `npm run site:dev:host`
 writes `apps/site/build`, which is the only thing the nginx image copies; the
 routes are prerendered by SvelteKit and hydrated by the client router. Pages
 load their data from `fixtures/` (the provider ids in `inventory.json`, the
-status table and the CORS audit), so the counts cannot drift from the registry.
-The page templates are server modules, so `vite.config.ts` reloads the browser
+status table and the CORS audit) and curated copy from
+`apps/site/src/content/`, so the counts cannot drift from the registry and the
+copy stays separate from rendering code.
+The page templates are server TypeScript modules, so `vite.config.ts` reloads the browser
 when one of them or a `fixtures/` file changes; Svelte components and CSS keep
 normal hot replacement.
 The footer links every page: home, the six surfaces, about, privacy and legal.

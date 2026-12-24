@@ -1,5 +1,17 @@
-<script>
-	import { SITE } from './constants.mjs';
+<script lang="ts">
+	import { SITE } from './constants';
+
+	interface Props {
+		title: string;
+		description: string;
+		path: string;
+		noindex?: boolean;
+		robots?: string | null;
+		schema?: string | null;
+		ogType?: string;
+		ogImage?: string;
+		ogImageAlt?: string;
+	}
 
 	let {
 		title,
@@ -11,7 +23,7 @@
 		ogType = 'website',
 		ogImage = `${SITE.url}/banner.png`,
 		ogImageAlt = 'Namecada: check one name across domains, package registries and handles.'
-	} = $props();
+	}: Props = $props();
 
 	const canonical = $derived(`${SITE.url}${path}`);
 	const robotsContent = $derived(

@@ -44,7 +44,8 @@ npm run dev            # Vite plus the development server
 npm run verify         # check, test, lint, cargo fmt/clippy/test
 npm run site:build     # build the static site into apps/site/build
 npm run site:preview   # preview the built site at http://127.0.0.1:4173
-npm run site:check     # build-time SEO/schema/sitemap/internal-link checks
+npm run site:check     # site typecheck + SEO checks against an existing build
+npm run site:verify    # site typecheck + build + SEO/schema/sitemap/internal-link checks
 ```
 
 Run the local-first MCP server after building the workspace:
@@ -55,13 +56,13 @@ cargo run -p namecada --bin namecada-mcp
 
 MCP clients launch it over stdio; example configuration and tool docs are at [namecada.com/mcp](https://namecada.com/mcp). It runs checks directly from your machine and has no Namecada backend.
 
-The site uses `#lib/*` imports to `apps/site/src/lib/`; source pages, hubs, guides, comparisons and research are generated at build time from the fixtures plus curated copy. The build refuses to pass if titles, canonicals, H1s, JSON-LD, sitemap, robots or internal links drift (`apps/site/scripts/check-seo.mjs`). The site uses `trailingSlash: 'never'`, apex canonical URLs and `noindex` on `/check`; `app.namecada.com` is kept out of the index when deployed.
+The site uses TypeScript and `#lib/*` imports to `apps/site/src/lib/`; source pages, hubs, guides, comparisons and research are generated at build time from the fixtures plus curated copy in `apps/site/src/content/*.json`. The build refuses to pass if titles, canonicals, H1s, JSON-LD, sitemap, robots or internal links drift (`apps/site/scripts/check-seo.ts`). The site uses `trailingSlash: 'never'`, apex canonical URLs and `noindex` on `/check`; `app.namecada.com` is kept out of the index when deployed.
 
 Desktop: `npm run tauri:dev` and `npm run tauri:build`. The full command list and the dev-server/proxy modes live in [Architecture](docs/architecture.md#development).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run verify` and `npm run site:check` before opening a PR; commits follow Conventional Commits (`type(scope): summary`). Security reports: see [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run verify` and `npm run site:verify` before opening a PR; commits follow Conventional Commits (`type(scope): summary`). Security reports: see [SECURITY.md](SECURITY.md).
 
 ## License
 

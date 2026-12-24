@@ -8,7 +8,7 @@ const repo = path.resolve(import.meta.dirname, '../..');
 
 // Vite does not reload the browser when only a server module changes, and this
 // site keeps every page template and its data on the server. Without this, an
-// edit to `pages.mjs` or a `+page.server.js` reloads the SSR graph but leaves
+// edit to `pages.ts` or a `+page.server.ts` reloads the SSR graph but leaves
 // the open page stale. Force the reload the old MPA had.
 function serverOnlyReload(): Plugin {
 	return {

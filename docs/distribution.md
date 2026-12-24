@@ -244,3 +244,43 @@ Points that need checking against `fdroiddata` before filing:
   `--remap-path-prefix` and identical toolchains.
 
 Until that lands, `fdroiddata` review is a conversation, not a checklist.
+
+## Portable hosting and release feeds
+
+The default build still follows GitHub releases, but the runtime URLs can be
+overridden without editing code, so releases and the site can move to any host
+or registry:
+
+- `VITE_REPO_URL`: public source-repository URL baked into site links (default
+  `https://github.com/pxmr/namecada`).
+- `RELEASE_MANIFEST_URL`: build-time URL of a static release manifest. When
+  set, the site uses it instead of querying GitHub; the manifest is JSON:
+
+  ```json
+  {
+    "version": "0.9.1",
+    "page": "https://namecada.com/download",
+    "assets": {
+      "universal": "https://namecada.com/releases/0.9.1/namecada-0.9.1-universal.apk",
+      "arm64": "https://namecada.com/releases/0.9.1/namecada-0.9.1-arm64-v8a.apk",
+      "linux": "https://namecada.com/releases/0.9.1/namecada-0.9.1-linux-x86_64.AppImage",
+      "macos": "https://namecada.com/releases/0.9.1/namecada-0.9.1-macos-universal.dmg",
+      "windows": "https://namecada.com/releases/0.9.1/namecada-0.9.1-windows-x86_64-setup.exe",
+      "sums": "https://namecada.com/releases/0.9.1/SHA256SUMS"
+    }
+  }
+  ```
+
+  Missing asset keys render as unavailable. `apps/site/Dockerfile` accepts
+  `VITE_REPO_URL` and `RELEASE_MANIFEST_URL` as build args.
+- `NAMECADA_SITE_IMAGE`: Docker Compose image override for
+  `apps/site/compose.yaml`; point it at a self-hosted registry or locally built
+  image instead of GHCR.
+- Desktop updates read `plugins.updater.endpoints` from
+  `apps/desktop/src-tauri/tauri.conf.json`; builds for another release host can
+  override it with Tauri's `--config` flag (or edit the endpoint in the
+  release config).
+
+Validation is also host-agnostic: `npm run site:verify` runs the site typecheck,
+build and SEO guards locally or in any CI, and `npm run verify` covers the web
+app, extension, extension typecheck and Rust workspace.
