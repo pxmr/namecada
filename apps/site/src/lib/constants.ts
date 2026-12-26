@@ -8,6 +8,8 @@ export const SITE = {
 
 const repoUrl = import.meta.env.VITE_REPO_URL?.trim();
 export const REPO = repoUrl || 'https://github.com/pxmr/namecada';
+const appUrl = import.meta.env.VITE_APP_URL?.trim();
+export const APP_URL = appUrl ? appUrl.replace(/\/+$/, '') : '';
 export const SAME_AS = [REPO];
 
 // Self-hosted Umami (existing edge stack). The website id is public; it only

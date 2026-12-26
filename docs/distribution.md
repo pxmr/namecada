@@ -282,6 +282,10 @@ or registry:
 
   Missing asset keys render as unavailable. `apps/site/Dockerfile` accepts
   `VITE_REPO_URL` and `RELEASE_MANIFEST_URL` as build args.
+- `VITE_APP_URL`: site build-time app origin (for example
+  `https://app.namecada.com`). When set, the `/check` app banner links to the
+  app with `?q=<name>`; unset keeps the `/download` link. `apps/site/Dockerfile`
+  accepts it as a build arg.
 - `NAMECADA_SITE_IMAGE`: Docker Compose image override for
   `apps/site/compose.yaml`; point it at a self-hosted registry or locally built
   image instead of GHCR.

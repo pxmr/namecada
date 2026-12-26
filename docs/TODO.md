@@ -7,8 +7,10 @@ a paragraph belongs in the issue tracker.
 
 - **Deploy the web app at `app.namecada.com`.** The host split is in
   [Architecture](architecture.md#hosts): one repository, two deployables.
-  Reuse `apps/web`, keep it `noindex`, point its API at
-  `app.namecada.com/v1` if it uses one, and carry the name over in `?q=`.
+  Local prep is in place: the app is `noindex`, links back to `namecada.com`,
+  keeps `/v1` same-origin and seeds/updates `?q=`; the site banner switches to
+  the app handoff when built with `VITE_APP_URL=https://app.namecada.com`.
+  Remaining: deploy `apps/web` with its API and set that build arg.
   `namecada.com` stays the indexable site.
 - **Keep the web checker honest.** It runs 99 of 520 (status + RDAP, CORS
   readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`

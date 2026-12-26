@@ -728,3 +728,16 @@ describe('goHome', () => {
 		expect(lookup.visibleRows).toEqual([]);
 	});
 });
+
+describe('URL query handoff', () => {
+	it('seeds the input and report label from ?q=', () => {
+		vi.stubGlobal('location', {
+			search: '?q=acema',
+			href: 'https://app.namecada.com/?q=acema',
+			pathname: '/'
+		});
+		const lookup = new Lookup();
+		expect(lookup.input).toBe('acema');
+		expect(lookup.lastLabel).toBe('acema');
+	});
+});

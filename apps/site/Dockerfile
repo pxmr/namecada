@@ -15,6 +15,7 @@ COPY apps/site/ ./
 COPY fixtures/ /fixtures/
 ARG VITE_REPO_URL
 ARG RELEASE_MANIFEST_URL
+ARG VITE_APP_URL
 RUN npm run check && npm run build && npm run check:seo
 
 FROM nginx:1.29-alpine

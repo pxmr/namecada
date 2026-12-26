@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import PageHead from '#lib/PageHead.svelte';
 	import { CATEGORIES, CHECKED_TOTAL, SOURCES, WEB_TOTAL, scan } from '#lib/checker';
+	import { APP_URL } from '#lib/constants';
 	import type { ScanRow, Verdict } from '#lib/checker';
 	import { popularityScore } from '#lib/popularity';
 	import type { CategoryId } from '#lib/types';
@@ -51,6 +52,9 @@
 	];
 
 	let query = $derived(browser ? (page.url.searchParams.get('q') ?? '').trim() : '');
+	const appLink = $derived(
+		APP_URL ? `${APP_URL}/${query ? `?q=${encodeURIComponent(query)}` : ''}` : '/download'
+	);
 	let rows = $state<ResultRow[]>(baseRows());
 	let counts = $state<Record<Verdict, number>>({
 		available: 0,
@@ -206,9 +210,9 @@
 />
 
 <main id="main-content" class="check">
-	<a class="app-banner" href="/download">
+	<a class="app-banner" href={appLink}>
 		<span>Check all {CHECKED_TOTAL} sources with the app</span>
-		<span class="app-banner-cta">Download</span>
+		<span class="app-banner-cta">{APP_URL ? 'Open app' : 'Download'}</span>
 	</a>
 
 	<noscript>

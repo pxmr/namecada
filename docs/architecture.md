@@ -206,10 +206,11 @@ One repository, two deployables. Share the result types and the `CheckClient`
 seam (`apps/web/src/lib/api.ts`), fixtures and design tokens. Keep builds and
 releases independent, so a copy change on the site does not redeploy the app.
 
-The handoff runs both ways. The web checker carries the name to the app as
-`https://app.namecada.com/?q=<name>` once it ships; today "Get the app" points
-at the download page. The app links back to `https://namecada.com/`. Neither
-embeds the other.
+The handoff runs both ways. The site checker banner becomes
+`https://app.namecada.com/?q=<name>` when the site is built with
+`VITE_APP_URL=https://app.namecada.com`; without that variable it keeps pointing
+at the download page until the app ships. The app seeds and updates `?q=` and
+links back to `https://namecada.com/`. Neither embeds the other.
 
 SEO is deliberately one-sided: every page that should rank lives on
 `namecada.com`. `app.namecada.com` is `noindex`, absent from `sitemap.xml`, and

@@ -266,4 +266,16 @@
 			<div aria-hidden="true" class="h-[env(safe-area-inset-bottom)]"></div>
 		</main>
 	{/if}
+
+	<footer
+		class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-xs text-muted-foreground sm:px-6"
+	>
+		<a
+			href="https://namecada.com/"
+			class="rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+		>
+			namecada.com
+		</a>
+		<span>Sources, guides and downloads</span>
+	</footer>
 </div>
