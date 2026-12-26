@@ -13,26 +13,25 @@ a paragraph belongs in the issue tracker.
 - **Keep the web checker honest.** It runs 99 of 520 (status + RDAP, CORS
   readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`
   and re-check the count; do not silently grow the fetch set.
-- **Decide whether to ship the extension prototype.** `apps/extension` checks
-  the 451 status-only sources from the generated table, with no server and no
-  duplicated rules. Shipping needs scoped host permissions (the prototype asks
-  for all hosts because redirects cross domains), a store listing, a Firefox
-  manifest, DoH for the 14 DNS rows and the 21 RDAP domains. See
-  [Extension](extension.md).
+- **Ship the Chrome extension.** Scoped host permissions, the listing kit
+  (`docs/extension.md`) and the 1280x800 screenshot are in place; upload waits
+  on the Chrome Web Store developer account. After publishing: Firefox
+  manifest, DoH for the 14 DNS rows and the 21 RDAP domains.
 
 ## Desktop release
 
-- **Add the updater secret and dry-run the matrix.** The private half of
-  `~/.config/namecada/updater.key` belongs in the `TAURI_SIGNING_PRIVATE_KEY`
-  secret; without it the workflow fails on purpose. Then run **Desktop** from
-  the Actions tab on `main` (`workflow_dispatch`): it builds Linux, macOS and
-  Windows and skips `publish`. The checklist is in
-  [Distribution](distribution.md#dry-run).
-- **Sign the macOS build.** Notarization needs the Apple Developer Program
-  ($99/year) and the `APPLE_*` secrets. Until then the workflow ad-hoc signs
+- **Dry-run the desktop matrix.** The updater secret
+  `TAURI_SIGNING_PRIVATE_KEY` is set and the Linux AppImage plus `.sig` build
+  locally. Run **Desktop** from the Actions tab on `main` (`workflow_dispatch`)
+  before the first tag: it builds Linux, macOS and Windows and skips `publish`.
+  The checklist is in [Distribution](distribution.md#dry-run).
+- **Sign the macOS build.** Deferred until the Apple Developer Program
+  ($99/year) and `APPLE_*` secrets exist. Until then the workflow ad-hoc signs
   and Gatekeeper still asks the user to bypass it.
-- **Sign the Windows build.** SmartScreen warns about the unknown publisher.
-  SignPath is free for open source; Azure Trusted Signing is the paid route.
+- **Sign the Windows build.** Deferred until a signing service is chosen.
+  SmartScreen warns about the unknown publisher. SignPath is free for accepted
+  open-source projects; Azure Artifact Signing (formerly Trusted Signing) is
+  the paid route (~$9.99/month; organization/individual geography limits apply).
 - **Stable asset aliases.** Upload `namecada-universal.apk` and
   `namecada-arm64-v8a.apk` (plus `.sha256`) with every release, then point the
   site at `releases/latest/download/<name>` and drop the build-time redirect
@@ -61,9 +60,6 @@ a paragraph belongs in the issue tracker.
   anonymity is not compatible with it. See [Legal](legal.md).
   The host is OVH SAS; `hostRetention` is `30 days` (the edge host's Caddy log
   rotation, `roll_keep_for 720h`).
-- **Ship the license texts with the app bundles.** The license lives in the
-  repository (`LICENSE-MIT`, `LICENSE-APACHE`); the binaries have not been checked
-  for it. A one-line mention on `/about` is enough for the site.
 
 ## Sources
 

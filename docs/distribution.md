@@ -100,8 +100,8 @@ pinned to a commit SHA with its version in a comment.
 The macOS and Windows legs cannot be exercised locally, so validate them
 before the first desktop tag:
 
-1. Add the `TAURI_SIGNING_PRIVATE_KEY` secret (and the Apple secrets if you
-   have them).
+1. The updater secret `TAURI_SIGNING_PRIVATE_KEY` is already configured; add
+   the Apple secrets if you have them.
 2. Run **Desktop** from the Actions tab on `main` (`workflow_dispatch`).
 3. Expect all three build jobs to pass and `publish` to be skipped - it only
    runs on tags.
@@ -110,8 +110,8 @@ before the first desktop tag:
 5. Run the AppImage locally: it is unsigned, but it should start.
 6. Only then bump `version` and push the tag.
 
-A failed build before the secret exists is expected: the workflow refuses to
-produce a release that could never update.
+The Linux AppImage and its `.sig` have been built locally with the updater key;
+the full GitHub matrix run above is still the first cross-platform check.
 
 ### Updater key
 
@@ -124,27 +124,36 @@ npx tauri signer generate -w ~/.config/namecada/updater.key
 
 The public half is committed in `plugins.updater.pubkey` in
 `apps/desktop/src-tauri/tauri.conf.json`, so the repository states which key it
-trusts and a review catches a silent rotation. Add the private half as the
-`TAURI_SIGNING_PRIVATE_KEY` secret, plus `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if
-it has a password. The private key must never be committed; losing it means
-installed apps can never update again. A tag pushed before the secret exists
-fails the build on purpose.
+trusts and a review catches a silent rotation. The private half is configured
+as the `TAURI_SIGNING_PRIVATE_KEY` secret, plus
+`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if it has a password. The private key must
+never be committed; losing it means installed apps can never update again. A tag
+pushed before the secret exists fails the build on purpose.
 
 The app checks `releases/latest/download/latest.json`, so every release must
 carry that file; the desktop workflow provides it.
 
 ### OS signing
 
-macOS: set `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`,
-`APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` and
-Tauri signs and notarizes the app. Without a certificate the workflow still
-ad-hoc signs (`APPLE_SIGNING_IDENTITY=-`), which keeps Apple Silicon from
-calling the download damaged, but Gatekeeper still asks the user to bypass the
-unidentified developer. Notarization is the real fix.
+macOS: notarization needs the Apple Developer Program ($99/year) and a
+Developer ID Application certificate (direct distribution, not the Mac App
+Store). Set `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`,
+`APPLE_SIGNING_IDENTITY`, `APPLE_TEAM_ID` and either `APPLE_ID` plus an
+app-specific `APPLE_PASSWORD`, or the App Store Connect API variables
+(`APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_KEY_PATH`); Tauri signs and
+notarizes the app. Without a certificate the workflow still ad-hoc signs
+(`APPLE_SIGNING_IDENTITY=-`), which keeps Apple Silicon from calling the
+download damaged, but Gatekeeper still asks the user to bypass the unidentified
+developer. Notarization is the real fix.
 
 Windows: the NSIS installer is unsigned; SmartScreen warns about an unknown
-publisher until a code-signing certificate is configured (SignPath is free for
-open source, Azure Trusted Signing is the paid route). Linux needs nothing.
+publisher until a code-signing certificate is configured. SignPath Foundation
+is free for accepted open-source projects; Azure Artifact Signing (formerly
+Trusted Signing) is the paid route (~$9.99/month, with organization and
+individual geographic limits); OV certificates cost roughly $150-300/year.
+Since 2024, EV certificates no longer bypass SmartScreen immediately and build
+reputation like OV. Linux needs no OS signing for a direct AppImage download
+(optional GPG signing exists); every platform still needs the updater key.
 
 The updater on Linux only replaces an AppImage, which is why the release ships
 no `.deb`: a package-manager install would not update itself.

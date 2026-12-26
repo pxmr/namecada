@@ -388,7 +388,7 @@ export function about(data: SiteData): SitePage {
 	<p>Checks leave your device directly for the source. The site uses self-hosted Umami analytics with no cookies/persistent IDs and no checked names; see the <a href="/privacy">privacy notice</a>.</p>
 
 	<h2>License and source</h2>
-	<p>MIT or Apache-2.0, at your option. Source code: <a href="${REPO}">${REPO}</a>.</p>
+	<p>MIT or Apache-2.0, at your option. The app bundles include a copy of both license texts. Source code: <a href="${REPO}">${REPO}</a>.</p>
 </main>`
 	};
 }
