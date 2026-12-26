@@ -20,6 +20,7 @@ __pycache__/
 /apps/site/build/
 /apps/site/.svelte-kit/
 /apps/extension/dist/
+/apps/extension/*.zip
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/schemas/
 # The dev wrapper writes the debug-only launcher label here.
