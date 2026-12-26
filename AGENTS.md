@@ -84,6 +84,8 @@ whole repo; `app:*` targets the web app, `site:*` targets `namecada.com`.
 | `npm run extension:build` | build the Chrome extension into `apps/extension/dist` |
 | `npm run extension:build:firefox` | build the Firefox extension into `apps/extension/dist-firefox` |
 | `npm run extension:check` | typecheck the extension source |
+| `npm run extension:validate` | validate both built manifests, files, counts and host permissions |
+| `npm run extension:package` | validate and write Chrome/Firefox ZIP packages |
 | `npm run deps:check` | list outdated npm packages and Cargo crates (`cargo update --dry-run`) |
 | `npm run deps:audit` | audit shipped npm deps and both Cargo lockfiles (needs `cargo-audit`) |
 | `npm run tauri:dev` | Vite dev server plus the Tauri window (real IPC, no `serve`) |

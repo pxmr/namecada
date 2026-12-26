@@ -10,7 +10,9 @@
 	"scripts": {
 		"build": "node scripts/build.ts chrome && tsc -p tsconfig.build.json",
 		"build:firefox": "node scripts/build.ts firefox && tsc -p tsconfig.build.json --outDir dist-firefox",
-		"check": "tsc -p tsconfig.json"
+		"check": "tsc -p tsconfig.json",
+		"validate": "node scripts/check.ts",
+		"package": "node scripts/check.ts && node scripts/package.ts"
 	},
 	"license": "MIT OR Apache-2.0",
 	"devDependencies": {

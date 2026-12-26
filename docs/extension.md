@@ -60,8 +60,15 @@ Build and package for upload (the ZIP contains `manifest.json` at its root):
 
 ```sh
 npm run extension:build
-(cd apps/extension/dist && zip -qr ../namecada-extension-0.1.0.zip .)
+npm run extension:build:firefox
+npm run extension:package     # validates both dists, writes Chrome/Firefox ZIPs
 ```
+
+`npm run extension:validate` checks both builds without writing archives;
+`extension:package` writes `apps/extension/namecada-extension-<version>.zip`
+and `namecada-firefox-<version>.zip`. It verifies no `<all_urls>`, required
+icons/files, source counts and every status/RDAP/DNS host permission, plus the
+Firefox-only keys.
 
 Store assets live in `apps/extension/store/`; the 1280x800 screenshot is
 `screenshot-1280x800.png`. The extension icon is the 128x128 PNG already in
