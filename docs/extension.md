@@ -1,4 +1,4 @@
-# Browser extension prototype
+# Chrome extension
 
 A Chrome MV3 TypeScript extension that checks the status-only sources from the
 browser, without a server. It exists to test the one browser surface the CORS audit did
@@ -30,11 +30,13 @@ status source or a changed code map); a core test fails when it drifts.
 
 ## Permissions
 
-The prototype asks for `<all_urls>`: the status requests redirect across hosts
-(`www.`, canonical domains), and a scoped list would silently turn those hops
-into permission failures. A shipping build would scope the permission to the
-request and redirect hosts and justify it in the listing. The extension sends
-no cookies, no referrer, and no data to Namecada.
+`npm run extension:build` scopes `host_permissions` to the exact status request
+hosts in the generated table, wildcard subdomains for per-name hosts
+(`https://name.blogspot.com` and friends), and the redirect targets observed
+in the fixtures plus a live smoke check. Redirect hops are kept in
+`REDIRECT_HOSTS` in `apps/extension/scripts/build.ts`; extend that list when a
+source starts redirecting to a new host. The extension sends no cookies, no
+referrer, and no data to Namecada.
 
 ## Limits
 
@@ -43,5 +45,6 @@ no cookies, no referrer, and no data to Namecada.
 - Status-only verdicts: a 403, 429, timeout or bot wall reads `unknown`.
 - The browser's own user agent and IP are used, so bot-walled sources can
   differ from the app.
-- No store listing; sideloading is a developer-mode flow.
-- There is no update path yet; the extension version is fixed at `0.1.0`.
+- Not yet published; sideloading is a developer-mode flow.
+- Store releases bring the update path; until then the version is fixed at
+  `0.1.0`.

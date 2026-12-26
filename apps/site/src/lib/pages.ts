@@ -96,14 +96,14 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
-			'Status-only browser prototype; store release in preparation.',
-			actions([`<a class="button secondary" href="/extension">Extension details</a>`])
+			'Status-only browser checker.',
+			actions([downloadButton('', 'Add to Chrome', false, false)])
 		)}
 	</ul>
 
 	<section class="download-section download-guidance">
-		<h2>Installers still being published</h2>
-		<p>If a button says “coming soon”, the latest release does not carry that asset yet. Releases are published on the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page.</p>
+		<h2>Downloads still being published</h2>
+		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome extension is being prepared for the Chrome Web Store.</p>
 	</section>
 
 	${
@@ -310,19 +310,19 @@ export function extension(data: SiteData): SitePage {
 		main: `<main id="main-content">
 	<h1>Namecada for Chrome</h1>
 	<p class="note">The Chrome extension is being prepared for release in the coming days. Until it is in the store, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
-	<p>A prototype that checks the ${data.status} status-only sources from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
+	<p>A Chrome extension that checks the ${data.status} status-only sources from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
 
 	<h2>What it covers</h2>
 	<p>${data.status} of the ${data.checked} checked sources. The custom providers (including RDAP domains) and the DNS sources need the app; the extension reads the generated status-only table.</p>
 	<p>Browse the <a href="/sources">source catalogue</a> to see which sources the browser checker can read today (${data.web} of ${data.checked}) and which need the app.</p>
 
 	<h2>Permissions</h2>
-	<p>The prototype asks for access to all sites because status requests redirect across hosts; a shipping build would scope that permission and justify it in the listing.</p>
+	<p>The extension asks only for the status request hosts in the generated table, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store listing documents every permission.</p>
 
 	<h2>Why it exists</h2>
 	<p>The web checker runs the readable subset; host permissions lift the CORS limit for every status source. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>
 
-	<p>Build the prototype from the repository with <code>npm run extension:build</code> and load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.</p>
+	<p>Build the extension from the repository with <code>npm run extension:build</code> and load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.</p>
 </main>`
 	};
 }
@@ -431,10 +431,11 @@ export function privacy(): SitePage {
 		reads the release page.
 	</p>
 
-	<h2>The extension (prototype)</h2>
+	<h2>The extension</h2>
 	<p>
-		The extension sends each check to the source, from your browser, using the permissions
-		you grant it. It sends nothing to Namecada and stores no history.
+		The extension sends each check to the source, from your browser, using the host
+		permissions you grant it for the status sources. It sends nothing to Namecada, uses no
+		cookies or referrer, and stores no history.
 	</p>
 
 	<h2>This site and cookieless analytics</h2>
