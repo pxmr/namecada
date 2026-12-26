@@ -8,7 +8,8 @@
 		"node": ">=24"
 	},
 	"scripts": {
-		"build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+		"build": "node scripts/build.ts chrome && tsc -p tsconfig.build.json",
+		"build:firefox": "node scripts/build.ts firefox && tsc -p tsconfig.build.json --outDir dist-firefox",
 		"check": "tsc -p tsconfig.json"
 	},
 	"license": "MIT OR Apache-2.0",

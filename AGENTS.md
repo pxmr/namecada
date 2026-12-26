@@ -37,10 +37,10 @@ repository; see `docs/architecture.md#hosts`.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.
-- `apps/extension/` - a Chrome MV3 TypeScript extension for the generated
-  status, RDAP and DNS sources. It is generated from `fixtures/` and executes
-  `fixtures/status-specs.json` generically; no per-provider rule is restated
-  in extension code. See `docs/extension.md`.
+- `apps/extension/` - Chrome and Firefox MV3 TypeScript extension for the
+  generated status, RDAP and DNS sources. It is generated from `fixtures/` and
+  executes `fixtures/status-specs.json` generically; no per-provider rule is
+  restated in extension code. See `docs/extension.md`.
 - `fixtures/` - captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.
@@ -82,6 +82,7 @@ whole repo; `app:*` targets the web app, `site:*` targets `namecada.com`.
 | `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
 | `npm run specs` | regenerate `fixtures/status-specs.json`, the table the extension executes |
 | `npm run extension:build` | build the Chrome extension into `apps/extension/dist` |
+| `npm run extension:build:firefox` | build the Firefox extension into `apps/extension/dist-firefox` |
 | `npm run extension:check` | typecheck the extension source |
 | `npm run deps:check` | list outdated npm packages and Cargo crates (`cargo update --dry-run`) |
 | `npm run deps:audit` | audit shipped npm deps and both Cargo lockfiles (needs `cargo-audit`) |

@@ -94,8 +94,8 @@ the app, so the same source can legitimately answer differently. Rules:
 1. **Web page.** Live at `/check/` at 99 of 520 (status + RDAP, CORS readable).
    Re-run `npm run cors` when the ceiling might have moved.
 2. **Extension.** The extension in `apps/extension` executes the generated
-   status, RDAP and DNS tables and covers 486 sources. Next steps: Firefox
-   manifest, the remaining custom providers and a Chrome Web Store upload.
+   status, RDAP and DNS tables and covers 486 sources in Chrome and Firefox MV3
+   builds. Next steps: the remaining custom providers and store uploads.
 3. **Optional API.** The `serve` binary plus CORS, if full web access without
    an extension becomes the priority. It costs operations, which is the trade.
 4. **Capability flags and provenance.** Only when a surface needs "not here";

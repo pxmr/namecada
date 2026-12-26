@@ -1,9 +1,9 @@
-# Chrome extension
+# Chrome and Firefox extension
 
-A Chrome MV3 TypeScript extension that checks the status-only sources from the
-browser, without a server. It exists to test the one browser surface the CORS audit did
-not rule out: an extension with host permissions can read the responses a page
-cannot.
+A Manifest V3 TypeScript extension that checks the status-only, RDAP and DNS
+sources from the browser, without a server. It exists to test the one browser
+surface the CORS audit did not rule out: an extension with host permissions can
+read the responses a page cannot.
 
 ## Coverage
 
@@ -26,6 +26,19 @@ npm run extension:check     # tsc typecheck only
 Then `chrome://extensions` → enable Developer mode → **Load unpacked** →
 `apps/extension/dist`. The toolbar button opens the checker in a tab; a popup
 would close and abort a scan.
+
+For Firefox, build the Gecko manifest/event-page variant:
+
+```sh
+npm run extension:build:firefox   # writes apps/extension/dist-firefox
+```
+
+Then `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** →
+select `apps/extension/dist-firefox/manifest.json` (or use `web-ext run`). The
+Firefox build uses `background.scripts` instead of a service worker and sets
+the Gecko id, minimum version 140 and the required `data_collection_permissions`
+declaration (`personallyIdentifyingInfo`, because the checked name is sent
+directly to the queried sources).
 
 `npm run specs` only needs re-running when the status table changes (a new
 status source or a changed code map); a core test fails when it drifts.
@@ -95,9 +108,8 @@ Privacy tab notes:
 
 ## Limits
 
-- Chrome first. Firefox needs the background page form of MV3; Safari is a
-  separate port.
-- Status-only verdicts: a 403, 429, timeout or bot wall reads `unknown`.
+- Chrome and Firefox MV3 builds are generated; Safari is a separate port.
+- HTTP verdicts: a 403, 429, timeout or bot wall reads `unknown`.
 - The browser's own user agent and IP are used, so bot-walled sources can
   differ from the app.
 - Not yet published; sideloading is a developer-mode flow.

@@ -14,9 +14,10 @@ a paragraph belongs in the issue tracker.
   readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`
   and re-check the count; do not silently grow the fetch set.
 - **Ship the Chrome extension.** Scoped host permissions, status/RDAP/DNS
-  coverage, the listing kit (`docs/extension.md`) and the 1280x800 screenshot
-  are in place; upload waits on the Chrome Web Store developer account. After
-  publishing: Firefox manifest and the remaining 34 custom providers.
+  coverage, the Firefox build variant, the listing kit (`docs/extension.md`)
+  and the 1280x800 screenshot are in place; Chrome Web Store upload waits on
+  the developer account, and AMO upload/signing waits on Mozilla credentials.
+  After publishing: the remaining 34 custom providers.
 
 ## Desktop release
 

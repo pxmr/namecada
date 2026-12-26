@@ -75,7 +75,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
 const repo = path.resolve(app, '../..');
 const fixtures = path.join(repo, 'fixtures');
-const dist = path.join(app, 'dist');
+const target = process.argv[2] ?? 'chrome';
+if (target !== 'chrome' && target !== 'firefox') {
+	throw new Error(`extension: unknown target ${target}`);
+}
+const dist = path.join(app, target === 'firefox' ? 'dist-firefox' : 'dist');
 const src = path.join(app, 'src');
 
 function read<T>(name: string): T {
@@ -243,7 +247,21 @@ const manifest = {
 			Object.entries(icons).filter(([size]) => size !== '128')
 		)
 	},
-	background: { service_worker: 'background.js' },
+	background:
+		target === 'firefox'
+			? { scripts: ['background.js'] }
+			: { service_worker: 'background.js' },
+	...(target === 'firefox'
+		? {
+				browser_specific_settings: {
+					gecko: {
+						id: 'namecada-extension@namecada.com',
+						strict_min_version: '140.0',
+						data_collection_permissions: { required: ['personallyIdentifyingInfo'] }
+					}
+				}
+			}
+		: {}),
 	icons,
 	host_permissions: [...hostPermissions].sort()
 };
@@ -259,5 +277,5 @@ writeFileSync(
 );
 
 console.log(
-	`extension: ${rows.length} sources (${statusCount} status, ${rdapCount} RDAP, ${dnsCount} DNS) across ${hostPermissions.size} host permissions, dist/ ready`
+	`extension: ${rows.length} sources (${statusCount} status, ${rdapCount} RDAP, ${dnsCount} DNS) across ${hostPermissions.size} host permissions, ${path.basename(dist)}/ ready`
 );
