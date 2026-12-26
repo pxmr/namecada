@@ -1,6 +1,6 @@
-// The latest release is resolved at build time, not in the browser: the site
-// stays static, makes no third-party request for a visitor, and keeps a strict
-// CSP. A failed lookup falls back to the release page, which always exists.
+// The site links stable release asset aliases under `releases/latest/download`,
+// so it makes no release lookup at build time and needs no rebuild when a tag
+// is published. `RELEASE_MANIFEST_URL` can override the URLs for another host.
 
 import { REPO } from './constants';
 import type { Release } from './types';
@@ -14,15 +14,40 @@ interface ReleaseManifest {
 }
 
 const LATEST_PAGE = `${REPO}/releases/latest`;
+const DOWNLOAD_BASE = `${REPO}/releases/latest/download`;
 
-const assetNames = (version: string): Record<AssetKey, string> => ({
-	universal: `namecada-${version}-universal.apk`,
-	arm64: `namecada-${version}-arm64-v8a.apk`,
-	linux: `namecada-${version}-linux-x86_64.AppImage`,
-	macos: `namecada-${version}-macos-universal.dmg`,
-	windows: `namecada-${version}-windows-x86_64-setup.exe`,
+const ASSET_ALIASES: Record<AssetKey, string> = {
+	universal: 'namecada-universal.apk',
+	arm64: 'namecada-arm64-v8a.apk',
+	linux: 'namecada-linux-x86_64.AppImage',
+	macos: 'namecada-macos-universal.dmg',
+	windows: 'namecada-windows-x86_64-setup.exe',
 	sums: 'SHA256SUMS'
-});
+};
+
+// Flip the desktop flags once the first desktop release carrying its stable
+// aliases is out.
+function stableRelease(): Release {
+	const url = (key: AssetKey) => `${DOWNLOAD_BASE}/${ASSET_ALIASES[key]}`;
+	return {
+		version: null,
+		page: LATEST_PAGE,
+		universal: url('universal'),
+		arm64: url('arm64'),
+		linux: url('linux'),
+		macos: url('macos'),
+		windows: url('windows'),
+		sums: url('sums'),
+		present: {
+			universal: true,
+			arm64: true,
+			linux: false,
+			macos: false,
+			windows: false,
+			sums: true
+		}
+	};
+}
 
 function fromManifest(manifest: ReleaseManifest, sourceUrl: string): Release | null {
 	const version = typeof manifest.version === 'string' ? manifest.version.trim() : '';
@@ -62,65 +87,10 @@ async function releaseFromManifest(sourceUrl: string): Promise<Release | null> {
 	}
 }
 
-// releaseAssets reads the asset list GitHub renders for a tag without using
-// the rate-limited API. It returns name -> download URL for the files present.
-async function releaseAssets(version: string): Promise<Map<string, string>> {
-	try {
-		const res = await fetch(`${REPO}/releases/expanded_assets/v${version}`, {
-			headers: { 'user-agent': 'namecada-site' },
-			signal: AbortSignal.timeout(5000)
-		});
-		if (!res.ok) return new Map();
-		const html = await res.text();
-		const assets = new Map<string, string>();
-		const pattern = /href="([^"]+\/releases\/download\/[^"]+\/([^"/]+))"/g;
-		for (const match of html.matchAll(pattern)) {
-			assets.set(match[2], new URL(match[1], REPO).href);
-		}
-		return assets;
-	} catch {
-		return new Map();
-	}
-}
-
-// resolveRelease follows `releases/latest` to the tag (no API call, so no rate
-// limit), then lists the files actually attached to it: the Android APKs, the
-// desktop installers when that workflow has run, and the checksum file.
 export async function resolveRelease(): Promise<Release | null> {
 	const manifestUrl = process.env.RELEASE_MANIFEST_URL?.trim();
 	if (manifestUrl) return releaseFromManifest(manifestUrl);
-
-	try {
-		const res = await fetch(LATEST_PAGE, {
-			redirect: 'follow',
-			headers: { 'user-agent': 'namecada-site' },
-			signal: AbortSignal.timeout(5000)
-		});
-		const version = res.url.match(/\/releases\/tag\/v([^/]+)$/)?.[1];
-		if (!version) return null;
-
-		const assets = await releaseAssets(version);
-		const base = `${REPO}/releases/download/v${version}`;
-		const names = assetNames(version);
-		const present: Record<string, boolean> = {};
-		const url = (key: AssetKey) => {
-			present[key] = assets.has(names[key]);
-			return assets.get(names[key]) ?? `${base}/${names[key]}`;
-		};
-		return {
-			version,
-			page: res.url,
-			universal: url('universal'),
-			arm64: url('arm64'),
-			linux: url('linux'),
-			macos: url('macos'),
-			windows: url('windows'),
-			sums: url('sums'),
-			present
-		};
-	} catch {
-		return null;
-	}
+	return stableRelease();
 }
 
 export const RELEASE_PAGE = LATEST_PAGE;

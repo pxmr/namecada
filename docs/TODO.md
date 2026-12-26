@@ -32,10 +32,8 @@ a paragraph belongs in the issue tracker.
   SmartScreen warns about the unknown publisher. SignPath is free for accepted
   open-source projects; Azure Artifact Signing (formerly Trusted Signing) is
   the paid route (~$9.99/month; organization/individual geography limits apply).
-- **Stable asset aliases.** Upload `namecada-universal.apk` and
-  `namecada-arm64-v8a.apk` (plus `.sha256`) with every release, then point the
-  site at `releases/latest/download/<name>` and drop the build-time redirect
-  resolution and the `release: published` site rebuild.
+- **Flip the desktop flags in `apps/site/src/lib/release.ts`** once the first
+  desktop release carrying its stable aliases is published.
 
 ## Distribution
 

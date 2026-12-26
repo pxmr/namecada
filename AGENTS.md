@@ -116,8 +116,9 @@ deps:audit` runs the same advisory checks as CI. Bump, verify and commit by
 hand; workflow actions stay pinned to SHAs and are updated the same way.
 
 Releases are separate workflows: `android.yml` and `desktop.yml` on a `v*` tag,
-and `site.yml` on pushes to `main` plus `release: published` (the APK links are
-resolved at build time). See `docs/distribution.md`.
+and `site.yml` on pushes to `main`. The site links stable
+`releases/latest/download` aliases, so it does not rebuild on release. See
+`docs/distribution.md`.
 
 ## Web platform
 

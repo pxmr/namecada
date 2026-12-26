@@ -55,32 +55,32 @@ itself. The universal APK is the safe default; the per-ABI files exist
 because a store may cap the download size - a universal build is about 24 MB,
 arm64 alone about 7 MB.
 
-The site links the APKs directly. Since the asset names carry the version, the
-build follows `releases/latest` to the current tag and bakes the asset URLs, so
-the page stays static (no runtime API call); `site.yml` also runs on
-`release: published` to refresh them.
+The site links stable aliases from the latest release directly, so no release
+lookup or rebuild is needed: `releases/latest/download/namecada-universal.apk`,
+`namecada-arm64-v8a.apk`, `namecada-linux-x86_64.AppImage`,
+`namecada-macos-universal.dmg`, `namecada-windows-x86_64-setup.exe` and
+`SHA256SUMS`. Every workflow uploads those aliases next to the versioned files.
+Assets are also named `namecada-<version>-<abi>.apk`, with the ABI as Android
+spells it (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) plus a
+`.sha256` next to each and an `.idsig` for incremental installs. Tauri's splits
+are called `arm`/`arm64`; the signing step maps them. An Obtainium filter of
+`arm64-v8a` is therefore enough to pin the right asset.
 
-Assets are named `namecada-<version>-<abi>.apk`, with the ABI as Android spells
-it (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) plus a `.sha256`
-next to each and an `.idsig` for incremental installs. Tauri's splits are called
-`arm`/`arm64`; the signing step maps them. An Obtainium filter of `arm64-v8a`
-is therefore enough to pin the right asset.
-
-Because the site bakes the latest tag's APK URLs, every release must carry the
-Android assets: a desktop-only release would become the latest tag and the
-site's APK links would 404. `desktop.yml` publishes to the same tag, so both
-workflows run on every release.
+Because the site links stable aliases from the latest release, every release
+must carry the Android and desktop assets: a partial or desktop-only release
+would leave a `releases/latest/download` alias missing. `desktop.yml` publishes
+to the same tag, so both workflows run on every release.
 
 ## Desktop releases
 
 `.github/workflows/desktop.yml` builds on a `v*` tag, on native runners -
 Tauri cannot cross-compile:
 
-| runner | artifact |
-| --- | --- |
-| `ubuntu-22.04` | `namecada-<version>-linux-x86_64.AppImage` |
-| `macos-14` | `namecada-<version>-macos-universal.dmg` (universal) |
-| `windows-latest` | `namecada-<version>-windows-x86_64-setup.exe` (NSIS) |
+| runner | versioned artifact | stable alias |
+| --- | --- | --- |
+| `ubuntu-22.04` | `namecada-<version>-linux-x86_64.AppImage` | `namecada-linux-x86_64.AppImage` |
+| `macos-14` | `namecada-<version>-macos-universal.dmg` (universal) | `namecada-macos-universal.dmg` |
+| `windows-latest` | `namecada-<version>-windows-x86_64-setup.exe` (NSIS) | `namecada-windows-x86_64-setup.exe` |
 
 Each build also emits the updater bundle and its `.sig`: the AppImage itself,
 `Namecada.app.tar.gz` on macOS, and the NSIS installer on Windows. The tag is

@@ -2,7 +2,8 @@ name: Desktop
 
 # Desktop bundles are built only on a tag: macOS minutes are expensive, and a
 # push has nothing to publish. The same tag also carries the Android APKs; the
-# site resolves `releases/latest`, so every release must include both.
+# site links stable aliases from the latest release, so every release must
+# include both.
 on:
   push:
     tags: ['v*']
@@ -127,15 +128,18 @@ jobs:
           case "$slug" in
             linux-x86_64)
               cp "$bundle"/appimage/*.AppImage "staging/namecada-$VERSION-linux-x86_64.AppImage"
+              cp "$bundle"/appimage/*.AppImage "staging/namecada-linux-x86_64.AppImage"
               cp "$bundle"/appimage/*.AppImage.sig "staging/namecada-$VERSION-linux-x86_64.AppImage.sig"
               ;;
             macos-universal)
               cp "$bundle"/dmg/*.dmg "staging/namecada-$VERSION-macos-universal.dmg"
+              cp "$bundle"/dmg/*.dmg "staging/namecada-macos-universal.dmg"
               cp "$bundle"/macos/*.app.tar.gz "staging/namecada-$VERSION-macos-universal.app.tar.gz"
               cp "$bundle"/macos/*.app.tar.gz.sig "staging/namecada-$VERSION-macos-universal.app.tar.gz.sig"
               ;;
             windows-x86_64)
               cp "$bundle"/nsis/*-setup.exe "staging/namecada-$VERSION-windows-x86_64-setup.exe"
+              cp "$bundle"/nsis/*-setup.exe "staging/namecada-windows-x86_64-setup.exe"
               cp "$bundle"/nsis/*-setup.exe.sig "staging/namecada-$VERSION-windows-x86_64-setup.exe.sig"
               ;;
           esac

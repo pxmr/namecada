@@ -23,9 +23,9 @@ import type {
 // image the site lives at /site and the fixtures at /fixtures.
 const FIXTURES = path.resolve(process.cwd(), '../../fixtures');
 
-// The release lookup runs at build time and is memoized across prerendered
-// pages; its fallback points at the release page so a failed lookup still
-// links somewhere useful.
+// The default release is the stable `releases/latest/download` alias set
+// (see release.ts), so no network lookup runs at build time. The fallback
+// points at the release page if a custom RELEASE_MANIFEST_URL lookup fails.
 const latest = `${REPO}/releases/latest`;
 const fallbackRelease: Release = {
 	version: null,
@@ -36,7 +36,7 @@ const fallbackRelease: Release = {
 	macos: latest,
 	windows: latest,
 	sums: latest,
-	// If the build-time lookup fails, the buttons still open the release page.
+	// If the manifest override fails, the buttons still open the release page.
 	present: {
 		universal: true,
 		arm64: true,
