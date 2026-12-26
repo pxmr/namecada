@@ -28,7 +28,7 @@ Rust commands need `cargo` on `PATH`. Desktop checks use `apps/desktop/src-tauri
 
 | Command | What it does |
 | --- | --- |
-| `npm run verify` | web check/test/lint + extension build + Rust fmt/clippy/test |
+| `npm run verify` | app check/test/lint + extension build + Rust fmt/clippy/test |
 | `npm run site:build` | static SvelteKit build into `apps/site/build` |
 | `npm run site:check` | build-time SEO checks (titles, canonicals, H1, JSON-LD, sitemap, robots, internal links, allowlisted source copy) |
 | `cargo test -p namecada --bin namecada-mcp` | local MCP server protocol/tool tests |

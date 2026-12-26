@@ -4,9 +4,9 @@
 	"version": "0.9.1",
 	"identifier": "com.namecada.app",
 	"build": {
-		"beforeDevCommand": "npm --prefix ../.. run dev:web",
+		"beforeDevCommand": "npm --prefix ../.. run app:dev:web",
 		"devUrl": "http://localhost:5221",
-		"beforeBuildCommand": "npm --prefix ../.. run build",
+		"beforeBuildCommand": "npm --prefix ../.. run app:build",
 		"frontendDist": "../../web/dist"
 	},
 	"plugins": {

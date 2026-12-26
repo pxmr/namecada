@@ -50,21 +50,27 @@ repository; see `docs/architecture.md#hosts`.
 
 ## Commands
 
-Install once (also wires git hooks): `npm install`.
+Install the root once (also wires git hooks): `npm install`. The site has its
+own lockfile; `npm run dev`, `npm run build` and the `site:*` scripts also need
+`npm --prefix apps/site install`.
 
-Root scripts (run from the repo root):
+Root scripts (run from the repo root). Bare commands cover both hosts or the
+whole repo; `app:*` targets the web app, `site:*` targets `namecada.com`.
 
 | Command | Does |
 | --- | --- |
-| `npm run dev` | Vite dev server **and** the Rust development server, concurrently |
-| `npm run dev:web` | Vite only |
-| `npm run dev:host` | Proxied mode: fixed web port `5220` for the local dev proxy and phone |
-| `npm run build` / `npm run preview` | Production build / preview |
-| `npm test` | Vitest (web) |
-| `npm run check` | svelte-check + tsc |
-| `npm run lint` | prettier --check + eslint |
-| `npm run format` | prettier --write + cargo fmt |
-| `npm run verify` | web check/test/lint + Rust fmt/clippy/test |
+| `npm run dev` | app and site dev servers, concurrently (`app:dev` + `site:dev`) |
+| `npm run app:dev` | Vite dev server **and** the Rust development server, concurrently |
+| `npm run app:dev:web` | Vite only |
+| `npm run app:dev:host` | Proxied mode: fixed web port `5220` for the local dev proxy and phone |
+| `npm run app:build` / `npm run app:preview` | App production build / preview |
+| `npm run app:test` | Vitest (web) |
+| `npm run app:check` | svelte-check + tsc |
+| `npm run app:lint` | prettier --check + eslint |
+| `npm run app:format` | prettier --write (web) |
+| `npm run build` | app and site production builds |
+| `npm run format` | app prettier --write + cargo fmt |
+| `npm run verify` | app check/test/lint + extension build + Rust fmt/clippy/test |
 | `npm run rust:test` | `cargo test` for the Rust workspace |
 | `npm run rust:fmt:check` | Rust formatting check |
 | `npm run rust:clippy` | Rust lints |
@@ -75,7 +81,7 @@ Root scripts (run from the repo root):
 | `npm run inventory` | regenerate `fixtures/inventory.json`, the provider ids the site reads |
 | `npm run cors` | live-check which providers a browser could read (CORS headers + DoH); promotes nothing |
 | `npm run specs` | regenerate `fixtures/status-specs.json`, the table the extension executes |
-| `npm run extension:build` | build the Chrome prototype into `apps/extension/dist` |
+| `npm run extension:build` | build the Chrome extension into `apps/extension/dist` |
 | `npm run extension:check` | typecheck the extension source |
 | `npm run deps:check` | list outdated npm packages and Cargo crates (`cargo update --dry-run`) |
 | `npm run deps:audit` | audit shipped npm deps and both Cargo lockfiles (needs `cargo-audit`) |

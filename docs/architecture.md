@@ -243,38 +243,43 @@ shell or `source "$HOME/.cargo/env"`). The workspace pins stable Rust in
 `rust-toolchain.toml`.
 
 ```sh
-npm install        # installs the web workspace + git hooks
-npm run dev        # Vite + the development server
-npm run dev:host # proxied mode: fixed port for the local dev proxy and phone
-npm run build      # single-file app build
-npm test           # vitest
-npm run check      # svelte-check + tsc
-npm run lint       # prettier --check + eslint
-npm run format     # prettier --write + cargo fmt
-npm run verify     # web check/test/lint + Rust fmt/clippy/test
-npm run rust:test  # Rust tests
-npm run rust:clippy  # Rust lints
-npm run rust:build  # release build
-npm run rust:serve  # development NDJSON server on 127.0.0.1:8080
+npm install            # installs the web workspace + git hooks
+npm --prefix apps/site install  # needed for bare `dev`/`build` and site scripts
+npm run dev            # app + site dev servers
+npm run app:dev        # app: Vite + the development server
+npm run app:dev:host   # proxied mode: fixed port for the local dev proxy and phone
+npm run app:build      # single-file app build
+npm run build          # app + site production builds
+npm run app:test       # vitest
+npm run app:check      # svelte-check + tsc
+npm run app:lint       # prettier --check + eslint
+npm run app:format     # prettier --write (web)
+npm run format         # app prettier --write + cargo fmt
+npm run verify         # app check/test/lint + Rust fmt/clippy/test
+npm run rust:test     # Rust tests
+npm run rust:clippy   # Rust lints
+npm run rust:build    # release build
+npm run rust:serve    # development NDJSON server on 127.0.0.1:8080
 ```
 
 A husky `pre-commit` hook (installed by `npm install` via the `prepare`
 script) runs lint-staged, which formats and lints staged web files
 (prettier + eslint) and formats staged Rust files with `cargo fmt`.
 
-`npm run dev` starts the Vite app and the development server. The app calls `/v1` on
+`npm run app:dev` starts the Vite app and the development server. The app calls `/v1` on
 its own origin and Vite proxies that to `serve` on `:8080`, so no CORS setup is
-needed and Vite can fall back to another port. Use `npm run dev:web` when the
+needed and Vite can fall back to another port. Use `npm run app:dev:web` when the
 server is already running separately.
 
-`npm run dev:host` is the proxied mode. It starts the same two processes but binds
+`npm run app:dev:host` is the proxied mode. It starts the same two processes but binds
 the web app to `127.0.0.1:5220` so a machine-level dev proxy can expose it on a
 local hostname; a phone reaches the same URL through one `adb reverse`. The Rust
 `serve` on `:8080` stays Vite's proxy target as before.
 
 The site is a separate, smaller project: `npm --prefix apps/site install` once,
 then `npm run site:dev` (hot reload on `:5222`) or `npm run site:dev:host`
-(loopback, so a dev proxy can route a hostname to it). `npm run site:build`
+(loopback, so a dev proxy can route a hostname to it). Bare `npm run dev` runs
+the app and site dev servers together. `npm run site:build`
 writes `apps/site/build`, which is the only thing the nginx image copies; the
 routes are prerendered by SvelteKit and hydrated by the client router. Pages
 load their data from `fixtures/` (the provider ids in `inventory.json`, the

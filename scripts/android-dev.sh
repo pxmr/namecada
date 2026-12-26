@@ -52,7 +52,7 @@ if [ "$mode" = "host" ]; then
 	fi
 	config=(
 		--config
-		'{"build":{"devUrl":"http://namecada.localhost:7357","beforeDevCommand":"npm --prefix ../.. run dev:host"}}'
+		'{"build":{"devUrl":"http://namecada.localhost:7357","beforeDevCommand":"npm --prefix ../.. run app:dev:host"}}'
 	)
 fi
 

@@ -20,7 +20,7 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 - `namecada.com`: static SvelteKit site: landing/search, four category hubs (domains, usernames, packages, Web3), the source catalogue with curated source pages, comparisons, guides, fixture-derived research, press/legal pages and the local-first MCP docs. Prerendered to static files; the web checker runs the CORS-readable subset (99 of 520).
 - Android: signed APK releases on the [releases page](https://github.com/pxmr/namecada/releases) (v0.9.1, 9 Dec 2026); no iOS build.
 - Desktop: Tauri shell in `apps/desktop`; installers are published through the desktop workflow as builds ship. See [`docs/distribution.md`](docs/distribution.md).
-- Chrome extension prototype: generated status-only checker in `apps/extension`; store release is being prepared. See [`docs/extension.md`](docs/extension.md).
+- Chrome extension: generated status-only MV3 checker in `apps/extension`; store release is being prepared. See [`docs/extension.md`](docs/extension.md).
 - Local-first MCP server: `namecada-mcp` (stdio JSON-RPC) exposes `check_name`, `list_sources`, `get_source` to assistants and coding agents; docs at `/mcp`.
 
 ## Documentation
@@ -28,7 +28,7 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 - [Sources](docs/sources.md): every source, the request it makes and the rule behind its verdict.
 - [Architecture](docs/architecture.md): engine, adapters, caching, fixtures and how to add a source.
 - [Surfaces](docs/surfaces.md): the capability ladder from web page to extension to app, and the optional API.
-- [Extension prototype](docs/extension.md): the status-only Chrome build and how to load it.
+- [Chrome extension](docs/extension.md): the status-only MV3 build and how to load it.
 - [Platform backlog](docs/platforms.md): candidates and per-source notes.
 - [Android setup](docs/android.md): SDK, NDK and Rust target for the mobile build.
 - [Distribution](docs/distribution.md): tagged releases, the signing key and the store listings.
@@ -39,13 +39,15 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 Rust commands need `cargo` on `PATH` (rustup; `rust-toolchain.toml` pins stable).
 
 ```sh
-npm install            # installs the web workspace and git hooks
-npm run dev            # Vite plus the development server
-npm run verify         # check, test, lint, cargo fmt/clippy/test
-npm run site:build     # build the static site into apps/site/build
-npm run site:preview   # preview the built site at http://127.0.0.1:4173
-npm run site:check     # site typecheck + SEO checks against an existing build
-npm run site:verify    # site typecheck + build + SEO/schema/sitemap/internal-link checks
+npm install                  # installs the web workspace and git hooks
+npm --prefix apps/site install
+npm run dev                  # app + site dev servers
+npm run app:dev              # app: Vite plus the development server
+npm run verify               # check, test, lint, cargo fmt/clippy/test
+npm run site:build           # build the static site into apps/site/build
+npm run site:preview         # preview the built site at http://127.0.0.1:4173
+npm run site:check           # site typecheck + SEO checks against an existing build
+npm run site:verify          # site typecheck + build + SEO/schema/sitemap/internal-link checks
 ```
 
 Run the local-first MCP server after building the workspace:

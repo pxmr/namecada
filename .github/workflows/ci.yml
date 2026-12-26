@@ -35,7 +35,7 @@ jobs:
       # pass lives in the `desktop` job below, so the two jobs together cover
       # everything `npm run verify` does locally.
       - run: npm run verify:ci
-      - run: npm run build
+      - run: npm run app:build
 
   site:
     runs-on: ubuntu-latest
@@ -78,7 +78,7 @@ jobs:
       - run: npm ci
       # `generate_context!` embeds the built frontend, so dist/ has to exist
       # before the shell compiles.
-      - run: npm run build
+      - run: npm run app:build
 
       - run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
       - run: cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets -- -D warnings

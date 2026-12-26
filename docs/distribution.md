@@ -218,13 +218,13 @@ Builds:
       - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
       - cargo install cargo-ndk tauri-cli --locked
       - npm ci
-      - npm run build
+      - npm run app:build
       - export ANDROID_HOME=$$SDK$$ NDK_HOME=$$NDK$$
       - (cd apps/desktop && npx tauri android init --ci)
       - (cd apps/desktop && npx tauri icon src-tauri/icons/app-icon-manifest.json)
     build:
       - export ANDROID_HOME=$$SDK$$ NDK_HOME=$$NDK$$
-      - npm run build
+      - npm run app:build
       - (cd apps/desktop && npx tauri android build --apk)
     output: apps/desktop/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
     ndk: 27.0.12077973
