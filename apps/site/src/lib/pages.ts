@@ -96,7 +96,7 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
-			'Status-only browser checker.',
+			'Browser checker for status, RDAP and DNS sources.',
 			actions([downloadButton('', 'Add to Chrome', false, false)])
 		)}
 	</ul>
@@ -291,36 +291,37 @@ export function windows(data: SiteData): SitePage {
 }
 
 export function extension(data: SiteData): SitePage {
+	const covered = data.status + data.rdapCount + data.dnsCount;
+	const custom = data.checked - covered;
+	const description = `The Namecada Chrome extension checks ${covered} status, RDAP and DNS sources in the browser. See its status and use the web checker or app while the store release is prepared.`;
 	return {
 		path: '/extension',
 		title: 'Namecada for Chrome: name checker extension',
-		description:
-			'The Namecada Chrome extension checks status-only sources in the browser. See its status and use the web checker or app while the store release is prepared.',
+		description,
 		schema: graph(
 			organization(),
 			website(),
 			webPage({
 				path: '/extension',
 				title: 'Namecada for Chrome: name checker extension',
-				description:
-					'The Namecada Chrome extension checks status-only sources in the browser. See its status and use the web checker or app while the store release is prepared.',
+				description,
 				updated: UPDATED
 			})
 		),
 		main: `<main id="main-content">
 	<h1>Namecada for Chrome</h1>
 	<p class="note">The Chrome extension is being prepared for release in the coming days. Until it is in the store, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
-	<p>A Chrome extension that checks the ${data.status} status-only sources from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
+	<p>A Chrome extension that checks ${covered} of the ${data.checked} sources (${data.status} status-only, ${data.rdapCount} RDAP domains and ${data.dnsCount} DNS namespaces) from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
 
 	<h2>What it covers</h2>
-	<p>${data.status} of the ${data.checked} checked sources. The custom providers (including RDAP domains) and the DNS sources need the app; the extension reads the generated status-only table.</p>
+	<p>${covered} of the ${data.checked} checked sources. The remaining ${custom} custom providers need the app; the extension reads the generated status, RDAP and DNS tables.</p>
 	<p>Browse the <a href="/sources">source catalogue</a> to see which sources the browser checker can read today (${data.web} of ${data.checked}) and which need the app.</p>
 
 	<h2>Permissions</h2>
-	<p>The extension asks only for the status request hosts in the generated table, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store listing documents every permission.</p>
+	<p>The extension asks only for the status request hosts in the generated table, the RDAP registry bases, the DoH resolver for DNS lookups, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store listing documents every permission.</p>
 
 	<h2>Why it exists</h2>
-	<p>The web checker runs the readable subset; host permissions lift the CORS limit for every status source. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>
+	<p>The web checker runs the readable subset; host permissions lift the CORS limit for status and RDAP sources and allow DoH DNS lookups. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>
 
 	<p>Build the extension from the repository with <code>npm run extension:build</code> and load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.</p>
 </main>`
@@ -434,8 +435,8 @@ export function privacy(): SitePage {
 	<h2>The extension</h2>
 	<p>
 		The extension sends each check to the source, from your browser, using the host
-		permissions you grant it for the status sources. It sends nothing to Namecada, uses no
-		cookies or referrer, and stores no history.
+		permissions you grant it for the status, RDAP and DNS sources it checks. It sends
+		nothing to Namecada, uses no cookies or referrer, and stores no history.
 	</p>
 
 	<h2>This site and cookieless analytics</h2>

@@ -21,6 +21,13 @@ fn status_specs_fixture_is_current() {
                 "tld": tld,
                 "base": base,
             }))
+            .collect::<Vec<_>>(),
+        "dns": namecada_core::dns_hosts()
+            .iter()
+            .map(|(id, host)| serde_json::json!({
+                "id": id,
+                "host": host,
+            }))
             .collect::<Vec<_>>()
     });
 

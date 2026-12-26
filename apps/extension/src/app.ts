@@ -2,7 +2,7 @@
 // is one generic fetch-and-map loop, not a copy of the Rust adapter.
 
 import { checked, sources, total } from './data.js';
-import type { ExtensionSpec } from './data.js';
+import type { DnsSpec, ExtensionSpec, RdapSpec, StatusSpec } from './data.js';
 
 type Status = 'available' | 'taken' | 'unknown' | 'invalid';
 
@@ -12,8 +12,15 @@ interface CheckResult {
 	url: string;
 }
 
+interface DohResponse {
+	Status?: number;
+	Answer?: unknown[];
+}
+
 const CONCURRENCY = 8;
 const TIMEOUT_MS = 10_000;
+const DOH_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
+const RESERVED_DOMAINS = new Set(['example', 'test', 'invalid', 'localhost']);
 
 const CHARS: Record<string, RegExp> = {
 	ldh: /^[a-z0-9-]+$/i,
@@ -97,34 +104,112 @@ async function checkOne(spec: ExtensionSpec, label: string): Promise<CheckResult
 		return { status: 'invalid', detail: 'not valid here', url: pageUrl(source, name) };
 	}
 
+	if (spec.kind === 'dns') return checkDns(spec, name);
+	if (spec.kind === 'rdap') return checkRdap(spec, name);
+	return checkStatus(spec, name);
+}
+
+function checkStatus(spec: StatusSpec, name: string): Promise<CheckResult> {
 	const url = spec.request.replace('%s', name);
+	return fetchStatus(url, spec.accept, spec.available, spec.taken, url);
+}
+
+function checkRdap(spec: RdapSpec, name: string): Promise<CheckResult> {
+	const page = pageUrl(spec.source, name);
+	if (RESERVED_DOMAINS.has(name)) {
+		return Promise.resolve({ status: 'taken', detail: 'reserved', url: page });
+	}
+	const url = `${spec.base}domain/${name}.${spec.tld}`;
+	return fetchStatus(url, 'application/json', [404], [200], page);
+}
+
+async function fetchStatus(
+	url: string,
+	accept: string | undefined,
+	available: number[],
+	taken: number[],
+	link: string
+): Promise<CheckResult> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
 	try {
 		const response = await fetch(url, {
-			headers: spec.accept ? { Accept: spec.accept } : {},
+			headers: accept ? { Accept: accept } : {},
 			redirect: 'follow',
 			credentials: 'omit',
 			referrerPolicy: 'no-referrer',
 			cache: 'no-store',
 			signal: controller.signal
 		});
-		const status: Status = spec.taken.includes(response.status)
+		const status: Status = taken.includes(response.status)
 			? 'taken'
-			: spec.available.includes(response.status)
+			: available.includes(response.status)
 				? 'available'
 				: 'unknown';
-		return { status, detail: String(response.status), url };
+		return { status, detail: String(response.status), url: link };
 	} catch (error) {
 		return {
 			status: 'unknown',
 			detail:
 				error instanceof Error && error.name === 'AbortError' ? 'timed out' : 'request failed',
-			url
+			url: link
 		};
 	} finally {
 		clearTimeout(timer);
+	}
+}
+
+async function queryDns(host: string, type: 'A' | 'AAAA'): Promise<DohResponse> {
+	const url = `${DOH_ENDPOINT}?name=${encodeURIComponent(host)}&type=${type}`;
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+	try {
+		const response = await fetch(url, {
+			headers: { Accept: 'application/dns-json' },
+			credentials: 'omit',
+			referrerPolicy: 'no-referrer',
+			cache: 'no-store',
+			signal: controller.signal
+		});
+		if (!response.ok) throw new Error(`DoH HTTP ${response.status}`);
+		const body = (await response.json()) as DohResponse;
+		if (typeof body.Status !== 'number') throw new Error('DoH response missing Status');
+		return body;
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
+async function checkDns(spec: DnsSpec, name: string): Promise<CheckResult> {
+	const host = `${name}.${spec.host}`;
+	const page = pageUrl(spec.source, name);
+	try {
+		const a = await queryDns(host, 'A');
+		if (a.Status === 3) return { status: 'available', detail: 'NXDOMAIN', url: page };
+		if (a.Status !== 0) {
+			return { status: 'unknown', detail: `DoH status ${a.Status}`, url: page };
+		}
+		if (Array.isArray(a.Answer) && a.Answer.length > 0) {
+			return { status: 'taken', detail: 'A', url: page };
+		}
+
+		const aaaa = await queryDns(host, 'AAAA');
+		if (aaaa.Status === 3) return { status: 'available', detail: 'NXDOMAIN', url: page };
+		if (aaaa.Status !== 0) {
+			return { status: 'unknown', detail: `DoH status ${aaaa.Status}`, url: page };
+		}
+		if (Array.isArray(aaaa.Answer) && aaaa.Answer.length > 0) {
+			return { status: 'taken', detail: 'AAAA', url: page };
+		}
+		return { status: 'available', detail: 'NODATA', url: page };
+	} catch (error) {
+		return {
+			status: 'unknown',
+			detail:
+				error instanceof Error && error.name === 'AbortError' ? 'timed out' : 'request failed',
+			url: page
+		};
 	}
 }
 

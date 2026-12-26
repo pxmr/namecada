@@ -1,4 +1,62 @@
 {
+  "dns": [
+    {
+      "host": "eu.org",
+      "id": "euorg"
+    },
+    {
+      "host": "duckdns.org",
+      "id": "duckdns"
+    },
+    {
+      "host": "no-ip.org",
+      "id": "noip"
+    },
+    {
+      "host": "dynv6.net",
+      "id": "dynv6"
+    },
+    {
+      "host": "noted.lol",
+      "id": "notedlol"
+    },
+    {
+      "host": "is-a-good.dev",
+      "id": "isagooddev"
+    },
+    {
+      "host": "pages.dev",
+      "id": "pagesdev"
+    },
+    {
+      "host": "fly.dev",
+      "id": "fly"
+    },
+    {
+      "host": "ddns.net",
+      "id": "ddnsnet"
+    },
+    {
+      "host": "ddnsfree.com",
+      "id": "dynu"
+    },
+    {
+      "host": "ddnsgeek.com",
+      "id": "ddnsgeek"
+    },
+    {
+      "host": "hopto.org",
+      "id": "hopto"
+    },
+    {
+      "host": "myftp.org",
+      "id": "myftp"
+    },
+    {
+      "host": "zapto.org",
+      "id": "zapto"
+    }
+  ],
   "rdap": [
     {
       "base": "https://rdap.verisign.com/com/v1/",

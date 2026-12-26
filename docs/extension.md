@@ -7,11 +7,13 @@ cannot.
 
 ## Coverage
 
-`npm run specs` exports the status table from Rust, and the extension executes
-it generically: one `fetch`, then the code map. That covers **451 of the 520**
-checked sources with no duplicated provider rules. The 56 custom providers and
-the 14 DNS sources need the app; RDAP domains and DoH are the obvious next
-additions if this ships.
+`npm run specs` exports the status, RDAP and DNS tables from Rust, and the
+extension executes them generically: one `fetch` then the code map, an RDAP
+request, or a DoH lookup. That covers **486 of the 520** checked sources with no
+duplicated provider rules. The 34 custom providers need the app.
+
+DoH uses Cloudflare's JSON resolver (`cloudflare-dns.com`) for A and AAAA
+lookups; RDAP follows the generated registry bases.
 
 ## Build and load
 
@@ -32,11 +34,12 @@ status source or a changed code map); a core test fails when it drifts.
 
 `npm run extension:build` scopes `host_permissions` to the exact status request
 hosts in the generated table, wildcard subdomains for per-name hosts
-(`https://name.blogspot.com` and friends), and the redirect targets observed
-in the fixtures plus a live smoke check. Redirect hops are kept in
-`REDIRECT_HOSTS` in `apps/extension/scripts/build.ts`; extend that list when a
-source starts redirecting to a new host. The extension sends no cookies, no
-referrer, and no data to Namecada.
+(`https://name.blogspot.com` and friends), the RDAP registry bases, the DoH
+endpoint, and the redirect targets observed in the fixtures plus a live smoke
+check. Redirect hops are kept in `REDIRECT_HOSTS` in
+`apps/extension/scripts/build.ts`; extend that list when a source starts
+redirecting to a new host. The extension sends no cookies, no referrer, and no
+data to Namecada.
 
 ## Chrome Web Store listing
 
@@ -54,33 +57,34 @@ the package.
 Dashboard fields:
 
 - Name: Namecada
-- Summary: Check a name across status-only sources from your browser.
+- Summary: Check a name across status, RDAP and DNS sources from your browser.
 - Category: Productivity
 - Language: English
 - Privacy policy URL: `https://namecada.com/privacy`
-- Single purpose: check whether one name exists across status-only username,
-  package registry and web profile sources.
+- Single purpose: check whether one name exists across status, RDAP domain and
+  DNS sources.
 - Description:
 
-  > Check whether a name exists across 451 status-only sources — usernames,
-  > package registries and web profiles — directly from Chrome. Enter one name
-  > and the extension queries each source from your browser, then shows
-  > available, taken, unknown or invalid. No account and no Namecada server:
-  > requests go straight to the sources with no cookies or referrer, and
-  > nothing is sent to Namecada. The extension does not read or modify pages.
-  > The desktop app adds custom providers, RDAP domains and checks the browser
-  > cannot reach; see namecada.com/download.
+  > Check whether a name exists across 486 sources — status-only usernames and
+  > package registries, 21 RDAP domain registries and 14 DNS namespaces —
+  > directly from Chrome. Enter one name and the extension queries each source
+  > from your browser, then shows available, taken, unknown or invalid. No
+  > account and no Namecada server: requests go straight to the sources with no
+  > cookies or referrer, and nothing is sent to Namecada. The extension does not
+  > read or modify pages. The desktop app adds the remaining custom providers
+  > and checks the browser cannot reach; see namecada.com/download.
 
 Permission justification:
 
 > Host permissions are used only to send one GET request from the extension
 > page to each status-only source endpoint in the generated table (451
-> sources) and follow redirects to the source's canonical host. Per-name hosts
-> (for example `*.blogspot.com`, `*.substack.com`) are wildcarded because the
-> hostname contains the checked name. There are no content scripts; the
-> extension does not read or modify browsing activity. It sends no cookies or
-> referrer and sends nothing to Namecada. Removing a host breaks that source's
-> check.
+> sources), the 21 RDAP registry bases, the Cloudflare DoH resolver for the 14
+> DNS namespaces, and follow redirects to the source's canonical host.
+> Per-name hosts (for example `*.blogspot.com`, `*.substack.com`) are
+> wildcarded because the hostname contains the checked name. There are no
+> content scripts; the extension does not read or modify browsing activity. It
+> sends no cookies or referrer and sends nothing to Namecada. Removing a host
+> breaks that source's check.
 
 Privacy tab notes:
 

@@ -37,10 +37,10 @@ repository; see `docs/architecture.md#hosts`.
   Its own package with its own lockfile (`npm --prefix apps/site install`),
   deliberately outside the root workspace so the image build stays small. No
   backend: the product is the app, and checks run on the device.
-- `apps/extension/` - a Chrome MV3 TypeScript prototype for the status-only
-  sources. It is generated from `fixtures/` and executes
-  `fixtures/status-specs.json` generically; no provider rule is restated in
-  extension code. See `docs/extension.md`.
+- `apps/extension/` - a Chrome MV3 TypeScript extension for the generated
+  status, RDAP and DNS sources. It is generated from `fixtures/` and executes
+  `fixtures/status-specs.json` generically; no per-provider rule is restated
+  in extension code. See `docs/extension.md`.
 - `fixtures/` - captured source inventory plus raw HTTP snapshots. These are a
   frozen parity oracle; `npm run capture` records new ones. See
   `fixtures/README.md`.

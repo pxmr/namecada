@@ -1,6 +1,7 @@
-// The extension is generated from the same fixtures the app uses: the status
-// table comes from Rust (`npm run specs`), the source metadata and the checked
-// count from `fixtures/`. Nothing here restates a provider rule.
+// The extension is generated from the same fixtures the app uses: the status,
+// RDAP and DNS tables come from Rust (`npm run specs`), the source metadata
+// and the checked count from `fixtures/`. Nothing here restates a provider
+// rule.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -24,21 +25,51 @@ interface SpecFixture {
 	accept?: string;
 }
 
-interface Row {
+interface RdapFixture {
 	id: string;
+	tld: string;
+	base: string;
+}
+
+interface DnsFixture {
+	id: string;
+	host: string;
+}
+
+interface SourceMeta {
+	platformName: string;
+	urlTemplate: string;
+	minLength: number;
+	maxLength: number;
+	chars: string;
+	caseSensitive: boolean;
+}
+
+interface BaseRow {
+	id: string;
+	source: SourceMeta;
+}
+
+interface StatusRow extends BaseRow {
+	kind: 'status';
 	request: string;
 	available: number[];
 	taken: number[];
 	accept?: string;
-	source: {
-		platformName: string;
-		urlTemplate: string;
-		minLength: number;
-		maxLength: number;
-		chars: string;
-		caseSensitive: boolean;
-	};
 }
+
+interface RdapRow extends BaseRow {
+	kind: 'rdap';
+	tld: string;
+	base: string;
+}
+
+interface DnsRow extends BaseRow {
+	kind: 'dns';
+	host: string;
+}
+
+type Row = StatusRow | RdapRow | DnsRow;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
@@ -53,37 +84,66 @@ function read<T>(name: string): T {
 
 const sources = read<{ sources: SourceFixture[] }>('sources.json').sources;
 const inventory = read<{ checked: string[] }>('inventory.json');
-const specs = read<{ specs: SpecFixture[] }>('status-specs.json').specs;
+const table = read<{ specs: SpecFixture[]; rdap: RdapFixture[]; dns: DnsFixture[] }>(
+	'status-specs.json'
+);
 
 const byId = new Map(sources.map((source) => [source.id, source]));
 const seen = new Set<string>();
 const rows: Row[] = [];
 
-for (const spec of specs) {
+function sourceMeta(id: string): SourceMeta | null {
+	const source = byId.get(id);
+	if (!source) {
+		console.warn(`extension: no source row for ${id}`);
+		return null;
+	}
+	return {
+		platformName: source.platformName,
+		urlTemplate: source.urlTemplate,
+		minLength: source.minLength ?? 0,
+		maxLength: source.maxLength ?? 0,
+		chars: source.chars ?? 'ldh',
+		caseSensitive: source.caseSensitive === true
+	};
+}
+
+for (const spec of table.specs) {
 	// One status spec wins per id; the inventory dedups the same way.
 	if (seen.has(spec.id)) continue;
-	const source = byId.get(spec.id);
-	if (!source) {
-		console.warn(`extension: no source row for ${spec.id}`);
-		continue;
-	}
+	const source = sourceMeta(spec.id);
+	if (!source) continue;
 	seen.add(spec.id);
 	rows.push({
+		kind: 'status',
 		id: spec.id,
 		request: spec.request,
 		available: spec.available,
 		taken: spec.taken,
 		accept: spec.accept,
-		source: {
-			platformName: source.platformName,
-			urlTemplate: source.urlTemplate,
-			minLength: source.minLength ?? 0,
-			maxLength: source.maxLength ?? 0,
-			chars: source.chars ?? 'ldh',
-			caseSensitive: source.caseSensitive === true
-		}
+		source
 	});
 }
+
+for (const spec of table.rdap) {
+	if (seen.has(spec.id)) continue;
+	const source = sourceMeta(spec.id);
+	if (!source) continue;
+	seen.add(spec.id);
+	rows.push({ kind: 'rdap', id: spec.id, tld: spec.tld, base: spec.base, source });
+}
+
+for (const spec of table.dns) {
+	if (seen.has(spec.id)) continue;
+	const source = sourceMeta(spec.id);
+	if (!source) continue;
+	seen.add(spec.id);
+	rows.push({ kind: 'dns', id: spec.id, host: spec.host, source });
+}
+
+const statusCount = rows.filter((row) => row.kind === 'status').length;
+const rdapCount = rows.filter((row) => row.kind === 'rdap').length;
+const dnsCount = rows.filter((row) => row.kind === 'dns').length;
 
 // Status requests redirect across hosts (`www.`, canonical domains), and a
 // fetch fails when a redirect leaves the permitted hosts. This list is the
@@ -120,21 +180,29 @@ const REDIRECT_HOSTS = [
 	'www.whatnot.com'
 ];
 
+const DOH_HOST = 'cloudflare-dns.com';
+
 const hostPermissions = new Set<string>();
 for (const row of rows) {
-	const authority = row.request.slice('https://'.length).split('/')[0];
-	if (authority.includes('%s')) {
-		const base = authority.replace(/^%s\./, '');
-		if (base.includes('%s')) {
-			throw new Error(`extension: unsupported wildcard host in ${row.request}`);
+	if (row.kind === 'status') {
+		const authority = row.request.slice('https://'.length).split('/')[0];
+		if (authority.includes('%s')) {
+			const base = authority.replace(/^%s\./, '');
+			if (base.includes('%s')) {
+				throw new Error(`extension: unsupported wildcard host in ${row.request}`);
+			}
+			hostPermissions.add(`https://*.${base}/*`);
+			hostPermissions.add(`https://${base}/*`);
+		} else {
+			const host = new URL(row.request.replace('%s', 'name')).hostname;
+			hostPermissions.add(`https://${host}/*`);
 		}
-		hostPermissions.add(`https://*.${base}/*`);
-		hostPermissions.add(`https://${base}/*`);
-	} else {
-		const host = new URL(row.request.replace('%s', 'name')).hostname;
+	} else if (row.kind === 'rdap') {
+		const host = new URL(row.base).hostname;
 		hostPermissions.add(`https://${host}/*`);
 	}
 }
+if (dnsCount > 0) hostPermissions.add(`https://${DOH_HOST}/*`);
 for (const host of REDIRECT_HOSTS) {
 	// Both schemes: the captured musixmatch hop uses http:// on some replies.
 	hostPermissions.add(host === 'www.musixmatch.com' ? `*://${host}/*` : `https://${host}/*`);
@@ -167,7 +235,7 @@ const manifest = {
 	manifest_version: 3,
 	name: 'Namecada',
 	version: '0.1.0',
-	description: 'Check a name across status-only sources from your browser.',
+	description: 'Check a name across status, RDAP and DNS sources from your browser.',
 	homepage_url: 'https://namecada.com/extension',
 	action: {
 		default_title: 'Check a name',
@@ -190,4 +258,6 @@ writeFileSync(
 		`export const sources = ${JSON.stringify(rows, null, '\t')};\n`
 );
 
-console.log(`extension: ${rows.length} status sources across ${hostPermissions.size} host permissions, dist/ ready`);
+console.log(
+	`extension: ${rows.length} sources (${statusCount} status, ${rdapCount} RDAP, ${dnsCount} DNS) across ${hostPermissions.size} host permissions, dist/ ready`
+);

@@ -10,14 +10,31 @@ export interface ExtensionSource {
 	caseSensitive: boolean;
 }
 
-export interface ExtensionSpec {
+interface BaseSpec {
 	id: string;
+	source: ExtensionSource;
+}
+
+export interface StatusSpec extends BaseSpec {
+	kind: 'status';
 	request: string;
 	available: number[];
 	taken: number[];
 	accept?: string;
-	source: ExtensionSource;
 }
+
+export interface RdapSpec extends BaseSpec {
+	kind: 'rdap';
+	tld: string;
+	base: string;
+}
+
+export interface DnsSpec extends BaseSpec {
+	kind: 'dns';
+	host: string;
+}
+
+export type ExtensionSpec = StatusSpec | RdapSpec | DnsSpec;
 
 export const total: number;
 export const checked: number;

@@ -2,7 +2,7 @@
 	"name": "@namecada/extension",
 	"private": true,
 	"version": "0.0.0",
-	"description": "Chrome prototype for the status-only sources",
+	"description": "Chrome extension for status, RDAP and DNS sources",
 	"type": "module",
 	"engines": {
 		"node": ">=24"

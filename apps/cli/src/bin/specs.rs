@@ -40,7 +40,16 @@ fn run() -> Result<(), Box<dyn Error>> {
             })
         })
         .collect();
-    let document = json!({ "specs": specs, "rdap": rdap });
+    let dns: Vec<_> = namecada_core::dns_hosts()
+        .iter()
+        .map(|(id, host)| {
+            json!({
+                "id": id,
+                "host": host,
+            })
+        })
+        .collect();
+    let document = json!({ "specs": specs, "rdap": rdap, "dns": dns });
     let json = serde_json::to_string_pretty(&document)? + "\n";
     match flags.value("out") {
         Some(path) => std::fs::write(path, json)?,

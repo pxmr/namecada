@@ -11,6 +11,7 @@ import { resolveRelease } from './release';
 import type {
 	Catalogue,
 	CorsRow,
+	DnsSpec,
 	RdapSpec,
 	Release,
 	SiteData,
@@ -61,7 +62,9 @@ function readJson<T>(name: string): T {
 export function catalogue(): Catalogue {
 	const { sources } = readJson<{ sources: SourceFixture[] }>('sources.json');
 	const checked = new Set<string>(readJson<{ checked: string[] }>('inventory.json').checked);
-	const table = readJson<{ specs?: StatusSpec[]; rdap?: RdapSpec[] }>('status-specs.json');
+	const table = readJson<{ specs?: StatusSpec[]; rdap?: RdapSpec[]; dns?: DnsSpec[] }>(
+		'status-specs.json'
+	);
 	const specs = new Map<string, StatusSpec>((table.specs ?? []).map((spec) => [spec.id, spec]));
 	const rdap = new Map<string, RdapSpec>((table.rdap ?? []).map((row) => [row.id, row]));
 	const corsRows = readJson<CorsRow[]>('cors.json');
@@ -102,6 +105,7 @@ export function catalogue(): Catalogue {
 		status: specs.size,
 		specsCount: specs.size,
 		rdapCount: rdap.size,
+		dnsCount: (table.dns ?? []).length,
 		tlds: [...rdap.values()].map((row) => row.tld),
 		web: readableCount()
 	};
@@ -143,6 +147,7 @@ export async function load(): Promise<SiteData> {
 		status: cat.status,
 		specsCount: cat.specsCount,
 		rdapCount: cat.rdapCount,
+		dnsCount: cat.dnsCount,
 		tlds: cat.tlds,
 		corsCounts: cat.corsCounts,
 		web: cat.web,

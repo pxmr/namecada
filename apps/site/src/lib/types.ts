@@ -68,6 +68,11 @@ export interface RdapSpec {
 	tld: string;
 }
 
+export interface DnsSpec {
+	id: string;
+	host: string;
+}
+
 export interface CorsRow {
 	id: string;
 	platform?: string;
@@ -114,6 +119,7 @@ export interface Catalogue {
 	status: number;
 	specsCount: number;
 	rdapCount: number;
+	dnsCount: number;
 	tlds: string[];
 	web: number;
 }
@@ -126,6 +132,7 @@ export interface SiteData {
 	status: number;
 	specsCount: number;
 	rdapCount: number;
+	dnsCount: number;
 	tlds: string[];
 	corsCounts: Record<string, number>;
 	web: number;
