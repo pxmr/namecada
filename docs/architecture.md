@@ -52,9 +52,10 @@ The root Cargo workspace holds both:
 - `packages/core/src/provider.rs` - the `Provider` and `Transport` contracts and
   the result/status types.
 - `packages/core/src/adapters/` - one module per source shape: `status.rs`
-  (verdict is the status code), `api.rs` (JSON/XML/GraphQL endpoints), `page.rs`
-  (server-rendered HTML), `domains.rs` (RDAP), `dns.rs` (wildcard subdomains).
-  `shared.rs` holds the request helpers and `spec.rs` the id → check table.
+  (verdict is the status code), `rules.rs` + `provider-specs.json` (declarative
+  JSON/API/HTML providers shared with the extension), `domains.rs` (RDAP),
+  `dns.rs` (wildcard subdomains). `shared.rs` holds the request helpers and
+  `spec.rs` the id → check table.
 - `packages/core/src/registry.rs` - the compiled registry: live providers and stats.
 - `packages/core/src/engine.rs` - bounded-concurrency scan engine with its one-hour
   verdict cache; streams each result as it resolves. `DEFAULT_CONCURRENCY`
@@ -308,8 +309,9 @@ per surface, so the phone opens the same URLs.
    after editing.
 2. Implement the check in `packages/core`:
    - a status-only source goes in `packages/core/src/adapters/status.rs`;
-   - a JSON/XML/GraphQL source goes in `adapters/api.rs`;
-   - a server-rendered HTML source goes in `adapters/page.rs`;
+   - a custom JSON/API/HTML source adds a rule in
+     `packages/core/src/adapters/provider-specs.json` (shared by Rust and the
+     browser extension);
    - an RDAP or DNS source goes in `adapters/domains.rs` / `adapters/dns.rs`.
 3. Register it in the corresponding spec table.
 4. Add a unit test or capture fixture. Status-only and custom sources are

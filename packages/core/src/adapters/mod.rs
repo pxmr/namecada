@@ -2,10 +2,9 @@
 //!
 //! `shared` holds the request helpers, `spec` the id → check table.
 
-mod api;
 pub mod dns;
 mod domains;
-mod page;
+mod rules;
 mod shared;
 mod spec;
 pub mod status;

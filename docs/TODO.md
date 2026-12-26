@@ -15,11 +15,11 @@ a paragraph belongs in the issue tracker.
 - **Keep the web checker honest.** It runs 99 of 520 (status + RDAP, CORS
   readable). If `npm run cors` moves the ceiling, refresh `fixtures/cors.json`
   and re-check the count; do not silently grow the fetch set.
-- **Ship the Chrome extension.** Scoped host permissions, status/RDAP/DNS
-  coverage, the Firefox build variant, the listing kit (`docs/extension.md`)
-  and the 1280x800 screenshot are in place; Chrome Web Store upload waits on
-  the developer account, and AMO upload/signing waits on Mozilla credentials.
-  After publishing: the remaining 34 custom providers.
+- **Ship the Chrome extension.** Scoped host permissions, all 520 sources via
+  generated tables and shared declarative rules, the Firefox build variant, the
+  listing kit (`docs/extension.md`) and the 1280x800 screenshot are in place;
+  Chrome Web Store upload waits on the developer account, and AMO upload/signing
+  waits on Mozilla credentials.
 
 ## Desktop release
 

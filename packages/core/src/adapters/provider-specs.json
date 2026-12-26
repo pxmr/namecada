@@ -1,0 +1,2236 @@
+{
+	"specs": [
+		{
+			"id": "ens",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.ensideas.com/ens/resolve/%s.eth"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/address",
+									"op": "missingOrNull"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/address",
+									"op": "stringEmpty"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/address",
+							"op": "stringNonEmpty"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "sns",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://sdk-proxy.sns.id/resolve/%s.sol"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/s",
+									"op": "stringEquals",
+									"value": "ok"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/result",
+									"op": "stringNonEmpty"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/s",
+							"op": "stringEquals",
+							"value": "error"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "hns",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://hnsscan.com/api/names/%s/details"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"label": {
+							"in": [
+								"example",
+								"invalid",
+								"local",
+								"localhost",
+								"test"
+							]
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/info/state",
+							"op": "stringEquals",
+							"value": "CLOSED"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/info/state",
+									"op": "stringEquals",
+									"value": "AVAILABLE"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/info/state",
+									"op": "stringEquals",
+									"value": "UNKNOWN"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "namecoin",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://explorer.namecoin.co/api/name/d%2F%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/expired",
+							"op": "boolTrue"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/expired",
+							"op": "boolFalse"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "lens",
+			"requests": [
+				{
+					"method": "POST",
+					"url": "https://api.lens.xyz/graphql",
+					"body": "{\"query\":\"query ($name: String) { account(request: {username: {localName: $name}}) { username { localName value } } }\",\"variables\":{\"name\":\"%s\"}}"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data/account",
+							"op": "isNull"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data/account",
+							"op": "presentNonNull"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "anilist",
+			"requests": [
+				{
+					"method": "POST",
+					"url": "https://graphql.anilist.co",
+					"body": "{\"query\":\"query ($name: String) { User(name: $name) { id } }\",\"variables\":{\"name\":\"%s\"}}"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data/User",
+							"op": "isNull"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data/User",
+							"op": "presentNonNull"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "roblox",
+			"requests": [
+				{
+					"method": "POST",
+					"url": "https://users.roblox.com/v1/usernames/users",
+					"body": "{\"usernames\":[\"%s\"],\"excludeBannedUsers\":false}"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data",
+							"op": "arrayEmpty"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/data",
+							"op": "arrayNonEmpty"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "scratch",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.scratch.mit.edu/users/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 200
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/username",
+									"op": "isString"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 404
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/code",
+									"op": "stringEquals",
+									"value": "NotFound"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "codeberg",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://codeberg.org/api/v1/users/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 404
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/message",
+									"op": "stringContains",
+									"value": "does not exist"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 404
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/message",
+									"op": "isString"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "wikipedia",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://meta.wikimedia.org/w/api.php?action=query&format=json&guiuser=%s&meta=globaluserinfo&origin=%2A"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/query/globaluserinfo",
+									"op": "isObject"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/query/globaluserinfo/missing",
+									"op": "exists"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/query/globaluserinfo",
+							"op": "isObject"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "devto",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://dev.to/api/users/by_username?url=%s"
+				},
+				{
+					"method": "GET",
+					"url": "https://dev.to/api/organizations/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 404
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 1,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 1,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "minehut",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.minehut.com/server/%s?byName=true"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/server",
+							"op": "isNull"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/server",
+							"op": "presentNonNull"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "bluesky",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://bsky.social/xrpc/com.atproto.temp.checkHandleAvailability?handle=%s.bsky.social"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/result/$type",
+									"op": "isString"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/result/$type",
+									"op": "stringEndsWith",
+									"value": "#resultAvailable"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/result/$type",
+							"op": "stringNonEmpty"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "opencollective",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://opencollective.com/%s.json"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "hackernews",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://hacker-news.firebaseio.com/v0/user/%s.json"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "",
+							"op": "isNull"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/id",
+							"op": "isString"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "minds",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.minds.com/api/v1/channel/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/status",
+									"op": "stringEquals",
+									"value": "success"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/channel",
+									"op": "presentNonNull"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/status",
+									"op": "stringEquals",
+									"value": "error"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/type",
+									"op": "stringEquals",
+									"value": "ChannelNotFoundException"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "snap",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.snapcraft.io/v2/snaps/info/%s",
+					"follow": false,
+					"headers": {
+						"Snap-Device-Series": "16"
+					}
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "steam",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://steamcommunity.com/id/%s?xml=1"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "contains",
+							"value": "<steamID64>"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "contains",
+							"value": "<error>"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "wordpress",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/closed",
+							"op": "boolTrue"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "gitlab",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://gitlab.com/api/v4/users?username=%s"
+				},
+				{
+					"method": "GET",
+					"url": "https://gitlab.com/api/v4/groups/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 429
+						}
+					},
+					"outcome": {
+						"status": "unknown",
+						"detail": "rate limited"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "",
+							"op": "arrayNonEmpty"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "",
+									"op": "arrayEmpty"
+								}
+							},
+							{
+								"status": {
+									"step": 1,
+									"eq": 200
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"json": {
+									"step": 0,
+									"path": "",
+									"op": "arrayEmpty"
+								}
+							},
+							{
+								"status": {
+									"step": 1,
+									"eq": 404
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "peertube",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://framatube.org/api/v1/accounts/%s"
+				},
+				{
+					"method": "GET",
+					"url": "https://framatube.org/api/v1/video-channels/%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 1,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken",
+						"url": "https://framatube.org/c/%s"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 404
+								}
+							},
+							{
+								"status": {
+									"step": 1,
+									"eq": 404
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "tiktok",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"in": [
+								400,
+								404
+							]
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 200
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/author_url",
+									"op": "exists"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "discord",
+			"requests": [
+				{
+					"method": "POST",
+					"url": "https://discord.com/api/v9/unique-username/username-attempt-unauthed",
+					"body": "{\"username\":\"%s\"}"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"all": [
+							{
+								"not": {
+									"status": {
+										"step": 0,
+										"eq": 200
+									}
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/errors/username",
+									"op": "exists"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "invalid"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 429
+						}
+					},
+					"outcome": {
+						"status": "unknown",
+						"detail": "rate limited"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/taken",
+							"op": "boolTrue"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/taken",
+							"op": "boolFalse"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "threads",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.threads.net/@%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"title": {
+									"step": 0,
+									"op": "containsIgnoreCase",
+									"value": "(@%s)"
+								}
+							},
+							{
+								"title": {
+									"step": 0,
+									"op": "containsIgnoreCase",
+									"value": "(&#064;%s)"
+								}
+							},
+							{
+								"title": {
+									"step": 0,
+									"op": "startsWithIgnoreCase",
+									"value": "@%s "
+								}
+							},
+							{
+								"title": {
+									"step": 0,
+									"op": "startsWithIgnoreCase",
+									"value": "&#064;%s "
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "containsIgnoreCase",
+							"value": "log in"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "freelancer",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.freelancer.com/u/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "startsWithIgnoreCase",
+							"value": "%s profile"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "endsWithIgnoreCase",
+							"value": "| freelancer"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "twitch",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.twitch.tv/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "endsWithIgnoreCase",
+							"value": " - twitch"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "equalsIgnoreCase",
+							"value": "twitch"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "duolingo",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.duolingo.com/profile/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"ogTitle": {
+							"step": 0,
+							"op": "endsWithIgnoreCase",
+							"value": "on duolingo"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"ogTitle": {
+							"step": 0,
+							"op": "containsIgnoreCase",
+							"value": "learn a language"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "pinterest",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/%s/"
+				},
+				{
+					"method": "GET",
+					"url": "https://www.pinterest.com/%s/",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"all": [
+								{
+									"label": {
+										"minLength": 3,
+										"maxLength": 30,
+										"allowed": "alnum_",
+										"requireLetter": true
+									}
+								}
+							]
+						}
+					},
+					"outcome": {
+						"status": "invalid"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"label": {
+									"contains": "_"
+								}
+							},
+							{
+								"not": {
+									"status": {
+										"step": 1,
+										"eq": 200
+									}
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"label": {
+									"contains": "_"
+								}
+							},
+							{
+								"any": [
+									{
+										"body": {
+											"step": 1,
+											"op": "contains",
+											"value": "\"@type\":\"ProfilePage\""
+										}
+									},
+									{
+										"body": {
+											"step": 1,
+											"op": "contains",
+											"value": "\"username\":\"%s\",\"type\":\"user\""
+										}
+									}
+								]
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"label": {
+									"contains": "_"
+								}
+							},
+							{
+								"body": {
+									"step": 1,
+									"op": "contains",
+									"value": "User not found"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"label": {
+							"contains": "_"
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 400
+								}
+							},
+							{
+								"body": {
+									"step": 0,
+									"op": "contains",
+									"value": "Url was not found"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 400
+								}
+							},
+							{
+								"body": {
+									"step": 0,
+									"op": "contains",
+									"value": "Does not support this url"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "invalid"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "telegram",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://t.me/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"url": {
+							"step": 0,
+							"op": "contains",
+							"value": "telegram.org"
+						}
+					},
+					"outcome": {
+						"status": "invalid"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"body": {
+									"step": 0,
+									"op": "contains",
+									"value": "tgme_page_title"
+								}
+							},
+							{
+								"body": {
+									"step": 0,
+									"op": "contains",
+									"value": "tgme_page_context_link"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "contains",
+							"value": "tgme_page_description"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "instagram",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://www.instagram.com/%s/"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "contains",
+							"value": "\"username\":\"%s\""
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"title": {
+							"step": 0,
+							"op": "startsWith",
+							"value": "%s"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "contains",
+							"value": "<title>Instagram</title>"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "dribbble",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://dribbble.com/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 200
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"status": {
+									"step": 0,
+									"eq": 404
+								}
+							},
+							{
+								"body": {
+									"step": 0,
+									"op": "contains",
+									"value": "public yet"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 404
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "giphy",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://giphy.com/%s",
+					"accept": "text/html,*/*"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"url": {
+							"step": 0,
+							"op": "pathStartsWith",
+							"value": "/explore/"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"url": {
+							"step": 0,
+							"op": "pathEquals",
+							"value": "/%s"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"body": {
+							"step": 0,
+							"op": "containsIgnoreCase",
+							"value": "gifs on giphy"
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "bandcamp",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://%s.bandcamp.com",
+					"follow": false
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"all": [
+							{
+								"not": {
+									"redirect": {
+										"step": 0
+									}
+								}
+							},
+							{
+								"status": {
+									"step": 0,
+									"eq": 200
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"redirect": {
+									"step": 0
+								}
+							},
+							{
+								"url": {
+									"step": 0,
+									"op": "containsIgnoreCase",
+									"value": "/signup"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"redirect": {
+							"step": 0
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": "wordpress-com",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://%s.wordpress.com/",
+					"follow": false
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"all": [
+							{
+								"not": {
+									"redirect": {
+										"step": 0
+									}
+								}
+							},
+							{
+								"status": {
+									"step": 0,
+									"eq": 200
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"all": [
+							{
+								"redirect": {
+									"step": 0
+								}
+							},
+							{
+								"url": {
+									"step": 0,
+									"op": "containsIgnoreCase",
+									"value": "/typo/"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"redirect": {
+							"step": 0
+						}
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		}
+	]
+}

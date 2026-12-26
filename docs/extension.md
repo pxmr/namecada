@@ -1,16 +1,18 @@
 # Chrome and Firefox extension
 
-A Manifest V3 TypeScript extension that checks the status-only, RDAP and DNS
-sources from the browser, without a server. It exists to test the one browser
-surface the CORS audit did not rule out: an extension with host permissions can
-read the responses a page cannot.
+A Manifest V3 TypeScript extension that checks all 520 checked sources from
+the browser, without a server: status-only sources, RDAP domains, DNS
+namespaces and the 34 declarative rule providers. It exists to test the one
+browser surface the CORS audit did not rule out: an extension with host
+permissions can read the responses a page cannot.
 
 ## Coverage
 
-`npm run specs` exports the status, RDAP and DNS tables from Rust, and the
-extension executes them generically: one `fetch` then the code map, an RDAP
-request, or a DoH lookup. That covers **486 of the 520** checked sources with no
-duplicated provider rules. The 34 custom providers need the app.
+`npm run specs` exports the status, RDAP and DNS tables from Rust, and
+`packages/core/src/adapters/provider-specs.json` is the shared declarative rule
+spec for the 34 custom providers. The Rust core (`adapters/rules.rs`) and the
+extension interpreter both execute that same spec. That covers **520 of the
+520** checked sources with no duplicated provider rules.
 
 DoH uses Cloudflare's JSON resolver (`cloudflare-dns.com`) for A and AAAA
 lookups; RDAP follows the generated registry bases.
@@ -40,13 +42,14 @@ the Gecko id, minimum version 140 and the required `data_collection_permissions`
 declaration (`personallyIdentifyingInfo`, because the checked name is sent
 directly to the queried sources).
 
-`npm run specs` only needs re-running when the status table changes (a new
-status source or a changed code map); a core test fails when it drifts.
+`npm run specs` only needs re-running when the status, RDAP or DNS table
+changes (a new status source or a changed code map); a core test fails when it
+drifts. Edit `provider-specs.json` directly for declarative custom providers.
 
 ## Permissions
 
-`npm run extension:build` scopes `host_permissions` to the exact status request
-hosts in the generated table, wildcard subdomains for per-name hosts
+`npm run extension:build` scopes `host_permissions` to the exact status and
+rule-provider request hosts, wildcard subdomains for per-name hosts
 (`https://name.blogspot.com` and friends), the RDAP registry bases, the DoH
 endpoint, and the redirect targets observed in the fixtures plus a live smoke
 check. Redirect hops are kept in `REDIRECT_HOSTS` in
@@ -67,8 +70,8 @@ npm run extension:package     # validates both dists, writes Chrome/Firefox ZIPs
 `npm run extension:validate` checks both builds without writing archives;
 `extension:package` writes `apps/extension/namecada-extension-<version>.zip`
 and `namecada-firefox-<version>.zip`. It verifies no `<all_urls>`, required
-icons/files, source counts and every status/RDAP/DNS host permission, plus the
-Firefox-only keys.
+icons/files, source counts and every status/RDAP/DNS/rule host permission, plus
+the Firefox-only keys.
 
 Store assets live in `apps/extension/store/`; the 1280x800 screenshot is
 `screenshot-1280x800.png`. The extension icon is the 128x128 PNG already in
@@ -77,34 +80,34 @@ the package.
 Dashboard fields:
 
 - Name: Namecada
-- Summary: Check a name across status, RDAP and DNS sources from your browser.
+- Summary: Check a name across 520 sources from your browser.
 - Category: Productivity
 - Language: English
 - Privacy policy URL: `https://namecada.com/privacy`
-- Single purpose: check whether one name exists across status, RDAP domain and
-  DNS sources.
+- Single purpose: check whether one name exists across status, RDAP, DNS and
+  rule-driven web sources.
 - Description:
 
-  > Check whether a name exists across 486 sources — status-only usernames and
-  > package registries, 21 RDAP domain registries and 14 DNS namespaces —
-  > directly from Chrome. Enter one name and the extension queries each source
-  > from your browser, then shows available, taken, unknown or invalid. No
-  > account and no Namecada server: requests go straight to the sources with no
-  > cookies or referrer, and nothing is sent to Namecada. The extension does not
-  > read or modify pages. The desktop app adds the remaining custom providers
-  > and checks the browser cannot reach; see namecada.com/download.
+  > Check whether a name exists across all 520 checked sources — status-only
+  > usernames and package registries, 21 RDAP domain registries, 14 DNS
+  > namespaces and 34 rule-driven API and page sources — directly from Chrome.
+  > Enter one name and the extension queries each source from your browser,
+  > then shows available, taken, unknown or invalid. No account and no Namecada
+  > server: requests go straight to the sources with no cookies or referrer,
+  > and nothing is sent to Namecada. The extension does not read or modify
+  > pages. See namecada.com/download for the native app.
 
 Permission justification:
 
-> Host permissions are used only to send one GET request from the extension
-> page to each status-only source endpoint in the generated table (451
-> sources), the 21 RDAP registry bases, the Cloudflare DoH resolver for the 14
-> DNS namespaces, and follow redirects to the source's canonical host.
-> Per-name hosts (for example `*.blogspot.com`, `*.substack.com`) are
-> wildcarded because the hostname contains the checked name. There are no
-> content scripts; the extension does not read or modify browsing activity. It
-> sends no cookies or referrer and sends nothing to Namecada. Removing a host
-> breaks that source's check.
+> Host permissions are used only to send the requests defined by the generated
+> status table (451 sources), the 34 declarative provider rules, the 21 RDAP
+> registry bases and the Cloudflare DoH resolver for the 14 DNS namespaces,
+> and to follow redirects to the source's canonical host. Per-name hosts (for
+> example `*.blogspot.com`, `*.substack.com`) are wildcarded because the
+> hostname contains the checked name. There are no content scripts; the
+> extension does not read or modify browsing activity. It sends no cookies or
+> referrer and sends nothing to Namecada. Removing a host breaks that source's
+> check.
 
 Privacy tab notes:
 

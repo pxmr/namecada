@@ -8,9 +8,8 @@ use crate::provider::{Error, Outcome, Provider, Transport};
 
 use super::shared::render;
 
-use super::api::*;
 use super::domains::*;
-use super::page::*;
+use super::rules::check_rule;
 
 pub type CheckFn = fn(&Source, &dyn Transport, &str) -> Result<Outcome, Error>;
 
@@ -28,107 +27,107 @@ pub fn custom_specs() -> &'static [CustomSpec] {
 pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
     CustomSpec {
         id: "ens",
-        check: check_ens,
+        check: check_rule,
     },
     CustomSpec {
         id: "sns",
-        check: check_sns,
+        check: check_rule,
     },
     CustomSpec {
         id: "hns",
-        check: check_hns,
+        check: check_rule,
     },
     CustomSpec {
         id: "namecoin",
-        check: check_namecoin,
+        check: check_rule,
     },
     CustomSpec {
         id: "lens",
-        check: check_lens,
+        check: check_rule,
     },
     CustomSpec {
         id: "anilist",
-        check: check_anilist,
+        check: check_rule,
     },
     CustomSpec {
         id: "roblox",
-        check: check_roblox,
+        check: check_rule,
     },
     CustomSpec {
         id: "codeberg",
-        check: check_codeberg,
+        check: check_rule,
     },
     CustomSpec {
         id: "scratch",
-        check: check_scratch,
+        check: check_rule,
     },
     CustomSpec {
         id: "wikipedia",
-        check: check_wikipedia,
+        check: check_rule,
     },
     CustomSpec {
         id: "devto",
-        check: check_devto,
+        check: check_rule,
     },
     CustomSpec {
         id: "minehut",
-        check: check_minehut,
+        check: check_rule,
     },
     CustomSpec {
         id: "bluesky",
-        check: check_bluesky,
+        check: check_rule,
     },
     CustomSpec {
         id: "opencollective",
-        check: check_opencollective,
+        check: check_rule,
     },
     CustomSpec {
         id: "instagram",
-        check: check_instagram,
+        check: check_rule,
     },
     CustomSpec {
         id: "dribbble",
-        check: check_dribbble,
+        check: check_rule,
     },
     CustomSpec {
         id: "hackernews",
-        check: check_hackernews,
+        check: check_rule,
     },
     CustomSpec {
         id: "giphy",
-        check: check_giphy,
+        check: check_rule,
     },
     CustomSpec {
         id: "minds",
-        check: check_minds,
+        check: check_rule,
     },
     CustomSpec {
         id: "snap",
-        check: check_snap,
+        check: check_rule,
     },
     CustomSpec {
         id: "bandcamp",
-        check: check_bandcamp,
+        check: check_rule,
     },
     CustomSpec {
         id: "steam",
-        check: check_steam,
+        check: check_rule,
     },
     CustomSpec {
         id: "wordpress",
-        check: check_wordpress,
+        check: check_rule,
     },
     CustomSpec {
         id: "wordpress-com",
-        check: check_wordpress_com,
+        check: check_rule,
     },
     CustomSpec {
         id: "gitlab",
-        check: check_gitlab,
+        check: check_rule,
     },
     CustomSpec {
         id: "peertube",
-        check: check_peertube,
+        check: check_rule,
     },
     CustomSpec {
         id: "domain.com",
@@ -216,35 +215,35 @@ pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
     },
     CustomSpec {
         id: "tiktok",
-        check: check_tiktok,
+        check: check_rule,
     },
     CustomSpec {
         id: "freelancer",
-        check: check_freelancer,
+        check: check_rule,
     },
     CustomSpec {
         id: "threads",
-        check: check_threads,
+        check: check_rule,
     },
     CustomSpec {
         id: "discord",
-        check: check_discord,
+        check: check_rule,
     },
     CustomSpec {
         id: "twitch",
-        check: check_twitch,
+        check: check_rule,
     },
     CustomSpec {
         id: "duolingo",
-        check: check_duolingo,
+        check: check_rule,
     },
     CustomSpec {
         id: "pinterest",
-        check: check_pinterest,
+        check: check_rule,
     },
     CustomSpec {
         id: "telegram",
-        check: check_telegram,
+        check: check_rule,
     },
 ];
 

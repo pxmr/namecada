@@ -44,9 +44,9 @@ Deduped by registrable domain and diffed against the 211 rows in
 - **395** appear in two.
 
 Quality signal inside the 154: 152 are detected by a page string rather than a
-status code, 9 are flagged Cloudflare, 3 DDoS-Guard. Our `page.rs` adapter
-already covers that shape, but a text marker is a maintenance liability, so
-live behaviour beats corpus metadata for grading.
+status code, 9 are flagged Cloudflare, 3 DDoS-Guard. Our declarative `rules.rs`
+adapter already covers that shape, but a text marker is a maintenance liability,
+so live behaviour beats corpus metadata for grading.
 
 Live probes: 47 new candidates and all 36 deferred rows in the manifest
 (`status.rs` is not the place to look them up - see §6).

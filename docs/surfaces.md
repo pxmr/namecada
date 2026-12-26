@@ -53,8 +53,8 @@ read: 99 of the 520 checked sources (78 status + 21 domains). The blocked rows
 are the wildcard hosts and bot-walled sites the app exists for. The extension
 is different: host permissions bypass CORS, and the status table is data, so
 one generic executor covers every status-only source without restating a rule
-in another language. The extension in `apps/extension` checks 486 of 520, with
-the 34 custom providers left to the app.
+in another language. The extension in `apps/extension` checks all 520 sources
+via generated status/RDAP/DNS tables and shared declarative rules.
 
 ## Requirements, not per-surface source lists
 
@@ -94,13 +94,14 @@ the app, so the same source can legitimately answer differently. Rules:
 1. **Web page.** Live at `/check/` at 99 of 520 (status + RDAP, CORS readable).
    Re-run `npm run cors` when the ceiling might have moved.
 2. **Extension.** The extension in `apps/extension` executes the generated
-   status, RDAP and DNS tables and covers 486 sources in Chrome and Firefox MV3
-   builds. Next steps: the remaining custom providers and store uploads.
+   status, RDAP and DNS tables plus the shared declarative provider rules and
+   covers all 520 sources in Chrome and Firefox MV3 builds. Next steps: store
+   uploads.
 3. **Optional API.** The `serve` binary plus CORS, if full web access without
    an extension becomes the priority. It costs operations, which is the trade.
 4. **Capability flags and provenance.** Only when a surface needs "not here";
    today the app is the only full client and the extension is a separate
-   status-only tool.
+   browser tool.
 
 The site checks the readable subset at `/check/`, one page per surface, and the
 legal pages. The report names what it cannot check instead of hiding it.

@@ -15,7 +15,7 @@ interface SourceMeta {
 }
 
 interface SpecRow {
-	kind: 'status' | 'rdap' | 'dns';
+	kind: 'status' | 'rdap' | 'dns' | 'rule';
 	id: string;
 	request?: string;
 	base?: string;
@@ -25,9 +25,15 @@ interface SpecRow {
 	source: SourceMeta;
 }
 
+interface ProviderRule {
+	id: string;
+	requests: { url: string }[];
+}
+
 interface DataModule {
 	total: number;
 	checked: number;
+	providers: ProviderRule[];
 	sources: SpecRow[];
 }
 
@@ -83,24 +89,30 @@ function validatePatterns(manifest: Manifest, label: string): Set<string> {
 	return unique;
 }
 
+function urlPatterns(template: string): string[] {
+	const authority = template.slice('https://'.length).split('/')[0];
+	if (authority.includes('%s')) {
+		const base = authority.replace(/^%s\./, '');
+		if (base.includes('%s')) throw new Error(`unsupported wildcard host: ${template}`);
+		return [`https://*.${base}/*`, `https://${base}/*`];
+	}
+	return [`https://${new URL(template.replace('%s', 'name')).hostname}/*`];
+}
+
 function requiredPatterns(data: DataModule): Set<string> {
 	const required = new Set<string>();
 	for (const row of data.sources) {
 		if (row.kind === 'status') {
-			const request = row.request ?? '';
-			const authority = request.slice('https://'.length).split('/')[0];
-			if (authority.includes('%s')) {
-				const base = authority.replace(/^%s\./, '');
-				if (base.includes('%s')) throw new Error(`unsupported wildcard host: ${request}`);
-				required.add(`https://*.${base}/*`);
-				required.add(`https://${base}/*`);
-			} else {
-				required.add(`https://${new URL(request.replace('%s', 'name')).hostname}/*`);
-			}
+			for (const pattern of urlPatterns(row.request ?? '')) required.add(pattern);
 		} else if (row.kind === 'rdap') {
 			required.add(`https://${new URL(row.base ?? '').hostname}/*`);
-		} else {
+		} else if (row.kind === 'dns') {
 			required.add('https://cloudflare-dns.com/*');
+		}
+	}
+	for (const provider of data.providers) {
+		for (const request of provider.requests) {
+			for (const pattern of urlPatterns(request.url)) required.add(pattern);
 		}
 	}
 	return required;
@@ -176,9 +188,12 @@ async function validateDir(target: 'chrome' | 'firefox'): Promise<Manifest> {
 	const status = data.sources.filter((row) => row.kind === 'status').length;
 	const rdap = data.sources.filter((row) => row.kind === 'rdap').length;
 	const dns = data.sources.filter((row) => row.kind === 'dns').length;
+	const rule = data.sources.filter((row) => row.kind === 'rule').length;
 	require(status === 451, `${label}: status count ${status} is not 451`);
 	require(rdap === 21, `${label}: RDAP count ${rdap} is not 21`);
 	require(dns === 14, `${label}: DNS count ${dns} is not 14`);
+	require(rule === 34, `${label}: rule count ${rule} is not 34`);
+	require(data.sources.length === 520, `${label}: source rows are not 520`);
 
 	const table = readJson<{
 		specs: unknown[];
@@ -189,6 +204,23 @@ async function validateDir(target: 'chrome' | 'firefox'): Promise<Manifest> {
 		table.specs.length === status && table.rdap.length === rdap && table.dns.length === dns,
 		`${label}: data.js counts disagree with fixtures/status-specs.json`
 	);
+	const providerFile = readJson<{ specs: ProviderRule[] }>(
+		path.join(repo, 'packages/core/src/adapters/provider-specs.json')
+	);
+	require(
+		providerFile.specs.length === data.providers.length,
+		`${label}: provider specs count disagrees with provider-specs.json`
+	);
+	require(
+		rule === data.providers.length,
+		`${label}: rule rows (${rule}) disagree with providers (${data.providers.length})`
+	);
+	const providerIds = new Set(data.providers.map((provider) => provider.id));
+	for (const row of data.sources) {
+		if (row.kind === 'rule') {
+			require(providerIds.has(row.id), `${label}: rule row ${row.id} has no provider spec`);
+		}
+	}
 
 	for (const pattern of requiredPatterns(data)) {
 		require(patterns.has(pattern), `${label}: missing host permission ${pattern}`);

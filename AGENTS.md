@@ -191,11 +191,12 @@ and `site.yml` on pushes to `main`. The site links stable
   `pre-commit` hook runs lint-staged, which prettifies + eslint-fixes staged web
   files and cargo-fmts Rust files.
 - **Provider HTTP** - adapters live under `packages/core/src/adapters/`, one module
-  per shape: `status.rs` (request template plus a `CodeMap`), `api.rs`
-  (JSON/XML/GraphQL), `page.rs` (server-rendered HTML), `domains.rs` (RDAP),
-  `dns.rs` (wildcard subdomains). Request helpers live in `adapters/shared.rs`
-  and the id → check table in `adapters/spec.rs`. Use the shared `Transport`
-  seam; never call the HTTP client from a provider directly.
+  per shape: `status.rs` (request template plus a `CodeMap`), `rules.rs` +
+  `provider-specs.json` (declarative custom JSON/API/HTML providers executed by
+  Rust and the extension), `domains.rs` (RDAP), `dns.rs` (wildcard subdomains).
+  Request helpers live in `adapters/shared.rs` and the id → check table in
+  `adapters/spec.rs`. Use the shared `Transport` seam; never call the HTTP client
+  from a provider directly.
 - **Status** - a `Check` maps a response to `available` / `taken` / `unknown`;
 the engine adds `invalid` when the name cannot exist on a source.
   `unknown` is never cached, so transient failures self-heal. Match the
@@ -223,8 +224,8 @@ flags the ones that now return a real signal. Promoting one is still manual.
    stored).
 2. Implement the check in `packages/core`:
    - status-only → `adapters/status.rs` spec table;
-   - JSON/XML/GraphQL → `adapters/api.rs`;
-   - server-rendered HTML → `adapters/page.rs`;
+   - custom JSON/API/HTML providers → `adapters/provider-specs.json` rules
+     (shared by Rust `adapters/rules.rs` and the browser extension);
    - RDAP → `adapters/domains.rs`; DNS → `adapters/dns.rs` host table.
 3. Map the response to `available` / `taken` / `unknown`. Return `unknown` on an
    ambiguous or unparseable body, never a transport error.
@@ -232,6 +233,7 @@ flags the ones that now return a real signal. Promoting one is still manual.
    `packages/core/tests/parity.rs`; DNS uses a fake resolver.
 5. Run `npm run inventory` to refresh `fixtures/inventory.json` (the site marks
    a row "checked" from it, and a core test fails when it drifts). If the
-   source is status-only, also run `npm run specs` for the extension table.
+   source is status-only, also run `npm run specs` for the extension table;
+   for a declarative rule run `npm run extension:validate` after building.
    Then add the source row to `docs/sources.md` and `docs/platforms.md` and run
    `npm run verify` - the tree must stay green.

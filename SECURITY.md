@@ -6,7 +6,7 @@ Namecada is a privacy-first name availability checker with a static site, on-dev
 
 Email **namecada@proton.me** with:
 
-- the affected surface (site, Android APK, desktop build, Chrome extension prototype, MCP server, Rust core);
+- the affected surface (site, Android APK, desktop build, browser extension, MCP server, Rust core);
 - a short description and steps to reproduce;
 - impact, especially anything involving leakage of checked names, analytics query strings, credentials/tokens, or arbitrary code execution.
 

@@ -6,9 +6,9 @@ checked-in fixtures are the parity oracle.
 ## Status
 
 - Working: manifest loading, the provider/transport contract, the
-  bounded-concurrency engine, fixture replay, **107 keyless providers** - 63
-  status-only, 36 custom (JSON/XML/GraphQL, server-rendered HTML, 6 RDAP
-  domains) and 8 DNS wildcard subdomains.
+  bounded-concurrency engine, fixture replay, all keyless provider families
+  (status-only, declarative API/HTML rules, RDAP domains and DNS wildcard
+  subdomains).
 - The production HTTP transport (`ureq`), the one-hour verdict cache and the
   NDJSON `serve` API are wired.
 - The 3 keyed sources (Discogs, Companies House, OpenCorporates) are
@@ -18,8 +18,8 @@ checked-in fixtures are the parity oracle.
 ## Layout
 
 - `packages/core/` - `namecada-core`: the `Provider`/`Transport` traits,
-  `adapters/` (status, custom, domains, DNS), the manifest, engine, cache, HTTP
-  transport and fixture replay.
+  `adapters/` (status, shared declarative rules, domains, DNS), the manifest,
+  engine, cache, HTTP transport and fixture replay.
 - `apps/cli/` - the `namecada` crate: the `serve`, `capture` and `probe`
   binaries.
 
