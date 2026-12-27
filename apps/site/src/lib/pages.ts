@@ -94,6 +94,12 @@ export function download(data: SiteData): SitePage {
 			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
 		)}
 		${downloadItem(
+			'apple',
+			'iOS',
+			'Native iPhone app; coming soon to the App Store.',
+			actions([downloadButton('', 'Download', false, false)])
+		)}
+		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
 			'Unpacked extension; sideload from chrome://extensions.',
