@@ -99,11 +99,17 @@ export function download(data: SiteData): SitePage {
 			`Browser checker for all ${data.checked} sources.`,
 			actions([downloadButton('', 'Add to Chrome', false, false)])
 		)}
+		${downloadItem(
+			'firefox',
+			'Firefox extension',
+			`Browser add-on for all ${data.checked} sources.`,
+			actions([downloadButton('', 'Add to Firefox', false, false)])
+		)}
 	</ul>
 
 	<section class="download-section download-guidance">
 		<h2>Downloads still being published</h2>
-		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome extension is being prepared for the Chrome Web Store.</p>
+		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome and Firefox extensions are being prepared for the Chrome Web Store and Firefox Add-ons.</p>
 	</section>
 
 	${
@@ -124,7 +130,7 @@ export function download(data: SiteData): SitePage {
 	<section class="download-section">
 		<h2>What it checks</h2>
 		<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
-		<p>Platform pages: <a href="/android">Android</a> · <a href="/linux">Linux</a> · <a href="/macos">macOS</a> · <a href="/windows">Windows</a> · <a href="/extension">Chrome</a>. New to Namecada? Read <a href="/guides/privacy-on-device-name-checking">how checks run on your device</a>.</p>
+		<p>Platform pages: <a href="/android">Android</a> · <a href="/linux">Linux</a> · <a href="/macos">macOS</a> · <a href="/windows">Windows</a> · <a href="/extension">Chrome and Firefox extensions</a>. New to Namecada? Read <a href="/guides/privacy-on-device-name-checking">how checks run on your device</a>.</p>
 	</section>
 </main>`
 	};
@@ -292,37 +298,37 @@ export function windows(data: SiteData): SitePage {
 
 export function extension(data: SiteData): SitePage {
 	const rules = data.checked - data.status - data.rdapCount - data.dnsCount;
-	const description = `The Namecada Chrome extension checks all ${data.checked} sources in the browser: status, RDAP, DNS and rule-driven providers.`;
+	const description = `The Namecada browser extension checks all ${data.checked} sources in Chrome and Firefox: status, RDAP, DNS and rule-driven providers.`;
 	return {
 		path: '/extension',
-		title: 'Namecada for Chrome: name checker extension',
+		title: 'Namecada browser extension for Chrome and Firefox',
 		description,
 		schema: graph(
 			organization(),
 			website(),
 			webPage({
 				path: '/extension',
-				title: 'Namecada for Chrome: name checker extension',
+				title: 'Namecada browser extension for Chrome and Firefox',
 				description,
 				updated: UPDATED
 			})
 		),
 		main: `<main id="main-content">
-	<h1>Namecada for Chrome</h1>
-	<p class="note">The Chrome extension is being prepared for release in the coming days. Until it is in the store, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
-	<p>A Chrome extension that checks all ${data.checked} sources (${data.status} status-only, ${data.rdapCount} RDAP domains, ${data.dnsCount} DNS namespaces and ${rules} rule-driven providers) from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
+	<h1>Namecada for Chrome and Firefox</h1>
+	<p class="note">The Chrome and Firefox extensions are being prepared for release in the coming days. Until they are in the Chrome Web Store and Firefox Add-ons, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
+	<p>A Chrome and Firefox extension that checks all ${data.checked} sources (${data.status} status-only, ${data.rdapCount} RDAP domains, ${data.dnsCount} DNS namespaces and ${rules} rule-driven providers) from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
 
 	<h2>What it covers</h2>
 	<p>All ${data.checked} checked sources. The extension executes the generated status, RDAP and DNS tables and the shared declarative provider rules.</p>
 	<p>Browse the <a href="/sources">source catalogue</a> to see which sources the browser checker can read today (${data.web} of ${data.checked}) and which need the app.</p>
 
 	<h2>Permissions</h2>
-	<p>The extension asks only for the status and rule-provider request hosts, the RDAP registry bases, the DoH resolver for DNS lookups, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store listing documents every permission.</p>
+	<p>The extension asks only for the status and rule-provider request hosts, the RDAP registry bases, the DoH resolver for DNS lookups, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store and Firefox Add-ons listings document every permission.</p>
 
 	<h2>Why it exists</h2>
 	<p>The web checker runs the readable subset; host permissions lift the CORS limit for status, RDAP and rule-driven sources and allow DoH DNS lookups. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>
 
-	<p>Build the extension from the repository with <code>npm run extension:build</code> and load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code>.</p>
+	<p>Build both extensions from the repository with <code>npm run extension:build</code> (Chrome) and <code>npm run extension:build:firefox</code> (Firefox), then load <code>apps/extension/dist</code> unpacked from <code>chrome://extensions</code> or <code>apps/extension/dist-firefox</code> from <code>about:debugging#/runtime/this-firefox</code>.</p>
 </main>`
 	};
 }

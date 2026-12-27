@@ -101,7 +101,7 @@
 					<a href="/linux">Linux</a>
 					<a href="/macos">macOS</a>
 					<a href="/windows">Windows</a>
-					<a href="/extension">Chrome</a>
+					<a href="/extension">Extensions</a>
 					<a href="/changelog">Changelog</a>
 				</div>
 				<div class="footer-group">
