@@ -25,8 +25,8 @@ const ASSET_ALIASES: Record<AssetKey, string> = {
 	sums: 'SHA256SUMS'
 };
 
-// Flip the desktop flags once the first desktop release carrying its stable
-// aliases is out.
+// Linux is live since v0.9.2; flip macOS and Windows once their published
+// builds are verified.
 function stableRelease(): Release {
 	const url = (key: AssetKey) => `${DOWNLOAD_BASE}/${ASSET_ALIASES[key]}`;
 	return {
@@ -41,7 +41,7 @@ function stableRelease(): Release {
 		present: {
 			universal: true,
 			arm64: true,
-			linux: false,
+			linux: true,
 			macos: false,
 			windows: false,
 			sums: true
