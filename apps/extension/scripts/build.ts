@@ -291,7 +291,7 @@ const manifest = {
 				browser_specific_settings: {
 					gecko: {
 						id: 'namecada-extension@namecada.com',
-						strict_min_version: '140.0',
+						strict_min_version: '142.0',
 						data_collection_permissions: { required: ['personallyIdentifyingInfo'] }
 					}
 				}

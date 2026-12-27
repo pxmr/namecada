@@ -38,9 +38,11 @@ npm run extension:build:firefox   # writes apps/extension/dist-firefox
 Then `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** →
 select `apps/extension/dist-firefox/manifest.json` (or use `web-ext run`). The
 Firefox build uses `background.scripts` instead of a service worker and sets
-the Gecko id, minimum version 140 and the required `data_collection_permissions`
+the Gecko id, minimum version 142 and the required `data_collection_permissions`
 declaration (`personallyIdentifyingInfo`, because the checked name is sent
-directly to the queried sources).
+directly to the queried sources). Firefox 142 is the first release whose
+Android build accepts `data_collection_permissions`, so it clears
+`addons-linter` with no warnings.
 
 `npm run specs` only needs re-running when the status, RDAP or DNS table
 changes (a new status source or a changed code map); a core test fails when it
@@ -115,6 +117,55 @@ Privacy tab notes:
   checked; it sends nothing to the developer and stores no history.
 - It uses no cookies, no referrer and no analytics.
 - The site privacy notice at `/privacy` covers the extension.
+
+## Firefox Add-ons (AMO) listing
+
+Package and lint the Gecko build:
+
+```sh
+npm run extension:build:firefox
+npm run extension:package
+npx --yes addons-linter apps/extension/namecada-firefox-<version>.zip
+```
+
+Upload `apps/extension/namecada-firefox-<version>.zip` on the
+[AMO Developer Hub](https://addons.mozilla.org/developers/); listing and
+signing are free, and need a Mozilla account. The manifest already carries the
+Gecko id `namecada-extension@namecada.com`, minimum version 142 and
+`data_collection_permissions.required: ["personallyIdentifyingInfo"]`. Choose
+**On addons.mozilla.org** to publish publicly or **On your own** to sign for
+self-distribution.
+
+The source is public at <https://github.com/pxmr/namecada> under
+`MIT OR Apache-2.0`; the build emits plain TypeScript-compiled modules with no
+minification or bundling, so use the repository link if AMO asks for source
+notes.
+
+Listing fields:
+
+- Name: Namecada
+- Summary: Check a name across 520 sources from your browser.
+- Category: Productivity
+- Language: English
+- Homepage: `https://namecada.com/extension`
+- Privacy policy URL: `https://namecada.com/privacy`
+- Support site: `https://github.com/pxmr/namecada/issues`
+- Release notes (0.1.0): Initial release. Checks all 520 checked sources from
+  the browser: status, RDAP, DNS and declarative rule providers.
+- Description:
+
+  > Check whether a name exists across all 520 checked sources — status-only
+  > usernames and package registries, 21 RDAP domain registries, 14 DNS
+  > namespaces and 34 rule-driven API and page sources — directly from Firefox.
+  > Enter one name and the extension queries each source from your browser,
+  > then shows available, taken, unknown or invalid. No account and no Namecada
+  > server: requests go straight to the sources with no cookies or referrer,
+  > and nothing is sent to Namecada. The extension does not read or modify
+  > pages. See namecada.com/download for the native app.
+
+Use the same permission justification as the Chrome Web Store listing above:
+the host permissions are only the sources queried, there are no content
+scripts, and nothing is sent to Namecada.
 
 ## Limits
 
