@@ -80,18 +80,18 @@ export function download(data: SiteData): SitePage {
 			])
 		)}
 		${downloadItem(
-			'apple',
-			'macOS',
-			'Universal disk image for Apple Silicon and Intel.',
-			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
-		)}
-		${downloadItem(
 			'windows',
 			'Windows',
 			'Per-user installer for 64-bit Windows.',
 			actions([
 				downloadButton(r.windows, 'Download installer', present.windows, false, 'download-windows')
 			])
+		)}
+		${downloadItem(
+			'apple',
+			'macOS',
+			'Universal disk image for Apple Silicon and Intel.',
+			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
 		)}
 		${downloadItem(
 			'googlechrome',
