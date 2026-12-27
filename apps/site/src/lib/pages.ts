@@ -4,7 +4,7 @@
 import { ICONS } from './icons';
 import { LEGAL } from './legal';
 import { esc } from './layout';
-import { REPO, UPDATED, CONTENT_UPDATED } from './constants';
+import { REPO, UPDATED, CONTENT_UPDATED, EXTENSION_ZIP, FIREFOX_EXTENSION_ZIP } from './constants';
 import { organization, website, webPage, graph } from './schema';
 import type { CategoryId, ListLink, SiteData, SitePage } from './types';
 import type { Breadcrumb } from './types';
@@ -96,20 +96,32 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
-			`Browser checker for all ${data.checked} sources.`,
-			actions([downloadButton('', 'Add to Chrome', false, false)])
+			`Unpacked extension for all ${data.checked} sources; sideload from chrome://extensions.`,
+			actions([
+				downloadButton(EXTENSION_ZIP, 'Download ZIP', true, false, 'download-chrome-extension'),
+				downloadButton('', 'Add to Chrome', false, true)
+			])
 		)}
 		${downloadItem(
 			'firefox',
 			'Firefox extension',
-			`Browser add-on for all ${data.checked} sources.`,
-			actions([downloadButton('', 'Add to Firefox', false, false)])
+			`Temporary add-on for all ${data.checked} sources; load from about:debugging.`,
+			actions([
+				downloadButton(
+					FIREFOX_EXTENSION_ZIP,
+					'Download ZIP',
+					true,
+					false,
+					'download-firefox-extension'
+				),
+				downloadButton('', 'Add to Firefox', false, true)
+			])
 		)}
 	</ul>
 
 	<section class="download-section download-guidance">
 		<h2>Downloads still being published</h2>
-		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome and Firefox extensions are being prepared for the Chrome Web Store and Firefox Add-ons.</p>
+		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome and Firefox extensions are distributed as sideload ZIPs until their store listings are ready.</p>
 	</section>
 
 	${
@@ -315,15 +327,24 @@ export function extension(data: SiteData): SitePage {
 		),
 		main: `<main id="main-content">
 	<h1>Namecada for Chrome and Firefox</h1>
-	<p class="note">The Chrome and Firefox extensions are being prepared for release in the coming days. Until they are in the Chrome Web Store and Firefox Add-ons, you can use the <a href="/">web checker</a> or the <a href="/download">app</a>.</p>
+	<p class="note">The Chrome and Firefox extensions are not in the browser stores yet. Install them for free by sideloading the ZIP from the latest release; store listings are planned.</p>
 	<p>A Chrome and Firefox extension that checks all ${data.checked} sources (${data.status} status-only, ${data.rdapCount} RDAP domains, ${data.dnsCount} DNS namespaces and ${rules} rule-driven providers) from the browser, with no server. It sends each check to the source, using the permissions you grant it; it sends no cookies, no referrer, and nothing to Namecada.</p>
+
+	<div class="actions">
+		<a class="button" href="${EXTENSION_ZIP}" data-umami-event="download-chrome-extension">Download Chrome ZIP</a>
+		<a class="button secondary" href="${FIREFOX_EXTENSION_ZIP}" data-umami-event="download-firefox-extension">Download Firefox ZIP</a>
+	</div>
 
 	<h2>What it covers</h2>
 	<p>All ${data.checked} checked sources. The extension executes the generated status, RDAP and DNS tables and the shared declarative provider rules.</p>
 	<p>Browse the <a href="/sources">source catalogue</a> to see which sources the browser checker can read today (${data.web} of ${data.checked}) and which need the app.</p>
 
+	<h2>Install from the ZIP</h2>
+	<p><strong>Chrome:</strong> unzip <code>namecada-extension.zip</code>, open <code>chrome://extensions</code>, enable Developer mode, choose <strong>Load unpacked</strong> and select the unzipped folder.</p>
+	<p><strong>Firefox:</strong> unzip <code>namecada-firefox.zip</code>, open <code>about:debugging#/runtime/this-firefox</code>, choose <strong>Load Temporary Add-on</strong> and select <code>manifest.json</code>. Temporary add-ons last until Firefox restarts.</p>
+
 	<h2>Permissions</h2>
-	<p>The extension asks only for the status and rule-provider request hosts, the RDAP registry bases, the DoH resolver for DNS lookups, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the Chrome Web Store and Firefox Add-ons listings document every permission.</p>
+	<p>The extension asks only for the status and rule-provider request hosts, the RDAP registry bases, the DoH resolver for DNS lookups, wildcard subdomains for per-name hosts, and the redirect hosts their requests use. It does not inject scripts into pages, and the manifest lists every host permission.</p>
 
 	<h2>Why it exists</h2>
 	<p>The web checker runs the readable subset; host permissions lift the CORS limit for status, RDAP and rule-driven sources and allow DoH DNS lookups. See the <a href="/research/source-coverage-2026">source coverage report</a> for the audit.</p>

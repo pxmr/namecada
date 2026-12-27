@@ -8,6 +8,8 @@ export const SITE = {
 
 const repoUrl = import.meta.env.VITE_REPO_URL?.trim();
 export const REPO = repoUrl || 'https://github.com/pxmr/namecada';
+export const EXTENSION_ZIP = `${REPO}/releases/latest/download/namecada-extension.zip`;
+export const FIREFOX_EXTENSION_ZIP = `${REPO}/releases/latest/download/namecada-firefox.zip`;
 const appUrl = import.meta.env.VITE_APP_URL?.trim();
 export const APP_URL = appUrl ? appUrl.replace(/\/+$/, '') : '';
 export const SAME_AS = [REPO];
