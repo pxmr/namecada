@@ -25,8 +25,7 @@ const ASSET_ALIASES: Record<AssetKey, string> = {
 	sums: 'SHA256SUMS'
 };
 
-// Linux and Windows are live since v0.9.2; flip macOS once its build is
-// signed.
+// Linux, Windows and macOS (ad-hoc signed) are live since v0.9.2.
 function stableRelease(): Release {
 	const url = (key: AssetKey) => `${DOWNLOAD_BASE}/${ASSET_ALIASES[key]}`;
 	return {
@@ -42,7 +41,7 @@ function stableRelease(): Release {
 			universal: true,
 			arm64: true,
 			linux: true,
-			macos: false,
+			macos: true,
 			windows: true,
 			sums: true
 		}

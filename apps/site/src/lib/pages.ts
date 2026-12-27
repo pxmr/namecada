@@ -90,7 +90,7 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'apple',
 			'macOS',
-			'Universal disk image for Apple Silicon and Intel.',
+			'Universal disk image for Apple Silicon and Intel; ad-hoc signed, so Gatekeeper asks for approval.',
 			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
 		)}
 		${downloadItem(
@@ -206,9 +206,9 @@ const DESKTOP = {
 		file: 'the universal disk image (<code>.dmg</code>)',
 		install: 'Open the disk image and drag Namecada to Applications.',
 		trust:
-			'The app is ad-hoc signed until notarization is configured, so Gatekeeper may ' +
-			'ask: right-click the app and choose Open, or allow it in System Settings → ' +
-			'Privacy &amp; Security.',
+			'The app is ad-hoc signed until notarization is configured, so Gatekeeper asks ' +
+			'for approval: open System Settings → Privacy &amp; Security and choose Open ' +
+			'Anyway (on older macOS, right-click the app and choose Open).',
 		requirements: 'macOS on Apple Silicon or Intel.'
 	},
 	windows: {

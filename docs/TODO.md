@@ -44,8 +44,6 @@ a paragraph belongs in the issue tracker.
   then SmartScreen warns about the unknown publisher. Azure Artifact Signing
   (formerly Trusted Signing) is the paid fallback (~$9.99/month;
   organization/individual geography limits apply).
-- **Flip the macOS flag in `apps/site/src/lib/release.ts`** once the build is
-  signed. Linux and Windows are live since `v0.9.2`.
 - **Drop the zbus advisory ignore** in `.cargo/audit.toml` once
   `tauri-plugin-opener` supports zbus ≥6.9.
 
