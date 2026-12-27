@@ -174,6 +174,13 @@ jobs:
           path: release
           merge-multiple: true
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
       - name: Read the app version
         run: echo "VERSION=$(node -p 'require("./apps/desktop/src-tauri/tauri.conf.json").version')" >> "$GITHUB_ENV"
 
@@ -206,6 +213,16 @@ jobs:
               }
             }' > release/latest.json
           cat release/latest.json
+
+      - name: Stage browser extension ZIPs
+        run: |
+          npm run extension:build
+          npm run extension:build:firefox
+          npm run extension:package
+          cp apps/extension/namecada-extension-*.zip release/
+          cp apps/extension/namecada-firefox-*.zip release/
+          cp apps/extension/namecada-extension-*.zip release/namecada-extension.zip
+          cp apps/extension/namecada-firefox-*.zip release/namecada-firefox.zip
 
       - name: Write SHA256SUMS
         shell: bash

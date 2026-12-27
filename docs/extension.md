@@ -173,6 +173,9 @@ scripts, and nothing is sent to Namecada.
 - HTTP verdicts: a 403, 429, timeout or bot wall reads `unknown`.
 - The browser's own user agent and IP are used, so bot-walled sources can
   differ from the app.
-- Not yet published; sideloading is a developer-mode flow.
-- Store releases bring the update path; until then the version is fixed at
-  `0.1.0`.
+- Not in the stores yet; tagged releases carry `namecada-extension.zip` and
+  `namecada-firefox.zip` (plus versioned copies) for sideloading. Chrome loads
+  the unzipped folder unpacked in developer mode; Firefox loads `manifest.json`
+  as a temporary add-on, which lasts until Firefox restarts.
+- Store releases bring the update path and one-click installs; until then the
+  version is fixed at `0.1.0`.
