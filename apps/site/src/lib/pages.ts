@@ -146,26 +146,38 @@ export function download(data: SiteData): SitePage {
 		</ul>
 	</section>
 
-	${
-		present.sums
-			? `<div class="download-sections">
-		<section class="download-section">
+	<div class="download-sections">
+		${
+			present.sums
+				? `<section class="download-section">
 			<h2>Checksums</h2>
 			<p><a href="${r.sums}">SHA256SUMS</a></p>
 		</section>
 		<section class="download-section">
 			<h2>Verify downloads</h2>
 			<p>Check the checksum before running.</p>
+		</section>`
+				: ''
+		}
+		<section class="download-section">
+			<h2>What it checks</h2>
+			<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
 		</section>
-	</div>`
-			: ''
-	}
-
-	<section class="download-section">
-		<h2>What it checks</h2>
-		<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
-		<p>Platform pages: <a href="/android">Android</a> · <a href="/linux">Linux</a> · <a href="/macos">macOS</a> · <a href="/windows">Windows</a> · <a href="/extension">Chrome and Firefox extensions</a>. New to Namecada? Read <a href="/guides/privacy-on-device-name-checking">how checks run on your device</a>.</p>
-	</section>
+		<section class="download-section">
+			<h2>Platform pages</h2>
+			<ul class="download-links">
+				<li><a href="/android">Android</a></li>
+				<li><a href="/linux">Linux</a></li>
+				<li><a href="/macos">macOS</a></li>
+				<li><a href="/windows">Windows</a></li>
+				<li><a href="/extension">Chrome and Firefox extensions</a></li>
+			</ul>
+		</section>
+		<section class="download-section">
+			<h2>New to Namecada?</h2>
+			<p><a href="/guides/privacy-on-device-name-checking">How checks run on your device</a></p>
+		</section>
+	</div>
 </main>`
 	};
 }
