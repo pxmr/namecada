@@ -16,19 +16,16 @@ function downloadItem(
 	actions: string,
 	href = ''
 ): string {
-	const svg = `<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${(ICONS as Record<string, string>)[icon]}" /></svg>`;
-	const iconMarkup = href
-		? `<a class="download-icon-link" href="${href}" tabindex="-1" aria-hidden="true">${svg}</a>`
-		: svg;
-	const nameMarkup = href
-		? `<a class="download-name" href="${href}">${name}</a>`
-		: `<span class="download-name">${name}</span>`;
-	return `<li class="download-item">
-			${iconMarkup}
+	const body = `<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${(ICONS as Record<string, string>)[icon]}" /></svg>
 			<div class="download-info">
-				${nameMarkup}
+				<span class="download-name">${name}</span>
 				${detail ? `<span>${detail}</span>` : ''}
-			</div>
+			</div>`;
+	const platform = href
+		? `<a class="download-platform" href="${href}">${body}</a>`
+		: `<div class="download-platform">${body}</div>`;
+	return `<li class="download-item">
+			${platform}
 			<div class="download-actions">${actions}</div>
 		</li>`;
 }

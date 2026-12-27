@@ -766,21 +766,28 @@ pre {
 
 .download-item {
 	display: grid;
-	grid-template-columns: 2rem minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 0.75rem 1.25rem;
 	padding: 1.25rem 0;
 	border-bottom: 1px solid var(--line);
 }
 
-.download-icon-link {
-	display: inline-flex;
+.download-platform {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	align-items: center;
+	gap: 0.75rem 1.25rem;
 }
 
-.download-icon-link:hover .download-icon,
-a.download-name:hover {
-	color: var(--primary);
+a.download-platform:hover .download-icon,
+a.download-platform:focus-visible .download-icon {
 	fill: var(--primary);
+}
+
+a.download-platform:hover .download-name,
+a.download-platform:focus-visible .download-name {
+	color: var(--primary);
 }
 
 .download-icon {
@@ -924,7 +931,7 @@ footer a:hover {
 
 @media (max-width: 640px) {
 	.download-item {
-		grid-template-columns: 2rem minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.download-actions {
