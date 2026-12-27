@@ -180,11 +180,7 @@ export function download(data: SiteData): SitePage {
 		}
 		<section class="download-section">
 			<h2>What it checks</h2>
-			<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
-		</section>
-		<section class="download-section">
-			<h2>New to Namecada?</h2>
-			<p><a href="/guides/privacy-on-device-name-checking">How checks run on your device</a></p>
+			<p>${data.checked} sources across domains, usernames, package registries and Web3 names, checked on your device; the web checker covers ${data.web} browser-readable sources. See the <a href="/sources">source catalogue</a>.</p>
 		</section>
 	</div>
 </main>`
