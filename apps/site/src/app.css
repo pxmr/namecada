@@ -1332,6 +1332,7 @@ footer.home-footer {
 .footer-group {
 	display: flex;
 	flex-direction: column;
+	align-items: flex-start;
 	gap: 0.35rem;
 }
 
