@@ -1,0 +1,5 @@
+# tauri-plugin-opener 2.7.3 pins zbus 5.9 on Linux. zbus is only used by its
+# reveal-item-in-dir path, which Namecada does not grant or call; URL opening
+# uses the `open` crate. Remove this ignore once the plugin supports zbus >=6.9.
+[advisories]
+ignore = ["RUSTSEC-2026-0724"]
