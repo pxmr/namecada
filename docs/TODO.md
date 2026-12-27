@@ -3,6 +3,17 @@
 Working notes for changes that are agreed but not made. Anything that grows past
 a paragraph belongs in the issue tracker.
 
+## Rename to Namecade
+
+- **Full rename from Namecada to Namecade** across the domain
+  (`namecada.com` / `app.namecada.com`, with redirects), GitHub repository,
+  packages and crates, Tauri/Android application identifiers, extension id and
+  release URLs. Handle installed Android and desktop apps explicitly because
+  changing application ids prevents in-place upgrades. Do this before creating
+  any new cloud, store or signing identity (AMO, Chrome Web Store, Apple
+  Developer Program, SignPath, Winget/Homebrew). Captured fixtures keep their
+  historical strings.
+
 ## Surfaces
 
 - **Deploy the web app at `app.namecada.com`.** The host split is in
@@ -18,14 +29,14 @@ a paragraph belongs in the issue tracker.
 - **Ship the Chrome extension.** Scoped host permissions, all 520 sources via
   generated tables and shared declarative rules, the Firefox build variant, the
   listing kit (`docs/extension.md`) and the 1280x800 screenshot are in place;
-  Chrome Web Store upload waits on the developer account, and AMO upload/signing
-  waits on Mozilla credentials.
+  Chrome Web Store and AMO uploads wait on the Namecade rename and their
+  accounts/credentials.
 
 ## Desktop release
 
-- **Sign the macOS build.** Deferred until the Apple Developer Program
-  ($99/year) and `APPLE_*` secrets exist. Until then the workflow ad-hoc signs
-  and Gatekeeper still asks the user to bypass it.
+- **Sign the macOS build.** Deferred until the Namecade rename, the Apple
+  Developer Program ($99/year) and `APPLE_*` secrets exist. Until then the
+  workflow ad-hoc signs and Gatekeeper still asks the user to bypass it.
 - **Sign the Windows build with SignPath Foundation.** Free for accepted
   open-source projects, but wait until the project has more visible adoption
   (downloads, stars, users): the application asks for reputation evidence and
@@ -35,6 +46,8 @@ a paragraph belongs in the issue tracker.
   organization/individual geography limits apply).
 - **Flip the macOS flag in `apps/site/src/lib/release.ts`** once the build is
   signed. Linux and Windows are live since `v0.9.2`.
+- **Drop the zbus advisory ignore** in `.cargo/audit.toml` once
+  `tauri-plugin-opener` supports zbus ≥6.9.
 
 ## Distribution
 
