@@ -156,6 +156,26 @@ Since 2024, EV certificates no longer bypass SmartScreen immediately and build
 reputation like OV. Linux needs no OS signing for a direct AppImage download
 (optional GPG signing exists); every platform still needs the updater key.
 
+#### SignPath Foundation application
+
+SignPath Foundation signs open-source Windows builds for free once a project
+is accepted. Facts to include in the application:
+
+- Repository: `https://github.com/pxmr/namecada` (public)
+- License: `MIT OR Apache-2.0`
+- Build: GitHub Actions `desktop.yml`, `windows-x86_64` job; `npm ci`,
+  `npm run app:build`, `npx tauri build --bundles nsis`
+- Artifact: `apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe`
+- Distribution: GitHub Releases, stable alias
+  `namecada-windows-x86_64-setup.exe`
+
+After acceptance, point the SignPath project at this repository's GitHub
+Actions workflow, add the signing step to the Windows job before staging (pin
+the SignPath action to a commit SHA like every other workflow action), and
+store its API token and IDs as repository secrets. Sign the installer before
+`SHA256SUMS` and the build-provenance attestation are generated, so both cover
+the signed bytes.
+
 The updater on Linux only replaces an AppImage, which is why the release ships
 no `.deb`: a package-manager install would not update itself.
 

@@ -26,10 +26,11 @@ a paragraph belongs in the issue tracker.
 - **Sign the macOS build.** Deferred until the Apple Developer Program
   ($99/year) and `APPLE_*` secrets exist. Until then the workflow ad-hoc signs
   and Gatekeeper still asks the user to bypass it.
-- **Sign the Windows build.** Deferred until a signing service is chosen.
-  SmartScreen warns about the unknown publisher. SignPath is free for accepted
-  open-source projects; Azure Artifact Signing (formerly Trusted Signing) is
-  the paid route (~$9.99/month; organization/individual geography limits apply).
+- **Sign the Windows build with SignPath Foundation.** Free for accepted
+  open-source projects; apply with the public repository, `MIT OR Apache-2.0`
+  license and GitHub Actions build. Until accepted, SmartScreen warns about the
+  unknown publisher. Azure Artifact Signing (formerly Trusted Signing) is the
+  paid fallback (~$9.99/month; organization/individual geography limits apply).
 - **Flip the macOS flag in `apps/site/src/lib/release.ts`** once the build is
   signed. Linux and Windows are live since `v0.9.2`.
 
