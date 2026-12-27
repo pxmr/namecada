@@ -102,6 +102,12 @@ jobs:
             echo "TAURI_SIGNING_PRIVATE_KEY secret is not set" >&2
             exit 1
           fi
+          # Unset empty signing secrets: Tauri treats a set-but-empty
+          # APPLE_CERTIFICATE as a certificate to import.
+          for var in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY \
+                     APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!var:-}" ]; then unset "$var"; fi
+          done
           # Without a Developer ID, ad-hoc signing at least keeps Apple Silicon
           # from calling the downloaded app damaged.
           if [ "${RUNNER_OS}" = "macOS" ] &&
