@@ -110,8 +110,9 @@ before the first desktop tag:
 5. Run the AppImage locally: it is unsigned, but it should start.
 6. Only then bump `version` and push the tag.
 
-The Linux AppImage and its `.sig` have been built locally with the updater key;
-the full GitHub matrix run above is still the first cross-platform check.
+The full matrix passed on `main` before the first desktop tag (`v0.9.2`):
+Linux and Windows built, macOS built ad-hoc signed with its updater archive,
+and `publish` was skipped as expected.
 
 ### Updater key
 

@@ -23,11 +23,6 @@ a paragraph belongs in the issue tracker.
 
 ## Desktop release
 
-- **Dry-run the desktop matrix.** The updater secret
-  `TAURI_SIGNING_PRIVATE_KEY` is set and the Linux AppImage plus `.sig` build
-  locally. Run **Desktop** from the Actions tab on `main` (`workflow_dispatch`)
-  before the first tag: it builds Linux, macOS and Windows and skips `publish`.
-  The checklist is in [Distribution](distribution.md#dry-run).
 - **Sign the macOS build.** Deferred until the Apple Developer Program
   ($99/year) and `APPLE_*` secrets exist. Until then the workflow ad-hoc signs
   and Gatekeeper still asks the user to bypass it.
@@ -35,8 +30,9 @@ a paragraph belongs in the issue tracker.
   SmartScreen warns about the unknown publisher. SignPath is free for accepted
   open-source projects; Azure Artifact Signing (formerly Trusted Signing) is
   the paid route (~$9.99/month; organization/individual geography limits apply).
-- **Flip the desktop flags in `apps/site/src/lib/release.ts`** once the first
-  desktop release carrying its stable aliases is published.
+- **Flip the remaining desktop flags (macOS, Windows) in
+  `apps/site/src/lib/release.ts`** once their published builds are verified.
+  Linux is live since the first desktop release (`v0.9.2`).
 
 ## Distribution
 
