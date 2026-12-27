@@ -109,7 +109,7 @@ export function download(data: SiteData): SitePage {
 
 	<section class="download-section download-guidance">
 		<h2>Downloads still being published</h2>
-		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome and Firefox extensions are being prepared for the Chrome Web Store and Firefox Add-ons.</p>
+		<p>If a button says “coming soon”, that build is not published yet. Desktop installers come from the <a href="${r.page}">GitHub release page</a>; source builds and trust notes are on each platform page. The Chrome and Firefox extensions are being prepared for the Chrome Web Store and Firefox Add-ons. Windows code signing is provided by the SignPath Foundation.</p>
 	</section>
 
 	${
