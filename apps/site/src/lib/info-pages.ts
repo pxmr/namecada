@@ -69,30 +69,6 @@ export function pressPage(): SitePage {
 	});
 }
 
-export function changelogPage(): SitePage {
-	const path = '/changelog';
-	const title = 'Changelog and releases | Namecada';
-	const description = 'Release notes, new sources and site changes for Namecada.';
-	const crumbs = [
-		{ name: 'Home', path: '/' },
-		{ name: 'Changelog', path }
-	];
-	return page({
-		path,
-		title,
-		description,
-		h1: 'Changelog',
-		intro: 'What changed on the site, in the source catalogue and in app releases.',
-		crumbs,
-		updated: CONTENT_UPDATED,
-		body: `<section class="content-section"><h2>2026-12-17: Entity, guide depth, comparisons and ChatGPT audit</h2><ul class="list"><li>Unified the Namecada definition across About, Press, README and structured/LLMS descriptions; expanded About and Press scope/facts.</li><li>Added answer-first callouts and cross-namespace links to the four category hubs; expanded the domain, package, privacy and verdict guides; added AI-agent/MCP and open-source-checker guides.</li><li>Added comparisons for Handle.tools, NameCheq, Instant Username Search and BrandSnag, plus manual-verification guidance on priority source pages.</li><li>Expanded MCP documentation; published the 16-prompt ChatGPT name-availability citation audit and sanitized summary data.</li></ul>
-		<h2>2026-12-15: Website foundation and source guide</h2><ul class="list"><li>Added indexable category hubs, the source catalogue, curated source pages, comparisons, guides, research and press/MCP pages.</li><li>Added structured data, canonical metadata, updated sitemap/robots and build-time SEO checks.</li><li>Added cookieless Umami analytics and fixed redirect/privacy behaviour in the site proxy config.</li></ul>
-		<h2>2026-12-09: Namecada v0.9.1</h2><p>Android APK release with checksum sidecars. See the <a href="${REPO}/releases">GitHub releases page</a> for assets and notes.</p>
-		<h2>2026-11-17: First tagged release (v0.1.0)</h2><p>Initial Android release; source registry and parity fixtures continued to grow.</p>
-		<h2>2026-09-12: Repository created</h2><p>Public Rust core, Svelte site and Tauri desktop shell development began.</p></section>`
-	});
-}
-
 export function mcpPage(): SitePage {
 	const path = '/mcp';
 	const title = 'Namecada MCP server for AI agents | Namecada';

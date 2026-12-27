@@ -33,7 +33,6 @@ export function llmsText() {
 		'## Agent integration',
 		`- [Namecada MCP server](${SITE.url}/mcp): local-first stdio MCP server for assistants and coding agents.`,
 		`- [Press kit](${SITE.url}/press): boilerplate and asset links.`,
-		`- [Changelog](${SITE.url}/changelog): releases and site changes.`,
 		`- [Repository](${REPO}): source code, fixtures and license.`,
 		'',
 		`Comparison slugs: ${ALTERNATIVE_SLUGS.join(', ')}. Research slugs: ${RESEARCH_SLUGS.join(', ')}.`,

@@ -441,7 +441,7 @@ export function about(data: SiteData): SitePage {
 	<p>${data.total - data.checked} sources are not checked: ${data.missing} have no keyless signal, ${data.keyed} need a key. They are still named in the catalogue. A surface can also be unable to reach a source the app can, which is why the results page and the <a href="/extension">extension</a> say what they cover.</p>
 
 	<h2>How we keep the data honest</h2>
-	<p>Source coverage counts come from the frozen fixtures in the repository and the CORS audit; see the <a href="/research/source-coverage-2026">source coverage report 2026</a>, the <a href="/sources">source catalogue</a> and the <a href="/changelog">changelog</a> for dates and method. For our 2026 ChatGPT retrieval and citation audit, see <a href="/research/chatgpt-name-availability-citations-2026">ChatGPT name-availability citations 2026</a>. Corrections: email <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>
+	<p>Source coverage counts come from the frozen fixtures in the repository and the CORS audit; see the <a href="/research/source-coverage-2026">source coverage report 2026</a> and the <a href="/sources">source catalogue</a> for dates and method. For our 2026 ChatGPT retrieval and citation audit, see <a href="/research/chatgpt-name-availability-citations-2026">ChatGPT name-availability citations 2026</a>. Corrections: email <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>
 	<p>Source rules and platform behaviour change. Individual source pages show the request/verdict rule and the last review date; unknown/ambiguous answers are reported as unknown, never guessed.</p>
 
 	<h2>Two machines can disagree</h2>

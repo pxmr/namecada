@@ -25,7 +25,7 @@ import {
 } from './alternatives';
 import { GUIDE_SLUGS, guidePage, guidesHub } from './guides';
 import { RESEARCH_SLUGS, researchPage, researchHub } from './research';
-import { pressPage, changelogPage, mcpPage } from './info-pages';
+import { pressPage, mcpPage } from './info-pages';
 import { llmsText } from './llms';
 import type { Breadcrumb, Catalogue, CategoryId, ListLink, SitePage } from './types';
 
@@ -55,7 +55,6 @@ export const STATIC_PATHS = [
 	'/about',
 	'/privacy',
 	'/legal',
-	'/changelog',
 	'/press',
 	'/mcp'
 ];
@@ -81,7 +80,6 @@ export async function pageFor(pathname: string): Promise<SitePage | null> {
 	if (name === '/alternatives') return alternativesHub();
 	if (name === '/guides') return guidesHub();
 	if (name === '/research') return researchHub();
-	if (name === '/changelog') return changelogPage();
 	if (name === '/press') return pressPage();
 	if (name === '/mcp') return mcpPage();
 	if (name === '/download') return download(data);
@@ -205,7 +203,6 @@ const UPDATED_CONTENT_PATHS = new Set([
 	'/',
 	'/about',
 	'/press',
-	'/changelog',
 	'/mcp',
 	'/guides',
 	'/alternatives',

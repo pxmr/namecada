@@ -102,7 +102,6 @@
 					<a href="/macos">macOS</a>
 					<a href="/windows">Windows</a>
 					<a href="/extension">Extensions</a>
-					<a href="/changelog">Changelog</a>
 				</div>
 				<div class="footer-group">
 					<span class="footer-title">About</span>
