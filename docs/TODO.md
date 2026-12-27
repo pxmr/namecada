@@ -30,9 +30,8 @@ a paragraph belongs in the issue tracker.
   SmartScreen warns about the unknown publisher. SignPath is free for accepted
   open-source projects; Azure Artifact Signing (formerly Trusted Signing) is
   the paid route (~$9.99/month; organization/individual geography limits apply).
-- **Flip the remaining desktop flags (macOS, Windows) in
-  `apps/site/src/lib/release.ts`** once their published builds are verified.
-  Linux is live since the first desktop release (`v0.9.2`).
+- **Flip the macOS flag in `apps/site/src/lib/release.ts`** once the build is
+  signed. Linux and Windows are live since `v0.9.2`.
 
 ## Distribution
 
