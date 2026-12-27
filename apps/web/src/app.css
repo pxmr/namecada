@@ -48,6 +48,9 @@
 
 @theme inline {
 	--font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+	/* 13px floor for the smallest caption size. */
+	--text-xs: 0.8125rem;
+	--text-xs--line-height: 1.4;
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);

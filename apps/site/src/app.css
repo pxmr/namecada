@@ -731,7 +731,7 @@ main a:not(.button):hover {
 
 code {
 	font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, monospace;
-	font-size: 0.9em;
+	font-size: max(0.8125rem, 0.9em);
 }
 
 pre {
@@ -1191,7 +1191,7 @@ footer a:hover {
 .data-table th {
 	color: var(--muted);
 	font-weight: 600;
-	font-size: 0.78rem;
+	font-size: 0.8125rem;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
 }
@@ -1210,7 +1210,7 @@ footer a:hover {
 	margin-top: 0.15rem;
 	color: var(--muted);
 	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-	font-size: 0.72rem;
+	font-size: 0.8125rem;
 }
 
 .fact-grid {
@@ -1230,7 +1230,7 @@ footer a:hover {
 .fact-label {
 	display: block;
 	color: var(--muted);
-	font-size: 0.75rem;
+	font-size: 0.8125rem;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
 }
