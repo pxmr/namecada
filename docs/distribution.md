@@ -79,7 +79,7 @@ Tauri cannot cross-compile:
 | runner | versioned artifact | stable alias |
 | --- | --- | --- |
 | `ubuntu-22.04` | `namecada-<version>-linux-x86_64.AppImage` | `namecada-linux-x86_64.AppImage` |
-| `macos-14` | `namecada-<version>-macos-universal.dmg` (universal) | `namecada-macos-universal.dmg` |
+| `macos-15` | `namecada-<version>-macos-universal.dmg` (universal) | `namecada-macos-universal.dmg` |
 | `windows-latest` | `namecada-<version>-windows-x86_64-setup.exe` (NSIS) | `namecada-windows-x86_64-setup.exe` |
 
 Each build also emits the updater bundle and its `.sig`: the AppImage itself,
