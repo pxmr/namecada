@@ -773,6 +773,16 @@ pre {
 	border-bottom: 1px solid var(--line);
 }
 
+.download-icon-link {
+	display: inline-flex;
+}
+
+.download-icon-link:hover .download-icon,
+a.download-name:hover {
+	color: var(--primary);
+	fill: var(--primary);
+}
+
 .download-icon {
 	width: 1.75rem;
 	height: 1.75rem;
@@ -823,20 +833,10 @@ pre {
 	margin: 0;
 }
 
-.download-section p a,
-.download-links a {
+.download-section p a {
 	text-decoration: underline;
 	text-decoration-thickness: 0.08em;
 	text-underline-offset: 0.14em;
-}
-
-.download-links {
-	display: grid;
-	gap: 0.35rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	font-size: 0.9375rem;
 }
 
 .points {

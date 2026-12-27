@@ -9,11 +9,24 @@ import { organization, website, webPage, graph } from './schema';
 import type { CategoryId, ListLink, SiteData, SitePage } from './types';
 import type { Breadcrumb } from './types';
 
-function downloadItem(icon: string, name: string, detail: string, actions: string): string {
+function downloadItem(
+	icon: string,
+	name: string,
+	detail: string,
+	actions: string,
+	href = ''
+): string {
+	const svg = `<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${(ICONS as Record<string, string>)[icon]}" /></svg>`;
+	const iconMarkup = href
+		? `<a class="download-icon-link" href="${href}" tabindex="-1" aria-hidden="true">${svg}</a>`
+		: svg;
+	const nameMarkup = href
+		? `<a class="download-name" href="${href}">${name}</a>`
+		: `<span class="download-name">${name}</span>`;
 	return `<li class="download-item">
-			<svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${(ICONS as Record<string, string>)[icon]}" /></svg>
+			${iconMarkup}
 			<div class="download-info">
-				<span class="download-name">${name}</span>
+				${nameMarkup}
 				${detail ? `<span>${detail}</span>` : ''}
 			</div>
 			<div class="download-actions">${actions}</div>
@@ -71,7 +84,8 @@ export function download(data: SiteData): SitePage {
 				'android',
 				'Android',
 				'APK releases via GitHub; universal and arm64 builds plus checksums.',
-				actions(apkLinks)
+				actions(apkLinks),
+				'/android'
 			)}
 			${downloadItem(
 				'apple',
@@ -91,7 +105,8 @@ export function download(data: SiteData): SitePage {
 				'AppImage for 64-bit x86.',
 				actions([
 					downloadButton(r.linux, 'Download AppImage', present.linux, false, 'download-linux')
-				])
+				]),
+				'/linux'
 			)}
 			${downloadItem(
 				'windows',
@@ -105,13 +120,15 @@ export function download(data: SiteData): SitePage {
 						false,
 						'download-windows'
 					)
-				])
+				]),
+				'/windows'
 			)}
 			${downloadItem(
 				'apple',
 				'macOS',
 				'Universal disk image for Apple Silicon and Intel; ad-hoc signed, so Gatekeeper asks for approval.',
-				actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
+				actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')]),
+				'/macos'
 			)}
 		</ul>
 	</section>
@@ -126,7 +143,8 @@ export function download(data: SiteData): SitePage {
 				actions([
 					downloadButton(EXTENSION_ZIP, 'Download ZIP', true, false, 'download-chrome-extension'),
 					downloadButton('', 'Add to Chrome', false, true)
-				])
+				]),
+				'/extension'
 			)}
 			${downloadItem(
 				'firefox',
@@ -141,7 +159,8 @@ export function download(data: SiteData): SitePage {
 						'download-firefox-extension'
 					),
 					downloadButton('', 'Add to Firefox', false, true)
-				])
+				]),
+				'/extension'
 			)}
 		</ul>
 	</section>
@@ -162,16 +181,6 @@ export function download(data: SiteData): SitePage {
 		<section class="download-section">
 			<h2>What it checks</h2>
 			<p>${data.checked} checked sources across domains, usernames, package registries and Web3 names (<a href="/sources">source catalogue</a>). The web checker covers ${data.web} browser-readable sources; the app runs the same Rust core on your device for all ${data.checked}.</p>
-		</section>
-		<section class="download-section">
-			<h2>Platform pages</h2>
-			<ul class="download-links">
-				<li><a href="/android">Android</a></li>
-				<li><a href="/linux">Linux</a></li>
-				<li><a href="/macos">macOS</a></li>
-				<li><a href="/windows">Windows</a></li>
-				<li><a href="/extension">Chrome and Firefox extensions</a></li>
-			</ul>
 		</section>
 		<section class="download-section">
 			<h2>New to Namecada?</h2>
