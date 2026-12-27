@@ -96,7 +96,7 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'googlechrome',
 			'Chrome extension',
-			`Unpacked extension for all ${data.checked} sources; sideload from chrome://extensions.`,
+			'Unpacked extension; sideload from chrome://extensions.',
 			actions([
 				downloadButton(EXTENSION_ZIP, 'Download ZIP', true, false, 'download-chrome-extension'),
 				downloadButton('', 'Add to Chrome', false, true)
@@ -105,7 +105,7 @@ export function download(data: SiteData): SitePage {
 		${downloadItem(
 			'firefox',
 			'Firefox extension',
-			`Temporary add-on for all ${data.checked} sources; load from about:debugging.`,
+			'Temporary add-on; load from about:debugging.',
 			actions([
 				downloadButton(
 					FIREFOX_EXTENSION_ZIP,
