@@ -597,14 +597,16 @@ export function notFound(): SitePage {
 	return {
 		path: '/404',
 		noindex: true,
-		title: 'Not found | Namecada',
-		description: 'That page does not exist.',
+		title: 'Page not found | Namecada',
+		description: 'The page you asked for does not exist or may have moved.',
 		main: `<main id="main-content">
-	<h1>Not found</h1>
-	<p>That page does not exist.</p>
+	<h1>Page not found</h1>
+	<p>The page you asked for does not exist or may have moved. Check the address, or start from one of these:</p>
 	<div class="actions">
-		<a class="button" href="/">Home</a>
+		<a class="button" href="/">Check a name</a>
+		<a class="button secondary" href="/download">Download</a>
 		<a class="button secondary" href="/sources">Sources</a>
+		<a class="button secondary" href="/guides">Guides</a>
 	</div>
 </main>`
 	};
