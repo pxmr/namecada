@@ -27,10 +27,12 @@ a paragraph belongs in the issue tracker.
   ($99/year) and `APPLE_*` secrets exist. Until then the workflow ad-hoc signs
   and Gatekeeper still asks the user to bypass it.
 - **Sign the Windows build with SignPath Foundation.** Free for accepted
-  open-source projects; apply with the public repository, `MIT OR Apache-2.0`
-  license and GitHub Actions build. Until accepted, SmartScreen warns about the
-  unknown publisher. Azure Artifact Signing (formerly Trusted Signing) is the
-  paid fallback (~$9.99/month; organization/individual geography limits apply).
+  open-source projects, but wait until the project has more visible adoption
+  (downloads, stars, users): the application asks for reputation evidence and
+  the download page must say the project uses SignPath before applying. Until
+  then SmartScreen warns about the unknown publisher. Azure Artifact Signing
+  (formerly Trusted Signing) is the paid fallback (~$9.99/month;
+  organization/individual geography limits apply).
 - **Flip the macOS flag in `apps/site/src/lib/release.ts`** once the build is
   signed. Linux and Windows are live since `v0.9.2`.
 
