@@ -32,7 +32,8 @@ jobs:
           - os: macos-15
             name: macos-universal
             args: '--target universal-apple-darwin'
-            bundles: dmg
+            # `app` is required for the updater `.app.tar.gz` and its `.sig`.
+            bundles: 'dmg,app'
           - os: windows-latest
             name: windows-x86_64
             args: ''
