@@ -745,8 +745,20 @@ pre {
 	line-height: 1.5;
 }
 
+.downloads-group {
+	margin-top: 2.25rem;
+}
+
+.downloads-group h2 {
+	margin: 0;
+	font-size: 0.875rem;
+	letter-spacing: normal;
+	color: var(--muted);
+	font-weight: 600;
+}
+
 .downloads-list {
-	margin: 2rem 0 0;
+	margin: 0.5rem 0 0;
 	padding: 0;
 	list-style: none;
 	border-top: 1px solid var(--line);

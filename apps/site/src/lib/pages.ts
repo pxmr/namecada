@@ -64,66 +64,87 @@ export function download(data: SiteData): SitePage {
 	<h1>Download Namecada</h1>
 	<p>Get the same on-device name availability checker on your platform. No account, no tracking, no Namecada server between you and the source.</p>
 
-	<ul class="downloads-list">
-		${downloadItem(
-			'android',
-			'Android',
-			'APK releases via GitHub; universal and arm64 builds plus checksums.',
-			actions(apkLinks)
-		)}
-		${downloadItem(
-			'linux',
-			'Linux',
-			'AppImage for 64-bit x86.',
-			actions([
-				downloadButton(r.linux, 'Download AppImage', present.linux, false, 'download-linux')
-			])
-		)}
-		${downloadItem(
-			'windows',
-			'Windows',
-			'Per-user installer for 64-bit Windows.',
-			actions([
-				downloadButton(r.windows, 'Download installer', present.windows, false, 'download-windows')
-			])
-		)}
-		${downloadItem(
-			'apple',
-			'macOS',
-			'Universal disk image for Apple Silicon and Intel; ad-hoc signed, so Gatekeeper asks for approval.',
-			actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
-		)}
-		${downloadItem(
-			'apple',
-			'iOS',
-			'Native iPhone app; coming soon to the App Store.',
-			actions([downloadButton('', 'Download', false, false)])
-		)}
-		${downloadItem(
-			'googlechrome',
-			'Chrome extension',
-			'Unpacked extension; sideload from chrome://extensions.',
-			actions([
-				downloadButton(EXTENSION_ZIP, 'Download ZIP', true, false, 'download-chrome-extension'),
-				downloadButton('', 'Add to Chrome', false, true)
-			])
-		)}
-		${downloadItem(
-			'firefox',
-			'Firefox extension',
-			'Temporary add-on; load from about:debugging.',
-			actions([
-				downloadButton(
-					FIREFOX_EXTENSION_ZIP,
-					'Download ZIP',
-					true,
-					false,
-					'download-firefox-extension'
-				),
-				downloadButton('', 'Add to Firefox', false, true)
-			])
-		)}
-	</ul>
+	<section class="downloads-group">
+		<h2>Mobile</h2>
+		<ul class="downloads-list">
+			${downloadItem(
+				'android',
+				'Android',
+				'APK releases via GitHub; universal and arm64 builds plus checksums.',
+				actions(apkLinks)
+			)}
+			${downloadItem(
+				'apple',
+				'iOS',
+				'Native iPhone app; coming soon to the App Store.',
+				actions([downloadButton('', 'Download', false, false)])
+			)}
+		</ul>
+	</section>
+
+	<section class="downloads-group">
+		<h2>Desktop</h2>
+		<ul class="downloads-list">
+			${downloadItem(
+				'linux',
+				'Linux',
+				'AppImage for 64-bit x86.',
+				actions([
+					downloadButton(r.linux, 'Download AppImage', present.linux, false, 'download-linux')
+				])
+			)}
+			${downloadItem(
+				'windows',
+				'Windows',
+				'Per-user installer for 64-bit Windows.',
+				actions([
+					downloadButton(
+						r.windows,
+						'Download installer',
+						present.windows,
+						false,
+						'download-windows'
+					)
+				])
+			)}
+			${downloadItem(
+				'apple',
+				'macOS',
+				'Universal disk image for Apple Silicon and Intel; ad-hoc signed, so Gatekeeper asks for approval.',
+				actions([downloadButton(r.macos, 'Download DMG', present.macos, false, 'download-macos')])
+			)}
+		</ul>
+	</section>
+
+	<section class="downloads-group">
+		<h2>Browser</h2>
+		<ul class="downloads-list">
+			${downloadItem(
+				'googlechrome',
+				'Chrome extension',
+				'Unpacked extension; sideload from chrome://extensions.',
+				actions([
+					downloadButton(EXTENSION_ZIP, 'Download ZIP', true, false, 'download-chrome-extension'),
+					downloadButton('', 'Add to Chrome', false, true)
+				])
+			)}
+			${downloadItem(
+				'firefox',
+				'Firefox extension',
+				'Temporary add-on; load from about:debugging.',
+				actions([
+					downloadButton(
+						FIREFOX_EXTENSION_ZIP,
+						'Download ZIP',
+						true,
+						false,
+						'download-firefox-extension'
+					),
+					downloadButton('', 'Add to Firefox', false, true)
+				])
+			)}
+		</ul>
+	</section>
 
 	<section class="download-section download-guidance">
 		<h2>Downloads still being published</h2>
