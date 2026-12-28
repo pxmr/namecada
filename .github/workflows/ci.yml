@@ -109,8 +109,9 @@ jobs:
           cargo audit --file apps/desktop/src-tauri/Cargo.lock
 
       # Shipped dependencies only: advisories in the dev server and lint stack
-      # are Dependabot's job, and gating on them would turn every tooling bump
-      # into a red build. Unmaintained-crate warnings do not fail the run.
+      # are tracked by `npm run deps:check`/`deps:audit` locally, and gating on
+      # them would turn every tooling bump into a red build. Unmaintained-crate
+      # warnings do not fail the run.
       - name: npm advisories
         run: |
           npm audit --omit=dev
