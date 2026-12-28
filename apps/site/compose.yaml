@@ -13,7 +13,7 @@ name: namecada
 
 services:
   namecada:
-    image: ${NAMECADA_SITE_IMAGE:-ghcr.io/pxmr/namecada-site:sha-3f6a50464c82ab9e6cf3502e37eed2c722800c8b@sha256:4c9363aed0826211054d4596a978187ca4cc68671b5ee99ac283e879a498bb88}
+    image: ${NAMECADA_SITE_IMAGE:-ghcr.io/pxmr/namecada-site:sha-42be7802c1a8326f65ba5ddee14267decb0d081d@sha256:30c73b5857bc80e5fa3e1e67bba39cb080f57b260bf1ec16effbc89355d44dd0}
     restart: unless-stopped
     logging:
       driver: json-file
