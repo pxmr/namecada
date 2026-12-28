@@ -2,6 +2,7 @@
    one product: same warm neutrals, same teal, same Figtree. Change a token in
    both places together. */
 @import '@fontsource-variable/figtree';
+@import './lib/source-icon-masks.css';
 
 :root {
 	--bg: oklch(0.985 0.003 85);
@@ -505,20 +506,15 @@ main.home {
 	font-variant-numeric: tabular-nums;
 }
 
-.status-counts .status-available strong,
-.status-counts .status-available .status-icon {
+.status-counts .status-available {
 	color: var(--success);
 }
 
-.status-counts .status-taken strong,
-.status-counts .status-taken .status-icon,
-.status-counts .status-invalid strong,
-.status-counts .status-invalid .status-icon {
+.status-counts .status-taken {
 	color: var(--destructive);
 }
 
-.status-counts .status-unknown strong,
-.status-counts .status-unknown .status-icon {
+.status-counts .status-unknown {
 	color: var(--warning);
 }
 
@@ -678,19 +674,47 @@ progress::-moz-progress-bar {
 	background: color-mix(in oklch, var(--primary) 6%, transparent);
 }
 
+.result-source {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-width: 0;
+	color: var(--fg);
+}
+
+.source-brand-icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 1.05rem;
+	height: 1.05rem;
+	color: inherit;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.source-brand-icon.source-icon-empty {
+	background-color: transparent;
+}
+
+.result-source:hover {
+	color: var(--primary);
+}
+
 .result-name {
 	display: block;
+	flex: 1 1 auto;
 	min-width: 0;
 	overflow: hidden;
-	color: var(--fg);
+	color: inherit;
 	font-weight: 600;
 	text-decoration: none;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-}
-
-.result-name:hover {
-	color: var(--primary);
 }
 
 .result-status {
@@ -710,8 +734,7 @@ progress::-moz-progress-bar {
 	color: var(--success);
 }
 
-.result.status-taken .result-status,
-.result.status-invalid .result-status {
+.result.status-taken .result-status {
 	color: var(--destructive);
 }
 
@@ -792,8 +815,12 @@ progress::-moz-progress-bar {
 	font-variant-numeric: tabular-nums;
 }
 
+.result.status-needs-app .result-source,
 .result.status-needs-app .result-name {
 	color: var(--muted);
+}
+
+.result.status-needs-app .result-name {
 	font-weight: 500;
 }
 
@@ -1076,6 +1103,7 @@ footer a:hover {
 	.result-detail {
 		grid-column: 2;
 		grid-row: 2;
+		padding-left: calc(1.05rem + 0.45rem);
 		text-align: left;
 	}
 

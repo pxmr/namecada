@@ -60,7 +60,6 @@ export interface AppOnlySource {
 	id: string;
 	platformName: string;
 	category: CategoryId;
-	reason: string;
 }
 
 const CONCURRENCY = 8;
@@ -152,24 +151,8 @@ export const SOURCES: { id: string; platformName: string; category: CategoryId }
 	})
 );
 
-function appOnlyReason(cors: CorsRow | undefined): string {
-	switch (cors?.verdict) {
-		case 'blocked':
-			return 'CORS blocked in browsers';
-		case 'preflight':
-			return 'browser preflight not supported';
-		case 'doh':
-			return 'DNS lookup needs the app';
-		case 'error':
-			return 'not readable from a browser';
-		default:
-			return 'not available in the browser';
-	}
-}
-
 const checkedIds = new Set(inventoryRows.checked);
 const browserIds = new Set(checks.map(({ source }) => source.id));
-const corsById = new Map(corsRows.map((row) => [row.id, row]));
 const presetFile = presets as unknown as {
 	presets: { id: string; name: string; sources: string[] }[];
 };
@@ -187,8 +170,7 @@ export const APP_ONLY_SOURCES: AppOnlySource[] = manifestSources
 	.map((source) => ({
 		id: source.id,
 		platformName: source.id === 'hex-user' ? 'Hex (user)' : source.platformName,
-		category: category(source),
-		reason: appOnlyReason(corsById.get(source.id))
+		category: category(source)
 	}));
 
 export const APP_ONLY_TOTAL = APP_ONLY_SOURCES.length;

@@ -32,17 +32,14 @@ function paidLabel(paid: boolean) {
 function reachLabel(verdict: string | null) {
 	switch (verdict) {
 		case 'readable':
-			return 'Readable from the browser checker';
+			return 'Checked in your browser';
 		case 'blocked':
-			return 'Needs the app or extension (CORS blocked in browsers)';
 		case 'preflight':
-			return 'Needs the app or extension (browser preflight not supported)';
 		case 'doh':
-			return 'Needs the app or extension (DNS lookup)';
 		case 'error':
-			return 'Needs the app or extension (audit transport error)';
+			return 'Needs the app or extension';
 		default:
-			return 'Not audited';
+			return 'Not checked in the browser';
 	}
 }
 

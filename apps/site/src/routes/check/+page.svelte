@@ -15,12 +15,14 @@
 	import { CATEGORIES } from '#lib/categories';
 	import { HANDLE_GROUPS, handleGroupOf } from '#lib/handle-groups';
 	import { APP_URL } from '#lib/constants';
+	import SourceIcon from '#lib/SourceIcon.svelte';
 	import StatusIcon from '#lib/StatusIcon.svelte';
-	import type { ScanRow, Verdict } from '#lib/checker';
+	import type { ScanRow } from '#lib/checker';
 	import { popularityScore } from '#lib/popularity';
 	import type { CategoryId } from '#lib/types';
 
-	type DisplayStatus = 'idle' | 'checking' | Verdict | 'needs-app';
+	type DisplayStatus = 'idle' | 'checking' | 'available' | 'taken' | 'unknown' | 'needs-app';
+	type CachedResult = Pick<ResultRow, 'platformName' | 'status' | 'detail' | 'url'>;
 
 	interface ResultRow {
 		id: string;
@@ -40,7 +42,6 @@
 		available: 'Available',
 		taken: 'Taken',
 		unknown: 'Unknown',
-		invalid: 'Invalid',
 		'needs-app': 'Needs app'
 	};
 
@@ -55,7 +56,7 @@
 		const appOnly = APP_ONLY_SOURCES.map((source) => ({
 			...source,
 			status: 'needs-app' as const,
-			detail: source.reason,
+			detail: '',
 			url: '',
 			name: ''
 		}));
@@ -65,14 +66,7 @@
 		['all', 'All'],
 		['available', 'Available'],
 		['taken', 'Taken'],
-		['unknown', 'Unknown'],
-		['invalid', 'Invalid'],
-		['needs-app', 'Needs app']
-	];
-	const SORT_OPTIONS: [string, string][] = [
-		['popularity', 'Popularity'],
-		['status', 'Available first'],
-		['name', 'Name A–Z']
+		['unknown', 'Unknown']
 	];
 
 	let query = $derived(browser ? (page.url.searchParams.get('q') ?? '').trim() : '');
@@ -106,8 +100,7 @@
 	});
 
 	let status = $state('all');
-	let sort = $state('popularity');
-	const cache = new Map<string, Map<string, ScanRow>>();
+	const cache = new Map<string, Map<string, CachedResult>>();
 
 	function matchesSource(row: { id: string; category: CategoryId }): boolean {
 		if (category === 'all') return true;
@@ -170,25 +163,11 @@
 		return scopedRows.filter((row) => row.status === value).length;
 	}
 
-	const visible = $derived.by(() => {
-		const list = scopedRows.filter((row) => status === 'all' || row.status === status);
-		if (sort === 'popularity') {
-			return list.sort(byPopularity);
-		}
-		if (sort === 'name') {
-			return list.sort(byName);
-		}
-		const rank: Record<DisplayStatus, number> = {
-			available: 0,
-			taken: 1,
-			unknown: 2,
-			invalid: 3,
-			checking: 4,
-			idle: 4,
-			'needs-app': 5
-		};
-		return list.sort((a, b) => rank[a.status] - rank[b.status] || byName(a, b));
-	});
+	const visible = $derived.by(() =>
+		scopedRows
+			.filter((row) => status === 'all' || row.status === status)
+			.sort(byPopularity)
+	);
 
 	let queryGeneration = 0;
 	let lastQuery = '';
@@ -244,15 +223,22 @@
 			signal: ctrl?.signal,
 			onResult(row: ScanRow) {
 				if (generation !== queryGeneration) return;
+				const result: CachedResult = {
+					platformName: row.platformName,
+					status: row.status === 'invalid' ? 'taken' : row.status,
+					detail:
+						row.status === 'invalid' ? 'not valid for this source' : row.detail,
+					url: row.url
+				};
 				let results = cache.get(name);
 				if (!results) {
 					results = new Map();
 					cache.set(name, results);
 				}
-				results.set(row.id, row);
+				results.set(row.id, result);
 				untrack(() => {
 					rows = rows.map((existing) =>
-						existing.id === row.id ? { ...existing, ...row } : existing
+						existing.id === row.id ? { ...existing, ...result } : existing
 					);
 				});
 			}
@@ -273,15 +259,13 @@
 	});
 
 	function detail(row: ResultRow): string {
-		if (row.status === 'idle' || row.status === 'checking') return '';
-		if (row.status === 'needs-app') return row.detail;
-		if (row.status === 'invalid') return 'not valid for this source';
-		if (row.status === 'unknown') {
-			return row.detail === 'timed out' ? 'timed out' : 'request failed';
+		if (row.status === 'idle' || row.status === 'checking' || row.status === 'needs-app') {
+			return '';
 		}
-		if (row.status === 'available') return `${row.detail} · free`;
-		if (row.status === 'taken') return `${row.detail} · registered`;
-		return `HTTP ${row.detail}`;
+		if (row.status === 'unknown') {
+			return row.detail === 'timed out' ? 'took too long' : 'could not check';
+		}
+		return /^\d{3}$/.test(row.detail.trim()) ? '' : row.detail.trim();
 	}
 </script>
 
@@ -355,11 +339,6 @@
 				<li class="status-unknown">
 					<StatusIcon status="unknown" /><strong>{statusCount('unknown')}</strong> unknown
 				</li>
-				{#if statusCount('invalid') > 0}
-					<li class="status-invalid">
-						<StatusIcon status="invalid" /><strong>{statusCount('invalid')}</strong> invalid
-					</li>
-				{/if}
 			</ul>
 			{#if scopeRunning}
 				<progress
@@ -390,17 +369,6 @@
 					{/each}
 				</div>
 			</div>
-			<div class="segmented-filter" role="radiogroup" aria-labelledby="sort-label">
-				<span id="sort-label">Sort</span>
-				<div class="segmented-options">
-					{#each SORT_OPTIONS as [value, label]}
-						<label class="segmented-option">
-							<input type="radio" name="sort" {value} bind:group={sort} />
-							<span>{label}</span>
-						</label>
-					{/each}
-				</div>
-			</div>
 		</div>
 
 		<div class="result-body" aria-busy={scopeRunning}>
@@ -412,19 +380,22 @@
 								<StatusIcon status={row.status} />
 								{STATUS_LABEL[row.status]}
 							</span>
-							{#if row.url}
-								<a
-									class="result-name"
-									href={row.url}
-									title={row.platformName}
-									target="_blank"
-									rel="noreferrer noopener"
-								>
-									{row.platformName}
-								</a>
-							{:else}
-								<span class="result-name" title={row.platformName}>{row.platformName}</span>
-							{/if}
+							<span class="result-source">
+								<SourceIcon id={row.id} />
+								{#if row.url}
+									<a
+										class="result-name"
+										href={row.url}
+										title={row.platformName}
+										target="_blank"
+										rel="noreferrer noopener"
+									>
+										{row.platformName}
+									</a>
+								{:else}
+									<span class="result-name" title={row.platformName}>{row.platformName}</span>
+								{/if}
+							</span>
 							<span class="result-detail" title={detail(row)}>{detail(row)}</span>
 						</li>
 					{/each}

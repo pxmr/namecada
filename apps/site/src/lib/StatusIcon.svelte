@@ -27,9 +27,6 @@
 		<circle cx="12" cy="12" r="10" />
 		<path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" />
 		<path d="M12 17h.01" />
-	{:else if status === 'invalid'}
-		<circle cx="12" cy="12" r="10" />
-		<line x1="9" x2="15" y1="15" y2="9" />
 	{:else if status === 'checking'}
 		<path d="M21 12a9 9 0 1 1-6.219-8.56" />
 	{:else}

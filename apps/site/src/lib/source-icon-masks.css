@@ -1,0 +1,1130 @@
+/* Source brand icons are mask images so they inherit the exact text colour. */
+
+.source-icon-9gag {
+	-webkit-mask-image: url('/source-icons/9gag.svg');
+	mask-image: url('/source-icons/9gag.svg');
+}
+.source-icon-about-me {
+	-webkit-mask-image: url('/source-icons/about-me.svg');
+	mask-image: url('/source-icons/about-me.svg');
+}
+.source-icon-algorand-nfd {
+	-webkit-mask-image: url('/source-icons/algorand-nfd.svg');
+	mask-image: url('/source-icons/algorand-nfd.svg');
+}
+.source-icon-ameblo {
+	-webkit-mask-image: url('/source-icons/ameblo.svg');
+	mask-image: url('/source-icons/ameblo.svg');
+}
+.source-icon-anilist {
+	-webkit-mask-image: url('/source-icons/anilist.svg');
+	mask-image: url('/source-icons/anilist.svg');
+}
+.source-icon-ansible-galaxy {
+	-webkit-mask-image: url('/source-icons/ansible-galaxy.svg');
+	mask-image: url('/source-icons/ansible-galaxy.svg');
+}
+.source-icon-aparat {
+	-webkit-mask-image: url('/source-icons/aparat.svg');
+	mask-image: url('/source-icons/aparat.svg');
+}
+.source-icon-apollo-graphql-community {
+	-webkit-mask-image: url('/source-icons/apollo-graphql-community.svg');
+	mask-image: url('/source-icons/apollo-graphql-community.svg');
+}
+.source-icon-arduino-forum {
+	-webkit-mask-image: url('/source-icons/arduino-forum.svg');
+	mask-image: url('/source-icons/arduino-forum.svg');
+}
+.source-icon-artifacthub-org {
+	-webkit-mask-image: url('/source-icons/artifacthub-org.svg');
+	mask-image: url('/source-icons/artifacthub-org.svg');
+}
+.source-icon-artstation {
+	-webkit-mask-image: url('/source-icons/artstation.svg');
+	mask-image: url('/source-icons/artstation.svg');
+}
+.source-icon-asciinema {
+	-webkit-mask-image: url('/source-icons/asciinema.svg');
+	mask-image: url('/source-icons/asciinema.svg');
+}
+.source-icon-audacity-forum {
+	-webkit-mask-image: url('/source-icons/audacity-forum.svg');
+	mask-image: url('/source-icons/audacity-forum.svg');
+}
+.source-icon-aur {
+	-webkit-mask-image: url('/source-icons/aur.svg');
+	mask-image: url('/source-icons/aur.svg');
+}
+.source-icon-bandcamp {
+	-webkit-mask-image: url('/source-icons/bandcamp.svg');
+	mask-image: url('/source-icons/bandcamp.svg');
+}
+.source-icon-bandlab {
+	-webkit-mask-image: url('/source-icons/bandlab.svg');
+	mask-image: url('/source-icons/bandlab.svg');
+}
+.source-icon-baserow-community {
+	-webkit-mask-image: url('/source-icons/baserow-community.svg');
+	mask-image: url('/source-icons/baserow-community.svg');
+}
+.source-icon-behance {
+	-webkit-mask-image: url('/source-icons/behance.svg');
+	mask-image: url('/source-icons/behance.svg');
+}
+.source-icon-bigcartel {
+	-webkit-mask-image: url('/source-icons/bigcartel.svg');
+	mask-image: url('/source-icons/bigcartel.svg');
+}
+.source-icon-bioconductor {
+	-webkit-mask-image: url('/source-icons/bioconductor.svg');
+	mask-image: url('/source-icons/bioconductor.svg');
+}
+.source-icon-bitbucket {
+	-webkit-mask-image: url('/source-icons/bitbucket.svg');
+	mask-image: url('/source-icons/bitbucket.svg');
+}
+.source-icon-bitwarden-community {
+	-webkit-mask-image: url('/source-icons/bitwarden-community.svg');
+	mask-image: url('/source-icons/bitwarden-community.svg');
+}
+.source-icon-blender-video {
+	-webkit-mask-image: url('/source-icons/blender-video.svg');
+	mask-image: url('/source-icons/blender-video.svg');
+}
+.source-icon-blogger {
+	-webkit-mask-image: url('/source-icons/blogger.svg');
+	mask-image: url('/source-icons/blogger.svg');
+}
+.source-icon-bluesky {
+	-webkit-mask-image: url('/source-icons/bluesky.svg');
+	mask-image: url('/source-icons/bluesky.svg');
+}
+.source-icon-boosty {
+	-webkit-mask-image: url('/source-icons/boosty.svg');
+	mask-image: url('/source-icons/boosty.svg');
+}
+.source-icon-bugcrowd {
+	-webkit-mask-image: url('/source-icons/bugcrowd.svg');
+	mask-image: url('/source-icons/bugcrowd.svg');
+}
+.source-icon-buzzfeed {
+	-webkit-mask-image: url('/source-icons/buzzfeed.svg');
+	mask-image: url('/source-icons/buzzfeed.svg');
+}
+.source-icon-caddy-community {
+	-webkit-mask-image: url('/source-icons/caddy-community.svg');
+	mask-image: url('/source-icons/caddy-community.svg');
+}
+.source-icon-career-habr {
+	-webkit-mask-image: url('/source-icons/career-habr.svg');
+	mask-image: url('/source-icons/career-habr.svg');
+}
+.source-icon-cargo-site {
+	-webkit-mask-image: url('/source-icons/cargo-site.svg');
+	mask-image: url('/source-icons/cargo-site.svg');
+}
+.source-icon-carrd {
+	-webkit-mask-image: url('/source-icons/carrd.svg');
+	mask-image: url('/source-icons/carrd.svg');
+}
+.source-icon-cashapp {
+	-webkit-mask-image: url('/source-icons/cashapp.svg');
+	mask-image: url('/source-icons/cashapp.svg');
+}
+.source-icon-chef-supermarket {
+	-webkit-mask-image: url('/source-icons/chef-supermarket.svg');
+	mask-image: url('/source-icons/chef-supermarket.svg');
+}
+.source-icon-chesscom {
+	-webkit-mask-image: url('/source-icons/chesscom.svg');
+	mask-image: url('/source-icons/chesscom.svg');
+}
+.source-icon-chocolatey {
+	-webkit-mask-image: url('/source-icons/chocolatey.svg');
+	mask-image: url('/source-icons/chocolatey.svg');
+}
+.source-icon-clojars {
+	-webkit-mask-image: url('/source-icons/clojars.svg');
+	mask-image: url('/source-icons/clojars.svg');
+}
+.source-icon-clubhouse {
+	-webkit-mask-image: url('/source-icons/clubhouse.svg');
+	mask-image: url('/source-icons/clubhouse.svg');
+}
+.source-icon-cnet {
+	-webkit-mask-image: url('/source-icons/cnet.svg');
+	mask-image: url('/source-icons/cnet.svg');
+}
+.source-icon-cocoapods {
+	-webkit-mask-image: url('/source-icons/cocoapods.svg');
+	mask-image: url('/source-icons/cocoapods.svg');
+}
+.source-icon-coda {
+	-webkit-mask-image: url('/source-icons/coda.svg');
+	mask-image: url('/source-icons/coda.svg');
+}
+.source-icon-codeberg {
+	-webkit-mask-image: url('/source-icons/codeberg.svg');
+	mask-image: url('/source-icons/codeberg.svg');
+}
+.source-icon-codeforces {
+	-webkit-mask-image: url('/source-icons/codeforces.svg');
+	mask-image: url('/source-icons/codeforces.svg');
+}
+.source-icon-codementor {
+	-webkit-mask-image: url('/source-icons/codementor.svg');
+	mask-image: url('/source-icons/codementor.svg');
+}
+.source-icon-codewars {
+	-webkit-mask-image: url('/source-icons/codewars.svg');
+	mask-image: url('/source-icons/codewars.svg');
+}
+.source-icon-community-influxdata-com {
+	-webkit-mask-image: url('/source-icons/community-influxdata-com.svg');
+	mask-image: url('/source-icons/community-influxdata-com.svg');
+}
+.source-icon-cpan {
+	-webkit-mask-image: url('/source-icons/cpan.svg');
+	mask-image: url('/source-icons/cpan.svg');
+}
+.source-icon-cran {
+	-webkit-mask-image: url('/source-icons/cran.svg');
+	mask-image: url('/source-icons/cran.svg');
+}
+.source-icon-crates {
+	-webkit-mask-image: url('/source-icons/crates.svg');
+	mask-image: url('/source-icons/crates.svg');
+}
+.source-icon-credly {
+	-webkit-mask-image: url('/source-icons/credly.svg');
+	mask-image: url('/source-icons/credly.svg');
+}
+.source-icon-crowdin {
+	-webkit-mask-image: url('/source-icons/crowdin.svg');
+	mask-image: url('/source-icons/crowdin.svg');
+}
+.source-icon-cryptomator-forum {
+	-webkit-mask-image: url('/source-icons/cryptomator-forum.svg');
+	mask-image: url('/source-icons/cryptomator-forum.svg');
+}
+.source-icon-crystal-forum {
+	-webkit-mask-image: url('/source-icons/crystal-forum.svg');
+	mask-image: url('/source-icons/crystal-forum.svg');
+}
+.source-icon-cursor-forum {
+	-webkit-mask-image: url('/source-icons/cursor-forum.svg');
+	mask-image: url('/source-icons/cursor-forum.svg');
+}
+.source-icon-dailymotion {
+	-webkit-mask-image: url('/source-icons/dailymotion.svg');
+	mask-image: url('/source-icons/dailymotion.svg');
+}
+.source-icon-devrant {
+	-webkit-mask-image: url('/source-icons/devrant.svg');
+	mask-image: url('/source-icons/devrant.svg');
+}
+.source-icon-devto {
+	-webkit-mask-image: url('/source-icons/devto.svg');
+	mask-image: url('/source-icons/devto.svg');
+}
+.source-icon-discord {
+	-webkit-mask-image: url('/source-icons/discord.svg');
+	mask-image: url('/source-icons/discord.svg');
+}
+.source-icon-discourse {
+	-webkit-mask-image: url('/source-icons/discourse.svg');
+	mask-image: url('/source-icons/discourse.svg');
+}
+.source-icon-discuss-elastic-co {
+	-webkit-mask-image: url('/source-icons/discuss-elastic-co.svg');
+	mask-image: url('/source-icons/discuss-elastic-co.svg');
+}
+.source-icon-disqus {
+	-webkit-mask-image: url('/source-icons/disqus.svg');
+	mask-image: url('/source-icons/disqus.svg');
+}
+.source-icon-django-forum {
+	-webkit-mask-image: url('/source-icons/django-forum.svg');
+	mask-image: url('/source-icons/django-forum.svg');
+}
+.source-icon-dnd-beyond {
+	-webkit-mask-image: url('/source-icons/dnd-beyond.svg');
+	mask-image: url('/source-icons/dnd-beyond.svg');
+}
+.source-icon-docker-hub {
+	-webkit-mask-image: url('/source-icons/docker-hub.svg');
+	mask-image: url('/source-icons/docker-hub.svg');
+}
+.source-icon-douban-people {
+	-webkit-mask-image: url('/source-icons/douban-people.svg');
+	mask-image: url('/source-icons/douban-people.svg');
+}
+.source-icon-dribbble {
+	-webkit-mask-image: url('/source-icons/dribbble.svg');
+	mask-image: url('/source-icons/dribbble.svg');
+}
+.source-icon-drupal-org-modules {
+	-webkit-mask-image: url('/source-icons/drupal-org-modules.svg');
+	mask-image: url('/source-icons/drupal-org-modules.svg');
+}
+.source-icon-duolingo {
+	-webkit-mask-image: url('/source-icons/duolingo.svg');
+	mask-image: url('/source-icons/duolingo.svg');
+}
+.source-icon-elixir-forum {
+	-webkit-mask-image: url('/source-icons/elixir-forum.svg');
+	mask-image: url('/source-icons/elixir-forum.svg');
+}
+.source-icon-endeavouros-forum {
+	-webkit-mask-image: url('/source-icons/endeavouros-forum.svg');
+	mask-image: url('/source-icons/endeavouros-forum.svg');
+}
+.source-icon-ens {
+	-webkit-mask-image: url('/source-icons/ens.svg');
+	mask-image: url('/source-icons/ens.svg');
+}
+.source-icon-experts-exchange {
+	-webkit-mask-image: url('/source-icons/experts-exchange.svg');
+	mask-image: url('/source-icons/experts-exchange.svg');
+}
+.source-icon-farcaster {
+	-webkit-mask-image: url('/source-icons/farcaster.svg');
+	mask-image: url('/source-icons/farcaster.svg');
+}
+.source-icon-fedora-rpms {
+	-webkit-mask-image: url('/source-icons/fedora-rpms.svg');
+	mask-image: url('/source-icons/fedora-rpms.svg');
+}
+.source-icon-firebase {
+	-webkit-mask-image: url('/source-icons/firebase.svg');
+	mask-image: url('/source-icons/firebase.svg');
+}
+.source-icon-firefox {
+	-webkit-mask-image: url('/source-icons/firefox.svg');
+	mask-image: url('/source-icons/firefox.svg');
+}
+.source-icon-fiverr {
+	-webkit-mask-image: url('/source-icons/fiverr.svg');
+	mask-image: url('/source-icons/fiverr.svg');
+}
+.source-icon-flickr {
+	-webkit-mask-image: url('/source-icons/flickr.svg');
+	mask-image: url('/source-icons/flickr.svg');
+}
+.source-icon-flipboard {
+	-webkit-mask-image: url('/source-icons/flipboard.svg');
+	mask-image: url('/source-icons/flipboard.svg');
+}
+.source-icon-fly {
+	-webkit-mask-image: url('/source-icons/fly.svg');
+	mask-image: url('/source-icons/fly.svg');
+}
+.source-icon-framer {
+	-webkit-mask-image: url('/source-icons/framer.svg');
+	mask-image: url('/source-icons/framer.svg');
+}
+.source-icon-freecodecamp {
+	-webkit-mask-image: url('/source-icons/freecodecamp.svg');
+	mask-image: url('/source-icons/freecodecamp.svg');
+}
+.source-icon-freelance-ru {
+	-webkit-mask-image: url('/source-icons/freelance-ru.svg');
+	mask-image: url('/source-icons/freelance-ru.svg');
+}
+.source-icon-freelance-ua {
+	-webkit-mask-image: url('/source-icons/freelance-ua.svg');
+	mask-image: url('/source-icons/freelance-ua.svg');
+}
+.source-icon-freelancer {
+	-webkit-mask-image: url('/source-icons/freelancer.svg');
+	mask-image: url('/source-icons/freelancer.svg');
+}
+.source-icon-game-jolt {
+	-webkit-mask-image: url('/source-icons/game-jolt.svg');
+	mask-image: url('/source-icons/game-jolt.svg');
+}
+.source-icon-garuda-linux-forum {
+	-webkit-mask-image: url('/source-icons/garuda-linux-forum.svg');
+	mask-image: url('/source-icons/garuda-linux-forum.svg');
+}
+.source-icon-geeksforgeeks {
+	-webkit-mask-image: url('/source-icons/geeksforgeeks.svg');
+	mask-image: url('/source-icons/geeksforgeeks.svg');
+}
+.source-icon-geocaching {
+	-webkit-mask-image: url('/source-icons/geocaching.svg');
+	mask-image: url('/source-icons/geocaching.svg');
+}
+.source-icon-ghost {
+	-webkit-mask-image: url('/source-icons/ghost.svg');
+	mask-image: url('/source-icons/ghost.svg');
+}
+.source-icon-ghost-forum {
+	-webkit-mask-image: url('/source-icons/ghost-forum.svg');
+	mask-image: url('/source-icons/ghost-forum.svg');
+}
+.source-icon-giphy {
+	-webkit-mask-image: url('/source-icons/giphy.svg');
+	mask-image: url('/source-icons/giphy.svg');
+}
+.source-icon-gitea {
+	-webkit-mask-image: url('/source-icons/gitea.svg');
+	mask-image: url('/source-icons/gitea.svg');
+}
+.source-icon-gitee {
+	-webkit-mask-image: url('/source-icons/gitee.svg');
+	mask-image: url('/source-icons/gitee.svg');
+}
+.source-icon-github {
+	-webkit-mask-image: url('/source-icons/github.svg');
+	mask-image: url('/source-icons/github.svg');
+}
+.source-icon-gitlab {
+	-webkit-mask-image: url('/source-icons/gitlab.svg');
+	mask-image: url('/source-icons/gitlab.svg');
+}
+.source-icon-gnu-elpa {
+	-webkit-mask-image: url('/source-icons/gnu-elpa.svg');
+	mask-image: url('/source-icons/gnu-elpa.svg');
+}
+.source-icon-godot-forum {
+	-webkit-mask-image: url('/source-icons/godot-forum.svg');
+	mask-image: url('/source-icons/godot-forum.svg');
+}
+.source-icon-gog {
+	-webkit-mask-image: url('/source-icons/gog.svg');
+	mask-image: url('/source-icons/gog.svg');
+}
+.source-icon-golang-bridge-forum {
+	-webkit-mask-image: url('/source-icons/golang-bridge-forum.svg');
+	mask-image: url('/source-icons/golang-bridge-forum.svg');
+}
+.source-icon-goodreads {
+	-webkit-mask-image: url('/source-icons/goodreads.svg');
+	mask-image: url('/source-icons/goodreads.svg');
+}
+.source-icon-google-ai-developers {
+	-webkit-mask-image: url('/source-icons/google-ai-developers.svg');
+	mask-image: url('/source-icons/google-ai-developers.svg');
+}
+.source-icon-gradle {
+	-webkit-mask-image: url('/source-icons/gradle.svg');
+	mask-image: url('/source-icons/gradle.svg');
+}
+.source-icon-grafana-plugins {
+	-webkit-mask-image: url('/source-icons/grafana-plugins.svg');
+	mask-image: url('/source-icons/grafana-plugins.svg');
+}
+.source-icon-gravatar {
+	-webkit-mask-image: url('/source-icons/gravatar.svg');
+	mask-image: url('/source-icons/gravatar.svg');
+}
+.source-icon-gumroad {
+	-webkit-mask-image: url('/source-icons/gumroad.svg');
+	mask-image: url('/source-icons/gumroad.svg');
+}
+.source-icon-hackaday-io {
+	-webkit-mask-image: url('/source-icons/hackaday-io.svg');
+	mask-image: url('/source-icons/hackaday-io.svg');
+}
+.source-icon-hackage {
+	-webkit-mask-image: url('/source-icons/hackage.svg');
+	mask-image: url('/source-icons/hackage.svg');
+}
+.source-icon-hackernews {
+	-webkit-mask-image: url('/source-icons/hackernews.svg');
+	mask-image: url('/source-icons/hackernews.svg');
+}
+.source-icon-hackernoon {
+	-webkit-mask-image: url('/source-icons/hackernoon.svg');
+	mask-image: url('/source-icons/hackernoon.svg');
+}
+.source-icon-hackerrank {
+	-webkit-mask-image: url('/source-icons/hackerrank.svg');
+	mask-image: url('/source-icons/hackerrank.svg');
+}
+.source-icon-hackmd {
+	-webkit-mask-image: url('/source-icons/hackmd.svg');
+	mask-image: url('/source-icons/hackmd.svg');
+}
+.source-icon-hackster {
+	-webkit-mask-image: url('/source-icons/hackster.svg');
+	mask-image: url('/source-icons/hackster.svg');
+}
+.source-icon-hatena-blog {
+	-webkit-mask-image: url('/source-icons/hatena-blog.svg');
+	mask-image: url('/source-icons/hatena-blog.svg');
+}
+.source-icon-hatena-profile {
+	-webkit-mask-image: url('/source-icons/hatena-profile.svg');
+	mask-image: url('/source-icons/hatena-profile.svg');
+}
+.source-icon-haxe-lib {
+	-webkit-mask-image: url('/source-icons/haxe-lib.svg');
+	mask-image: url('/source-icons/haxe-lib.svg');
+}
+.source-icon-hns {
+	-webkit-mask-image: url('/source-icons/hns.svg');
+	mask-image: url('/source-icons/hns.svg');
+}
+.source-icon-home-assistant-community {
+	-webkit-mask-image: url('/source-icons/home-assistant-community.svg');
+	mask-image: url('/source-icons/home-assistant-community.svg');
+}
+.source-icon-homebrew {
+	-webkit-mask-image: url('/source-icons/homebrew.svg');
+	mask-image: url('/source-icons/homebrew.svg');
+}
+.source-icon-homebrew-cask {
+	-webkit-mask-image: url('/source-icons/homebrew-cask.svg');
+	mask-image: url('/source-icons/homebrew-cask.svg');
+}
+.source-icon-houzz {
+	-webkit-mask-image: url('/source-icons/houzz.svg');
+	mask-image: url('/source-icons/houzz.svg');
+}
+.source-icon-huggingface {
+	-webkit-mask-image: url('/source-icons/huggingface.svg');
+	mask-image: url('/source-icons/huggingface.svg');
+}
+.source-icon-icons8-community {
+	-webkit-mask-image: url('/source-icons/icons8-community.svg');
+	mask-image: url('/source-icons/icons8-community.svg');
+}
+.source-icon-icq-chat {
+	-webkit-mask-image: url('/source-icons/icq-chat.svg');
+	mask-image: url('/source-icons/icq-chat.svg');
+}
+.source-icon-indie-hackers {
+	-webkit-mask-image: url('/source-icons/indie-hackers.svg');
+	mask-image: url('/source-icons/indie-hackers.svg');
+}
+.source-icon-instagram {
+	-webkit-mask-image: url('/source-icons/instagram.svg');
+	mask-image: url('/source-icons/instagram.svg');
+}
+.source-icon-instructables {
+	-webkit-mask-image: url('/source-icons/instructables.svg');
+	mask-image: url('/source-icons/instructables.svg');
+}
+.source-icon-intigriti {
+	-webkit-mask-image: url('/source-icons/intigriti.svg');
+	mask-image: url('/source-icons/intigriti.svg');
+}
+.source-icon-ionic-forum {
+	-webkit-mask-image: url('/source-icons/ionic-forum.svg');
+	mask-image: url('/source-icons/ionic-forum.svg');
+}
+.source-icon-issuu {
+	-webkit-mask-image: url('/source-icons/issuu.svg');
+	mask-image: url('/source-icons/issuu.svg');
+}
+.source-icon-itchio {
+	-webkit-mask-image: url('/source-icons/itchio.svg');
+	mask-image: url('/source-icons/itchio.svg');
+}
+.source-icon-jenkins-plugins {
+	-webkit-mask-image: url('/source-icons/jenkins-plugins.svg');
+	mask-image: url('/source-icons/jenkins-plugins.svg');
+}
+.source-icon-joplin-forum {
+	-webkit-mask-image: url('/source-icons/joplin-forum.svg');
+	mask-image: url('/source-icons/joplin-forum.svg');
+}
+.source-icon-jsr {
+	-webkit-mask-image: url('/source-icons/jsr.svg');
+	mask-image: url('/source-icons/jsr.svg');
+}
+.source-icon-julia-discourse {
+	-webkit-mask-image: url('/source-icons/julia-discourse.svg');
+	mask-image: url('/source-icons/julia-discourse.svg');
+}
+.source-icon-jupyter-community-forum {
+	-webkit-mask-image: url('/source-icons/jupyter-community-forum.svg');
+	mask-image: url('/source-icons/jupyter-community-forum.svg');
+}
+.source-icon-kaggle {
+	-webkit-mask-image: url('/source-icons/kaggle.svg');
+	mask-image: url('/source-icons/kaggle.svg');
+}
+.source-icon-keybase {
+	-webkit-mask-image: url('/source-icons/keybase.svg');
+	mask-image: url('/source-icons/keybase.svg');
+}
+.source-icon-kick {
+	-webkit-mask-image: url('/source-icons/kick.svg');
+	mask-image: url('/source-icons/kick.svg');
+}
+.source-icon-ko-fi {
+	-webkit-mask-image: url('/source-icons/ko-fi.svg');
+	mask-image: url('/source-icons/ko-fi.svg');
+}
+.source-icon-komoot {
+	-webkit-mask-image: url('/source-icons/komoot.svg');
+	mask-image: url('/source-icons/komoot.svg');
+}
+.source-icon-kongregate {
+	-webkit-mask-image: url('/source-icons/kongregate.svg');
+	mask-image: url('/source-icons/kongregate.svg');
+}
+.source-icon-kotlin-discussions {
+	-webkit-mask-image: url('/source-icons/kotlin-discussions.svg');
+	mask-image: url('/source-icons/kotlin-discussions.svg');
+}
+.source-icon-krita-artists {
+	-webkit-mask-image: url('/source-icons/krita-artists.svg');
+	mask-image: url('/source-icons/krita-artists.svg');
+}
+.source-icon-kubernetes-discuss {
+	-webkit-mask-image: url('/source-icons/kubernetes-discuss.svg');
+	mask-image: url('/source-icons/kubernetes-discuss.svg');
+}
+.source-icon-langchain-forum {
+	-webkit-mask-image: url('/source-icons/langchain-forum.svg');
+	mask-image: url('/source-icons/langchain-forum.svg');
+}
+.source-icon-launchpad {
+	-webkit-mask-image: url('/source-icons/launchpad.svg');
+	mask-image: url('/source-icons/launchpad.svg');
+}
+.source-icon-lemmy {
+	-webkit-mask-image: url('/source-icons/lemmy.svg');
+	mask-image: url('/source-icons/lemmy.svg');
+}
+.source-icon-lemmy-ml {
+	-webkit-mask-image: url('/source-icons/lemmy-ml.svg');
+	mask-image: url('/source-icons/lemmy-ml.svg');
+}
+.source-icon-lens {
+	-webkit-mask-image: url('/source-icons/lens.svg');
+	mask-image: url('/source-icons/lens.svg');
+}
+.source-icon-lets-encrypt-community {
+	-webkit-mask-image: url('/source-icons/lets-encrypt-community.svg');
+	mask-image: url('/source-icons/lets-encrypt-community.svg');
+}
+.source-icon-liberapay {
+	-webkit-mask-image: url('/source-icons/liberapay.svg');
+	mask-image: url('/source-icons/liberapay.svg');
+}
+.source-icon-lichess {
+	-webkit-mask-image: url('/source-icons/lichess.svg');
+	mask-image: url('/source-icons/lichess.svg');
+}
+.source-icon-lichess-team {
+	-webkit-mask-image: url('/source-icons/lichess-team.svg');
+	mask-image: url('/source-icons/lichess-team.svg');
+}
+.source-icon-linktree {
+	-webkit-mask-image: url('/source-icons/linktree.svg');
+	mask-image: url('/source-icons/linktree.svg');
+}
+.source-icon-livejournal {
+	-webkit-mask-image: url('/source-icons/livejournal.svg');
+	mask-image: url('/source-icons/livejournal.svg');
+}
+.source-icon-lobsters {
+	-webkit-mask-image: url('/source-icons/lobsters.svg');
+	mask-image: url('/source-icons/lobsters.svg');
+}
+.source-icon-logseq-forum {
+	-webkit-mask-image: url('/source-icons/logseq-forum.svg');
+	mask-image: url('/source-icons/logseq-forum.svg');
+}
+.source-icon-loops {
+	-webkit-mask-image: url('/source-icons/loops.svg');
+	mask-image: url('/source-icons/loops.svg');
+}
+.source-icon-lottiefiles {
+	-webkit-mask-image: url('/source-icons/lottiefiles.svg');
+	mask-image: url('/source-icons/lottiefiles.svg');
+}
+.source-icon-macports {
+	-webkit-mask-image: url('/source-icons/macports.svg');
+	mask-image: url('/source-icons/macports.svg');
+}
+.source-icon-mastodon {
+	-webkit-mask-image: url('/source-icons/mastodon.svg');
+	mask-image: url('/source-icons/mastodon.svg');
+}
+.source-icon-mattermost-community {
+	-webkit-mask-image: url('/source-icons/mattermost-community.svg');
+	mask-image: url('/source-icons/mattermost-community.svg');
+}
+.source-icon-max {
+	-webkit-mask-image: url('/source-icons/max.svg');
+	mask-image: url('/source-icons/max.svg');
+}
+.source-icon-minds {
+	-webkit-mask-image: url('/source-icons/minds.svg');
+	mask-image: url('/source-icons/minds.svg');
+}
+.source-icon-mixcloud {
+	-webkit-mask-image: url('/source-icons/mixcloud.svg');
+	mask-image: url('/source-icons/mixcloud.svg');
+}
+.source-icon-modrinth {
+	-webkit-mask-image: url('/source-icons/modrinth.svg');
+	mask-image: url('/source-icons/modrinth.svg');
+}
+.source-icon-monkeytype {
+	-webkit-mask-image: url('/source-icons/monkeytype.svg');
+	mask-image: url('/source-icons/monkeytype.svg');
+}
+.source-icon-musicbrainz {
+	-webkit-mask-image: url('/source-icons/musicbrainz.svg');
+	mask-image: url('/source-icons/musicbrainz.svg');
+}
+.source-icon-myanimelist {
+	-webkit-mask-image: url('/source-icons/myanimelist.svg');
+	mask-image: url('/source-icons/myanimelist.svg');
+}
+.source-icon-myspace {
+	-webkit-mask-image: url('/source-icons/myspace.svg');
+	mask-image: url('/source-icons/myspace.svg');
+}
+.source-icon-n8n-community {
+	-webkit-mask-image: url('/source-icons/n8n-community.svg');
+	mask-image: url('/source-icons/n8n-community.svg');
+}
+.source-icon-naver-blog {
+	-webkit-mask-image: url('/source-icons/naver-blog.svg');
+	mask-image: url('/source-icons/naver-blog.svg');
+}
+.source-icon-netlify {
+	-webkit-mask-image: url('/source-icons/netlify.svg');
+	mask-image: url('/source-icons/netlify.svg');
+}
+.source-icon-node-red {
+	-webkit-mask-image: url('/source-icons/node-red.svg');
+	mask-image: url('/source-icons/node-red.svg');
+}
+.source-icon-note {
+	-webkit-mask-image: url('/source-icons/note.svg');
+	mask-image: url('/source-icons/note.svg');
+}
+.source-icon-npm {
+	-webkit-mask-image: url('/source-icons/npm.svg');
+	mask-image: url('/source-icons/npm.svg');
+}
+.source-icon-npm-orgs {
+	-webkit-mask-image: url('/source-icons/npm-orgs.svg');
+	mask-image: url('/source-icons/npm-orgs.svg');
+}
+.source-icon-nuget {
+	-webkit-mask-image: url('/source-icons/nuget.svg');
+	mask-image: url('/source-icons/nuget.svg');
+}
+.source-icon-nuget-profiles {
+	-webkit-mask-image: url('/source-icons/nuget-profiles.svg');
+	mask-image: url('/source-icons/nuget-profiles.svg');
+}
+.source-icon-obsidian-forum {
+	-webkit-mask-image: url('/source-icons/obsidian-forum.svg');
+	mask-image: url('/source-icons/obsidian-forum.svg');
+}
+.source-icon-octoprint-community {
+	-webkit-mask-image: url('/source-icons/octoprint-community.svg');
+	mask-image: url('/source-icons/octoprint-community.svg');
+}
+.source-icon-opencollective {
+	-webkit-mask-image: url('/source-icons/opencollective.svg');
+	mask-image: url('/source-icons/opencollective.svg');
+}
+.source-icon-opencv-forum {
+	-webkit-mask-image: url('/source-icons/opencv-forum.svg');
+	mask-image: url('/source-icons/opencv-forum.svg');
+}
+.source-icon-openhab-community {
+	-webkit-mask-image: url('/source-icons/openhab-community.svg');
+	mask-image: url('/source-icons/openhab-community.svg');
+}
+.source-icon-opensea {
+	-webkit-mask-image: url('/source-icons/opensea.svg');
+	mask-image: url('/source-icons/opensea.svg');
+}
+.source-icon-openstreetmap {
+	-webkit-mask-image: url('/source-icons/openstreetmap.svg');
+	mask-image: url('/source-icons/openstreetmap.svg');
+}
+.source-icon-openvsx {
+	-webkit-mask-image: url('/source-icons/openvsx.svg');
+	mask-image: url('/source-icons/openvsx.svg');
+}
+.source-icon-openzeppelin-forum {
+	-webkit-mask-image: url('/source-icons/openzeppelin-forum.svg');
+	mask-image: url('/source-icons/openzeppelin-forum.svg');
+}
+.source-icon-osu {
+	-webkit-mask-image: url('/source-icons/osu.svg');
+	mask-image: url('/source-icons/osu.svg');
+}
+.source-icon-pagesdev {
+	-webkit-mask-image: url('/source-icons/pagesdev.svg');
+	mask-image: url('/source-icons/pagesdev.svg');
+}
+.source-icon-pastebin {
+	-webkit-mask-image: url('/source-icons/pastebin.svg');
+	mask-image: url('/source-icons/pastebin.svg');
+}
+.source-icon-peertube {
+	-webkit-mask-image: url('/source-icons/peertube.svg');
+	mask-image: url('/source-icons/peertube.svg');
+}
+.source-icon-perplexity-community {
+	-webkit-mask-image: url('/source-icons/perplexity-community.svg');
+	mask-image: url('/source-icons/perplexity-community.svg');
+}
+.source-icon-pinterest {
+	-webkit-mask-image: url('/source-icons/pinterest.svg');
+	mask-image: url('/source-icons/pinterest.svg');
+}
+.source-icon-pixelfed {
+	-webkit-mask-image: url('/source-icons/pixelfed.svg');
+	mask-image: url('/source-icons/pixelfed.svg');
+}
+.source-icon-platzi {
+	-webkit-mask-image: url('/source-icons/platzi.svg');
+	mask-image: url('/source-icons/platzi.svg');
+}
+.source-icon-plotly-community {
+	-webkit-mask-image: url('/source-icons/plotly-community.svg');
+	mask-image: url('/source-icons/plotly-community.svg');
+}
+.source-icon-polkadot-forum {
+	-webkit-mask-image: url('/source-icons/polkadot-forum.svg');
+	mask-image: url('/source-icons/polkadot-forum.svg');
+}
+.source-icon-pronouns-page {
+	-webkit-mask-image: url('/source-icons/pronouns-page.svg');
+	mask-image: url('/source-icons/pronouns-page.svg');
+}
+.source-icon-pub {
+	-webkit-mask-image: url('/source-icons/pub.svg');
+	mask-image: url('/source-icons/pub.svg');
+}
+.source-icon-puppet-forge {
+	-webkit-mask-image: url('/source-icons/puppet-forge.svg');
+	mask-image: url('/source-icons/puppet-forge.svg');
+}
+.source-icon-pypi {
+	-webkit-mask-image: url('/source-icons/pypi.svg');
+	mask-image: url('/source-icons/pypi.svg');
+}
+.source-icon-pypi-orgs {
+	-webkit-mask-image: url('/source-icons/pypi-orgs.svg');
+	mask-image: url('/source-icons/pypi-orgs.svg');
+}
+.source-icon-python-org-discussions {
+	-webkit-mask-image: url('/source-icons/python-org-discussions.svg');
+	mask-image: url('/source-icons/python-org-discussions.svg');
+}
+.source-icon-pytorch-discuss {
+	-webkit-mask-image: url('/source-icons/pytorch-discuss.svg');
+	mask-image: url('/source-icons/pytorch-discuss.svg');
+}
+.source-icon-qiita {
+	-webkit-mask-image: url('/source-icons/qiita.svg');
+	mask-image: url('/source-icons/qiita.svg');
+}
+.source-icon-racket-packages {
+	-webkit-mask-image: url('/source-icons/racket-packages.svg');
+	mask-image: url('/source-icons/racket-packages.svg');
+}
+.source-icon-railway {
+	-webkit-mask-image: url('/source-icons/railway.svg');
+	mask-image: url('/source-icons/railway.svg');
+}
+.source-icon-rasa-community {
+	-webkit-mask-image: url('/source-icons/rasa-community.svg');
+	mask-image: url('/source-icons/rasa-community.svg');
+}
+.source-icon-rclone-forum {
+	-webkit-mask-image: url('/source-icons/rclone-forum.svg');
+	mask-image: url('/source-icons/rclone-forum.svg');
+}
+.source-icon-readthedocs {
+	-webkit-mask-image: url('/source-icons/readthedocs.svg');
+	mask-image: url('/source-icons/readthedocs.svg');
+}
+.source-icon-render {
+	-webkit-mask-image: url('/source-icons/render.svg');
+	mask-image: url('/source-icons/render.svg');
+}
+.source-icon-replicate {
+	-webkit-mask-image: url('/source-icons/replicate.svg');
+	mask-image: url('/source-icons/replicate.svg');
+}
+.source-icon-reverbnation {
+	-webkit-mask-image: url('/source-icons/reverbnation.svg');
+	mask-image: url('/source-icons/reverbnation.svg');
+}
+.source-icon-revolut {
+	-webkit-mask-image: url('/source-icons/revolut.svg');
+	mask-image: url('/source-icons/revolut.svg');
+}
+.source-icon-roblox {
+	-webkit-mask-image: url('/source-icons/roblox.svg');
+	mask-image: url('/source-icons/roblox.svg');
+}
+.source-icon-ruby-on-rails-discussions {
+	-webkit-mask-image: url('/source-icons/ruby-on-rails-discussions.svg');
+	mask-image: url('/source-icons/ruby-on-rails-discussions.svg');
+}
+.source-icon-rubygems {
+	-webkit-mask-image: url('/source-icons/rubygems.svg');
+	mask-image: url('/source-icons/rubygems.svg');
+}
+.source-icon-rubygems-profiles {
+	-webkit-mask-image: url('/source-icons/rubygems-profiles.svg');
+	mask-image: url('/source-icons/rubygems-profiles.svg');
+}
+.source-icon-rust-internals-lang {
+	-webkit-mask-image: url('/source-icons/rust-internals-lang.svg');
+	mask-image: url('/source-icons/rust-internals-lang.svg');
+}
+.source-icon-rust-users {
+	-webkit-mask-image: url('/source-icons/rust-users.svg');
+	mask-image: url('/source-icons/rust-users.svg');
+}
+.source-icon-scratch {
+	-webkit-mask-image: url('/source-icons/scratch.svg');
+	mask-image: url('/source-icons/scratch.svg');
+}
+.source-icon-sessionize {
+	-webkit-mask-image: url('/source-icons/sessionize.svg');
+	mask-image: url('/source-icons/sessionize.svg');
+}
+.source-icon-shikimori {
+	-webkit-mask-image: url('/source-icons/shikimori.svg');
+	mask-image: url('/source-icons/shikimori.svg');
+}
+.source-icon-shopify {
+	-webkit-mask-image: url('/source-icons/shopify.svg');
+	mask-image: url('/source-icons/shopify.svg');
+}
+.source-icon-shopify-apps {
+	-webkit-mask-image: url('/source-icons/shopify-apps.svg');
+	mask-image: url('/source-icons/shopify-apps.svg');
+}
+.source-icon-signal {
+	-webkit-mask-image: url('/source-icons/signal.svg');
+	mask-image: url('/source-icons/signal.svg');
+}
+.source-icon-slashdot {
+	-webkit-mask-image: url('/source-icons/slashdot.svg');
+	mask-image: url('/source-icons/slashdot.svg');
+}
+.source-icon-slides {
+	-webkit-mask-image: url('/source-icons/slides.svg');
+	mask-image: url('/source-icons/slides.svg');
+}
+.source-icon-smugmug {
+	-webkit-mask-image: url('/source-icons/smugmug.svg');
+	mask-image: url('/source-icons/smugmug.svg');
+}
+.source-icon-snap {
+	-webkit-mask-image: url('/source-icons/snap.svg');
+	mask-image: url('/source-icons/snap.svg');
+}
+.source-icon-snapchat {
+	-webkit-mask-image: url('/source-icons/snapchat.svg');
+	mask-image: url('/source-icons/snapchat.svg');
+}
+.source-icon-solana-forum {
+	-webkit-mask-image: url('/source-icons/solana-forum.svg');
+	mask-image: url('/source-icons/solana-forum.svg');
+}
+.source-icon-soundcloud {
+	-webkit-mask-image: url('/source-icons/soundcloud.svg');
+	mask-image: url('/source-icons/soundcloud.svg');
+}
+.source-icon-sourceforge {
+	-webkit-mask-image: url('/source-icons/sourceforge.svg');
+	mask-image: url('/source-icons/sourceforge.svg');
+}
+.source-icon-speaker-deck {
+	-webkit-mask-image: url('/source-icons/speaker-deck.svg');
+	mask-image: url('/source-icons/speaker-deck.svg');
+}
+.source-icon-spotify {
+	-webkit-mask-image: url('/source-icons/spotify.svg');
+	mask-image: url('/source-icons/spotify.svg');
+}
+.source-icon-stackblitz {
+	-webkit-mask-image: url('/source-icons/stackblitz.svg');
+	mask-image: url('/source-icons/stackblitz.svg');
+}
+.source-icon-steam {
+	-webkit-mask-image: url('/source-icons/steam.svg');
+	mask-image: url('/source-icons/steam.svg');
+}
+.source-icon-steemit {
+	-webkit-mask-image: url('/source-icons/steemit.svg');
+	mask-image: url('/source-icons/steemit.svg');
+}
+.source-icon-strava {
+	-webkit-mask-image: url('/source-icons/strava.svg');
+	mask-image: url('/source-icons/strava.svg');
+}
+.source-icon-streamlabs {
+	-webkit-mask-image: url('/source-icons/streamlabs.svg');
+	mask-image: url('/source-icons/streamlabs.svg');
+}
+.source-icon-substack {
+	-webkit-mask-image: url('/source-icons/substack.svg');
+	mask-image: url('/source-icons/substack.svg');
+}
+.source-icon-tapas {
+	-webkit-mask-image: url('/source-icons/tapas.svg');
+	mask-image: url('/source-icons/tapas.svg');
+}
+.source-icon-telegram {
+	-webkit-mask-image: url('/source-icons/telegram.svg');
+	mask-image: url('/source-icons/telegram.svg');
+}
+.source-icon-theguardian {
+	-webkit-mask-image: url('/source-icons/theguardian.svg');
+	mask-image: url('/source-icons/theguardian.svg');
+}
+.source-icon-threads {
+	-webkit-mask-image: url('/source-icons/threads.svg');
+	mask-image: url('/source-icons/threads.svg');
+}
+.source-icon-tiktok {
+	-webkit-mask-image: url('/source-icons/tiktok.svg');
+	mask-image: url('/source-icons/tiktok.svg');
+}
+.source-icon-tistory {
+	-webkit-mask-image: url('/source-icons/tistory.svg');
+	mask-image: url('/source-icons/tistory.svg');
+}
+.source-icon-tradingview {
+	-webkit-mask-image: url('/source-icons/tradingview.svg');
+	mask-image: url('/source-icons/tradingview.svg');
+}
+.source-icon-traefik-community {
+	-webkit-mask-image: url('/source-icons/traefik-community.svg');
+	mask-image: url('/source-icons/traefik-community.svg');
+}
+.source-icon-trello {
+	-webkit-mask-image: url('/source-icons/trello.svg');
+	mask-image: url('/source-icons/trello.svg');
+}
+.source-icon-tumblr {
+	-webkit-mask-image: url('/source-icons/tumblr.svg');
+	mask-image: url('/source-icons/tumblr.svg');
+}
+.source-icon-twitch {
+	-webkit-mask-image: url('/source-icons/twitch.svg');
+	mask-image: url('/source-icons/twitch.svg');
+}
+.source-icon-ultralytics-community {
+	-webkit-mask-image: url('/source-icons/ultralytics-community.svg');
+	mask-image: url('/source-icons/ultralytics-community.svg');
+}
+.source-icon-v2ex {
+	-webkit-mask-image: url('/source-icons/v2ex.svg');
+	mask-image: url('/source-icons/v2ex.svg');
+}
+.source-icon-valorant-forums {
+	-webkit-mask-image: url('/source-icons/valorant-forums.svg');
+	mask-image: url('/source-icons/valorant-forums.svg');
+}
+.source-icon-velog {
+	-webkit-mask-image: url('/source-icons/velog.svg');
+	mask-image: url('/source-icons/velog.svg');
+}
+.source-icon-venmo {
+	-webkit-mask-image: url('/source-icons/venmo.svg');
+	mask-image: url('/source-icons/venmo.svg');
+}
+.source-icon-vercel {
+	-webkit-mask-image: url('/source-icons/vercel.svg');
+	mask-image: url('/source-icons/vercel.svg');
+}
+.source-icon-vercel-community {
+	-webkit-mask-image: url('/source-icons/vercel-community.svg');
+	mask-image: url('/source-icons/vercel-community.svg');
+}
+.source-icon-vimeo {
+	-webkit-mask-image: url('/source-icons/vimeo.svg');
+	mask-image: url('/source-icons/vimeo.svg');
+}
+.source-icon-vivino {
+	-webkit-mask-image: url('/source-icons/vivino.svg');
+	mask-image: url('/source-icons/vivino.svg');
+}
+.source-icon-wakatime {
+	-webkit-mask-image: url('/source-icons/wakatime.svg');
+	mask-image: url('/source-icons/wakatime.svg');
+}
+.source-icon-wattpad {
+	-webkit-mask-image: url('/source-icons/wattpad.svg');
+	mask-image: url('/source-icons/wattpad.svg');
+}
+.source-icon-wellfound {
+	-webkit-mask-image: url('/source-icons/wellfound.svg');
+	mask-image: url('/source-icons/wellfound.svg');
+}
+.source-icon-wetransfer {
+	-webkit-mask-image: url('/source-icons/wetransfer.svg');
+	mask-image: url('/source-icons/wetransfer.svg');
+}
+.source-icon-wikipedia {
+	-webkit-mask-image: url('/source-icons/wikipedia.svg');
+	mask-image: url('/source-icons/wikipedia.svg');
+}
+.source-icon-wordpress {
+	-webkit-mask-image: url('/source-icons/wordpress.svg');
+	mask-image: url('/source-icons/wordpress.svg');
+}
+.source-icon-wordpress-com {
+	-webkit-mask-image: url('/source-icons/wordpress-com.svg');
+	mask-image: url('/source-icons/wordpress-com.svg');
+}
+.source-icon-write-as {
+	-webkit-mask-image: url('/source-icons/write-as.svg');
+	mask-image: url('/source-icons/write-as.svg');
+}
+.source-icon-wykop {
+	-webkit-mask-image: url('/source-icons/wykop.svg');
+	mask-image: url('/source-icons/wykop.svg');
+}
+.source-icon-x {
+	-webkit-mask-image: url('/source-icons/x.svg');
+	mask-image: url('/source-icons/x.svg');
+}
+.source-icon-xing {
+	-webkit-mask-image: url('/source-icons/xing.svg');
+	mask-image: url('/source-icons/xing.svg');
+}
+.source-icon-youtube {
+	-webkit-mask-image: url('/source-icons/youtube.svg');
+	mask-image: url('/source-icons/youtube.svg');
+}
+.source-icon-zapier-apps {
+	-webkit-mask-image: url('/source-icons/zapier-apps.svg');
+	mask-image: url('/source-icons/zapier-apps.svg');
+}
+.source-icon-zenn {
+	-webkit-mask-image: url('/source-icons/zenn.svg');
+	mask-image: url('/source-icons/zenn.svg');
+}
+.source-icon-zenodo-communities {
+	-webkit-mask-image: url('/source-icons/zenodo-communities.svg');
+	mask-image: url('/source-icons/zenodo-communities.svg');
+}
+.source-icon-zhihu {
+	-webkit-mask-image: url('/source-icons/zhihu.svg');
+	mask-image: url('/source-icons/zhihu.svg');
+}
+.source-icon-zomato {
+	-webkit-mask-image: url('/source-icons/zomato.svg');
+	mask-image: url('/source-icons/zomato.svg');
+}
+.source-icon-zorin-forum {
+	-webkit-mask-image: url('/source-icons/zorin-forum.svg');
+	mask-image: url('/source-icons/zorin-forum.svg');
+}
