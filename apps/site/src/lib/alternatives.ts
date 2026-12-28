@@ -54,7 +54,7 @@ function compareRows(item: (typeof ALTERNATIVES)[number]) {
 		['Free / account', 'Free, no account, no CAPTCHA', c.free],
 		[
 			'Other',
-			'Browser checker (99 sources), Android app (520), source catalogue, MCP server docs',
+			'Browser checker (112 sources), Android app (520), source catalogue, MCP server docs',
 			c.extras
 		]
 	];

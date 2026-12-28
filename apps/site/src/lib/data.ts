@@ -14,6 +14,7 @@ import type {
 	DnsSpec,
 	RdapSpec,
 	Release,
+	RuleProvider,
 	SiteData,
 	SourceFixture,
 	SourceRow,
@@ -116,9 +117,12 @@ export function catalogue(): Catalogue {
 
 function readableCount(): number {
 	const { sources } = readJson<{ sources: SourceFixture[] }>('sources.json');
-	const table = readJson<{ specs?: StatusSpec[]; web?: StatusSpec[]; rdap?: RdapSpec[] }>(
-		'status-specs.json'
-	);
+	const table = readJson<{
+		specs?: StatusSpec[];
+		web?: StatusSpec[];
+		rdap?: RdapSpec[];
+		rules?: RuleProvider[];
+	}>('status-specs.json');
 	const sourceIds = new Set<string>(sources.map((source) => source.id));
 	const readable = new Set<string>(
 		readJson<CorsRow[]>('cors.json')
@@ -135,6 +139,11 @@ function readableCount(): number {
 	for (const spec of [...(table.specs ?? []), ...(table.web ?? [])]) {
 		if (!readable.has(spec.id) || !sourceIds.has(spec.id) || seen.has(spec.id)) continue;
 		seen.add(spec.id);
+		web += 1;
+	}
+	for (const rule of table.rules ?? []) {
+		if (!readable.has(rule.id) || !sourceIds.has(rule.id) || seen.has(rule.id)) continue;
+		seen.add(rule.id);
 		web += 1;
 	}
 	return web;

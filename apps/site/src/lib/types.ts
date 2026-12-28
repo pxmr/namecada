@@ -73,6 +73,49 @@ export interface DnsSpec {
 	host: string;
 }
 
+export interface RuleRequest {
+	method: string;
+	url: string;
+	accept?: string;
+	follow?: boolean;
+	body?: string;
+	headers?: Record<string, string>;
+}
+
+export interface RuleLabelTest {
+	in?: string[];
+	minLength?: number;
+	maxLength?: number;
+	allowed?: string;
+	requireLetter?: boolean;
+	contains?: string;
+}
+
+export type RuleCondition =
+	| { all: RuleCondition[] }
+	| { any: RuleCondition[] }
+	| { not: RuleCondition }
+	| { status: { step: number; eq?: number; in?: number[] } }
+	| { json: { step: number; path: string; op: string; value?: unknown } }
+	| { body: { step: number; op: string; value: string } }
+	| { title: { step: number; op: string; value: string } }
+	| { ogTitle: { step: number; op: string; value: string } }
+	| { url: { step: number; op: string; value: string } }
+	| { redirect: { step: number } }
+	| { label: RuleLabelTest };
+
+export interface RuleOutcome {
+	status: string;
+	detail?: string;
+	url?: string;
+}
+
+export interface RuleProvider {
+	id: string;
+	requests: RuleRequest[];
+	rules: { when?: RuleCondition; outcome: RuleOutcome }[];
+}
+
 export interface CorsRow {
 	id: string;
 	platform?: string;

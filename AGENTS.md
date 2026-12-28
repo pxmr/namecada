@@ -166,7 +166,7 @@ and `site.yml` on pushes to `main`. The site links stable
   for SvelteKit/announcer inline styles, so prefer stylesheet classes to new
   inline styles and avoid new inline scripts. Only the self-hosted analytics
   host (`stats.unrom.com`) is allowed as a script/connect origin; fonts and
-  assets are self-hosted. The browser checker is limited by source CORS (99
+  assets are self-hosted. The browser checker is limited by source CORS (112
   checkable sources in the current audit; the app covers all 520), so do not
   imply browser parity with the app. Dark mode uses `color-scheme` and
   `prefers-color-scheme`; `forced-colors`/`prefers-contrast` have not been

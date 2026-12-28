@@ -30,29 +30,30 @@ about the rest.
 ## Measured ceiling
 
 `npm run cors` runs each provider's real request with an `Origin` header. On
-2026-12-13, across the 520 checked sources:
+2026-12-28, across the 520 checked sources:
 
 | verdict | count |
 | --- | --- |
-| readable from a browser | 111 |
+| readable from a browser | 112 |
 | needs a preflight (not simulated) | 3 |
-| blocked (a hop has no CORS header) | 388 |
+| blocked (a hop has no CORS header) | 387 |
 | transport error | 4 |
 | DNS (readable via DoH) | 14 |
 
-Roughly a quarter of the catalogue, and the blocked rows are the wildcard
-hosts and bot-walled sites the app exists for. This is a snapshot of the
-provider's current request; a browser-specific endpoint could recover a few
-more (GitHub's API sends CORS, the page request it uses today does not), but
-only by duplicating rules per surface. Re-run the command before acting on the
-number.
+Roughly a fifth of the catalogue, and the blocked rows are the wildcard hosts
+and bot-walled sites the app exists for. The readable count includes two
+browser-only status variants (GitHub's users API and X's oEmbed profile check)
+where the app's claimability endpoint has no CORS headers. The site runs the
+browser-safe subset of the shared declarative rules over CORS-readable
+providers as well.
 
 That is enough for a limited web checker, and not for a full one. The web
-checker at `/check/` runs the status table and the RDAP domains a browser can
-read: 99 of the 520 checked sources (78 status + 21 domains). The blocked rows
-are the wildcard hosts and bot-walled sites the app exists for. The extension
-is different: host permissions bypass CORS, and the status table is data, so
-one generic executor covers every status-only source without restating a rule
+checker at `/check/` runs the status table, RDAP domains, the two browser-only
+status variants and the 12 CORS-readable declarative rule providers: 112 of the
+520 checked sources (77 status + 21 domains + 2 browser variants + 12 rules).
+The blocked rows are the wildcard hosts and bot-walled sites the app exists
+for. The extension is different: host permissions bypass CORS, and the tables
+are data, so one generic executor covers every source without restating a rule
 in another language. The extension in `apps/extension` checks all 520 sources
 via generated status/RDAP/DNS tables and shared declarative rules.
 
@@ -91,8 +92,9 @@ the app, so the same source can legitimately answer differently. Rules:
 ## Order
 
 0. **Measure the ceiling.** Done: `npm run cors` and the table above.
-1. **Web page.** Live at `/check/` at 99 of 520 (status + RDAP, CORS readable).
-   Re-run `npm run cors` when the ceiling might have moved.
+1. **Web page.** Live at `/check/` at 112 of 520 (status, RDAP, browser
+   variants and CORS-readable rules). Re-run `npm run cors` when the ceiling
+   might have moved.
 2. **Extension.** The extension in `apps/extension` executes the generated
    status, RDAP and DNS tables plus the shared declarative provider rules and
    covers all 520 sources in Chrome and Firefox MV3 builds. Next steps: store

@@ -300,6 +300,12 @@
     "detail": ""
   },
   {
+    "id": "github",
+    "platform": "GitHub",
+    "verdict": "readable",
+    "detail": ""
+  },
+  {
     "id": "gitlab",
     "platform": "GitLab",
     "verdict": "readable",
@@ -1426,12 +1432,6 @@
     "platform": "Gitee",
     "verdict": "blocked",
     "detail": "no Access-Control-Allow-Origin from gitee.com"
-  },
-  {
-    "id": "github",
-    "platform": "GitHub",
-    "verdict": "blocked",
-    "detail": "no Access-Control-Allow-Origin from github.com"
   },
   {
     "id": "gnu-elpa",

@@ -77,16 +77,27 @@ pub fn web_specs() -> &'static [StatusSpec] {
     WEB_SPECS
 }
 
-static WEB_SPECS: &[StatusSpec] = &[spec_with(
-    // X's signup availability JSON sends no CORS headers. The public oEmbed
-    // endpoint is browser-readable, but only proves a profile exists: reserved
-    // or banned names without a profile can read free here, so the core signup
-    // rule remains the claimability check.
-    "x",
-    "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s",
-    DEFAULT_CODES,
-    DEFAULT_ACCEPT,
-)];
+static WEB_SPECS: &[StatusSpec] = &[
+    spec_with(
+        // GitHub's signup check has no CORS headers. The users API is
+        // browser-readable but only proves a profile exists and is limited to
+        // 60 unauthenticated requests per hour per IP.
+        "github",
+        "https://api.github.com/users/%s",
+        DEFAULT_CODES,
+        DEFAULT_ACCEPT,
+    ),
+    spec_with(
+        // X's signup availability JSON sends no CORS headers. The public oEmbed
+        // endpoint is browser-readable, but only proves a profile exists:
+        // reserved or banned names without a profile can read free here, so
+        // the core signup rule remains the claimability check.
+        "x",
+        "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s",
+        DEFAULT_CODES,
+        DEFAULT_ACCEPT,
+    ),
+];
 
 static SPECS: &[StatusSpec] = &[
     spec("npm", "https://registry.npmjs.org/%s"),
@@ -2030,18 +2041,23 @@ mod tests {
     }
 
     #[test]
-    fn x_has_a_browser_only_web_spec() {
+    fn x_and_github_have_browser_only_web_specs() {
         assert!(status_specs().iter().all(|spec| spec.id != "x"));
-        let web = web_specs()
-            .iter()
-            .find(|spec| spec.id == "x")
-            .expect("x web spec");
+        let web = |id: &str| {
+            web_specs()
+                .iter()
+                .find(|spec| spec.id == id)
+                .unwrap_or_else(|| panic!("{id} web spec"))
+        };
+        assert_eq!(web("github").request, "https://api.github.com/users/%s");
+        assert_eq!(web("github").codes.available, &[404]);
+        assert_eq!(web("github").codes.taken, &[200]);
         assert_eq!(
-            web.request,
+            web("x").request,
             "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s"
         );
-        assert_eq!(web.codes.available, &[404]);
-        assert_eq!(web.codes.taken, &[200]);
+        assert_eq!(web("x").codes.available, &[404]);
+        assert_eq!(web("x").codes.taken, &[200]);
     }
 
     #[test]

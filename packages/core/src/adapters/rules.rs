@@ -142,6 +142,13 @@ fn spec_for(id: &str) -> Option<&'static ProviderSpec> {
     specs().iter().find(|spec| spec.id == id)
 }
 
+/// provider_specs returns the declarative rules as JSON. The generated table
+/// carries them so the site can execute the browser-safe subset without
+/// depending on the Rust source tree at build time.
+pub fn provider_specs() -> serde_json::Value {
+    serde_json::to_value(specs()).expect("provider specs serialize")
+}
+
 /// check_rule executes the shared declarative spec for `source.id`.
 pub(crate) fn check_rule(
     source: &Source,

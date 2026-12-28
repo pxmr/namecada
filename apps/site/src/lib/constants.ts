@@ -22,5 +22,5 @@ export const ANALYTICS = {
 	websiteId: '244cbd7e-a9c0-41cf-bc27-60765c6c0792'
 };
 
-export const UPDATED = '2026-12-15';
-export const CONTENT_UPDATED = '2026-12-17';
+export const UPDATED = '2026-12-28';
+export const CONTENT_UPDATED = '2026-12-28';

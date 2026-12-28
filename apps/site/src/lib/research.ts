@@ -34,7 +34,7 @@ function coveragePage() {
 	const path = '/research/source-coverage-2026';
 	const title = 'Source coverage report 2026 | Namecada';
 	const description =
-		'How Namecada covers 580 listed name namespaces, 520 checked providers, 451 status specs, 21 RDAP TLDs and browser reachability.';
+		'How Namecada covers 580 listed name namespaces, 520 checked providers, 450 status specs, 2 browser-only variants, 21 RDAP TLDs and browser reachability.';
 	const crumbs = [
 		{ name: 'Home', path: '/' },
 		{ name: 'Research', path: '/research' },

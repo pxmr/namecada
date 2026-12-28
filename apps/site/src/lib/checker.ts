@@ -1,16 +1,18 @@
-// The web checker runs the status-only sources a page is allowed to read. The
-// CORS audit (`fixtures/cors.json`) is the filter: everything else would fail
-// at the browser boundary and is left to the app.
+// The web checker runs the sources a page is allowed to read: status-only
+// providers, RDAP domains and the browser-safe subset of declarative rules.
+// The CORS audit (`fixtures/cors.json`) is the filter: everything else would
+// fail at the browser boundary and is left to the app.
 //
-// The rules are data, not code: status specs from `npm run specs`, source
-// metadata from `fixtures/sources.json`.
+// The rules are data, not code: specs from `npm run specs`, source metadata
+// from `fixtures/sources.json`.
 
 import cors from '../../../../fixtures/cors.json';
 import inventory from '../../../../fixtures/inventory.json';
 import manifest from '../../../../fixtures/sources.json';
 import table from '../../../../fixtures/status-specs.json';
+import { checkRule } from './browser-rules';
 import { categoryOf } from './categories';
-import type { CategoryId, CorsRow, SourceFixture, StatusSpec } from './types';
+import type { CategoryId, CorsRow, RuleProvider, SourceFixture, StatusSpec } from './types';
 
 interface CheckSpec {
 	request: string;
@@ -19,11 +21,22 @@ interface CheckSpec {
 	accept?: string;
 }
 
-interface Check {
-	spec: CheckSpec;
+interface BaseCheck {
 	source: SourceFixture;
 	category: CategoryId;
 }
+
+interface StatusCheck extends BaseCheck {
+	kind: 'status';
+	spec: CheckSpec;
+}
+
+interface RuleCheck extends BaseCheck {
+	kind: 'rule';
+	rule: RuleProvider;
+}
+
+type Check = StatusCheck | RuleCheck;
 
 interface RdapRow {
 	id: string;
@@ -57,6 +70,7 @@ const specsTable = table as unknown as {
 	rdap?: RdapRow[];
 	specs: StatusSpec[];
 	web?: StatusSpec[];
+	rules?: RuleProvider[];
 };
 
 const checked = inventoryRows.checked.length;
@@ -78,6 +92,7 @@ for (const row of specsTable.rdap ?? []) {
 	const source = byId.get(row.id);
 	if (!source) continue;
 	checks.push({
+		kind: 'status',
 		spec: {
 			request: `${row.base}domain/%s.${row.tld}`,
 			available: [404],
@@ -90,13 +105,28 @@ for (const row of specsTable.rdap ?? []) {
 }
 
 // Web specs are browser-only variants for sources whose app provider cannot
-// cross the CORS boundary (X's signup JSON uses the oEmbed profile check here).
-for (const spec of [...(specsTable.specs ?? []), ...(specsTable.web ?? [])]) {
+// cross the CORS boundary. A web spec replaces the core status spec of the
+// same id for the page (GitHub's users API, X's oEmbed profile check).
+const webById = new Map((specsTable.web ?? []).map((spec) => [spec.id, spec]));
+for (const spec of [
+	...(specsTable.specs ?? []).filter((spec) => !webById.has(spec.id)),
+	...webById.values()
+]) {
 	if (!readable.has(spec.id) || seen.has(spec.id)) continue;
 	const source = byId.get(spec.id);
 	if (!source) continue;
 	seen.add(spec.id);
-	checks.push({ spec, source, category: category(source) });
+	checks.push({ kind: 'status', spec, source, category: category(source) });
+}
+
+// Rule providers are browser-safe when every request they make is readable
+// from the page. The CORS audit already excludes preflight and blocked rows.
+for (const rule of specsTable.rules ?? []) {
+	if (!readable.has(rule.id) || seen.has(rule.id)) continue;
+	const source = byId.get(rule.id);
+	if (!source) continue;
+	seen.add(rule.id);
+	checks.push({ kind: 'rule', rule, source, category: category(source) });
 }
 
 checks.sort((a, b) => a.source.platformName.localeCompare(b.source.platformName));
@@ -165,10 +195,11 @@ export async function scan(
 }
 
 async function checkOne(
-	{ spec, source }: Check,
+	check: Check,
 	label: string,
 	outer?: AbortSignal
 ): Promise<Pick<ScanRow, 'status' | 'detail' | 'url'>> {
+	const { source } = check;
 	const name = normalize(source, label);
 	if (!name) {
 		return {
@@ -178,6 +209,11 @@ async function checkOne(
 		};
 	}
 
+	if (check.kind === 'rule') {
+		return checkRule(check.rule, name, source.urlTemplate.replace('%s', name), outer);
+	}
+
+	const spec = check.spec;
 	const url = spec.request.replace('%s', name);
 	const controller = new AbortController();
 	const abort = () => controller.abort();

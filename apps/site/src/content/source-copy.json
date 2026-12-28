@@ -165,8 +165,8 @@
 			"h1": "GitHub username availability checker",
 			"summary": "Check whether a GitHub username or organisation name is claimable. GitHub uses one shared namespace for both.",
 			"rules": "GitHub usernames are 1–39 characters of letters, digits and hyphens, cannot start or end with a hyphen, and case-insensitive names are reserved. Users and organisations share the same namespace.",
-			"method": "Namecada uses GitHub's signup availability check for the username. HTTP 200 means available; HTTP 422 means not available. Reserved, suspended and recently deleted names also answer 422, so “taken” means “cannot be claimed here”.",
-			"caveats": "GitHub can reserve names or block signups for policy reasons; the API is not a reservation. Check github.com/signup with your exact spelling before building a project around it. The source is marked app-only in the browser because GitHub's signup endpoint does not allow CORS."
+			"method": "The app uses GitHub's signup availability check for the username: HTTP 200 means available and HTTP 422 means not available; reserved, suspended and recently deleted names also answer 422, so “taken” means “cannot be claimed here”. The browser checker uses api.github.com/users/{name} instead: HTTP 200 is taken and HTTP 404 is free, limited to 60 unauthenticated requests per hour and unable to see reserved, suspended or deleted names that have no profile.",
+			"caveats": "GitHub can reserve names or block signups for policy reasons; the API is not a reservation. Check github.com/signup with your exact spelling before building a project around it. The browser check only proves a profile exists and can read a reserved or deleted name as free; the app's signup check is the claimability signal."
 		},
 		{
 			"sourceId": "gitlab",

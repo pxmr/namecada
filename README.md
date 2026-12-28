@@ -8,7 +8,7 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 
 ![The report for "acema": every source listed with its verdict](docs/report.png)
 
-**Coverage baseline (15 Dec 2026):** 580 listed namespaces, 520 checked providers, 451 status-only specs + 21 RDAP TLD endpoints, 99 sources checkable in the web checker, 111 browser-readable providers in the CORS audit. Counts are derived from `fixtures/`; see the [source coverage report](https://namecada.com/research/source-coverage-2026).
+**Coverage baseline (28 Dec 2026):** 580 listed namespaces, 520 checked providers, 450 status-only specs + 2 browser-only status variants + 21 RDAP TLD endpoints, 112 sources checkable in the web checker, 112 browser-readable providers in the CORS audit. Counts are derived from `fixtures/`; see the [source coverage report](https://namecada.com/research/source-coverage-2026).
 
 - **Honest verdicts:** `available`, `taken`, `unknown` (never cached) and `invalid` (cannot exist there as typed).
 - **On-device:** the app runs the Rust core locally and talks directly to each source; no account and no Namecada server in between.
@@ -17,7 +17,7 @@ A name availability report across 21 domain TLDs, usernames, package registries 
 
 ## Surfaces
 
-- `namecada.com`: static SvelteKit site: landing/search, four category hubs (domains, usernames, packages, Web3), the source catalogue with curated source pages, comparisons, guides, fixture-derived research, press/legal pages and the local-first MCP docs. Prerendered to static files; the web checker runs the CORS-readable subset (99 of 520).
+- `namecada.com`: static SvelteKit site: landing/search, four category hubs (domains, usernames, packages, Web3), the source catalogue with curated source pages, comparisons, guides, fixture-derived research, press/legal pages and the local-first MCP docs. Prerendered to static files; the web checker runs the CORS-readable subset (112 of 520).
 - Android: signed APK releases on the [releases page](https://github.com/pxmr/namecada/releases) (v0.9.1, 9 Dec 2026); no iOS build.
 - Desktop: Tauri shell in `apps/desktop`; installers are published through the desktop workflow as builds ship. See [`docs/distribution.md`](docs/distribution.md).
 - Chrome and Firefox extension: generated MV3 checker covering all 520 checked sources with shared declarative provider rules; store releases are being prepared. See [`docs/extension.md`](docs/extension.md).

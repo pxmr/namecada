@@ -17,7 +17,7 @@ pub mod registry;
 
 pub use adapters::dns::{build_dns_provider, dns_hosts, DnsError, Resolver, SystemResolver};
 pub use adapters::status::{build_status_provider, build_web_provider, status_specs, web_specs};
-pub use adapters::{build_custom_provider, custom_specs};
+pub use adapters::{build_custom_provider, custom_specs, provider_specs};
 pub use engine::{Engine, MemoryCache, ProviderResult, DEFAULT_CONCURRENCY, DEFAULT_DEADLINE};
 pub use events::{DoneEvent, ManifestEvent, PendingEvent, ResultEvent, SourceEvent};
 pub use fixture::{Fixture, RecordingTransport, ReplayTransport};

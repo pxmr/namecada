@@ -38,7 +38,8 @@ fn status_specs_fixture_is_current() {
                 "id": id,
                 "host": host,
             }))
-            .collect::<Vec<_>>()
+            .collect::<Vec<_>>(),
+        "rules": namecada_core::provider_specs(),
     });
 
     let raw = include_str!("../../../fixtures/status-specs.json");
