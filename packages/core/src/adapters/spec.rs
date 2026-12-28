@@ -245,6 +245,10 @@ pub(crate) static CUSTOM_SPECS: &[CustomSpec] = &[
         id: "telegram",
         check: check_rule,
     },
+    CustomSpec {
+        id: "x",
+        check: check_rule,
+    },
 ];
 
 pub struct CustomProvider {

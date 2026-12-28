@@ -84,7 +84,7 @@ verdict.
 | Hacker News | `hacker-news.firebaseio.com/v0/user/{name}.json`             | `null` free / object with `id` taken |
 | Giphy     | `giphy.com/{name}` (profile)                                   | 200 canonical `/{name}` taken / 301 → `/explore/{name}` free |
 | Minds     | `api/v1/channel/{name}` (profile `minds.com/{name}/`)           | `status:"success"` taken / `ChannelNotFoundException` free |
-| X / Twitter | `x.com/{name}` (profile)                                     | 200 taken / 404 free      |
+| X / Twitter | `api.twitter.com/i/users/username_available.json?username={name}` (browser: `publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/{name}`) | `valid:true` free; `reason` `taken`/`is_banned_word`/`contains_banned_word` taken; `invalid_username`/`improper_format`/`custom_message` invalid; 429 unknown. Browser oEmbed: 200 profile taken / 404 free (profile existence only) |
 | Vercel    | `{name}.vercel.app` (subdomain)                                | 200/401 (SSO) taken / 404 free |
 | Netlify   | `{name}.netlify.app` (subdomain)                               | 200 taken / 404 free      |
 | Surge     | `{name}.surge.sh` (subdomain)                                  | 200 taken / 404 free      |

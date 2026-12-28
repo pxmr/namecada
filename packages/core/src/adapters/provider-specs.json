@@ -2163,6 +2163,125 @@
 			]
 		},
 		{
+			"id": "x",
+			"requests": [
+				{
+					"method": "GET",
+					"url": "https://api.twitter.com/i/users/username_available.json?username=%s"
+				}
+			],
+			"rules": [
+				{
+					"when": {
+						"status": {
+							"step": 0,
+							"eq": 429
+						}
+					},
+					"outcome": {
+						"status": "unknown",
+						"detail": "rate limited"
+					}
+				},
+				{
+					"when": {
+						"not": {
+							"status": {
+								"step": 0,
+								"eq": 200
+							}
+						}
+					},
+					"outcome": {
+						"status": "unknown"
+					}
+				},
+				{
+					"when": {
+						"json": {
+							"step": 0,
+							"path": "/valid",
+							"op": "boolTrue"
+						}
+					},
+					"outcome": {
+						"status": "available"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "taken"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "is_banned_word"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "contains_banned_word"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "taken"
+					}
+				},
+				{
+					"when": {
+						"any": [
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "invalid_username"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "improper_format"
+								}
+							},
+							{
+								"json": {
+									"step": 0,
+									"path": "/reason",
+									"op": "stringEquals",
+									"value": "custom_message"
+								}
+							}
+						]
+					},
+					"outcome": {
+						"status": "invalid"
+					}
+				},
+				{
+					"outcome": {
+						"status": "unknown"
+					}
+				}
+			]
+		},
+		{
 			"id": "wordpress-com",
 			"requests": [
 				{

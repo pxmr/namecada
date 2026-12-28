@@ -1,0 +1,30 @@
+{
+  "source": "x",
+  "platform": "x",
+  "platformName": "X / Twitter",
+  "label": "zzqxnvcx",
+  "name": "zzqxnvcx",
+  "url": "https://x.com/zzqxnvcx",
+  "paid": false,
+  "status": "available",
+  "durationMs": 840,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.twitter.com/i/users/username_available.json?username=zzqxnvcx",
+      "headers": {
+        "Accept": "application/json",
+        "Accept-Language": "en-US,en;q=0.9",
+        "User-Agent": "namecada/1.0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json;charset=utf-8"
+        },
+        "body": "{\"valid\":true,\"reason\":\"available\",\"msg\":\"Available!\",\"desc\":\"Available!\"}",
+        "bodyEncoding": "utf8"
+      }
+    }
+  ]
+}

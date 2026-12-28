@@ -92,7 +92,7 @@ Dashboard fields:
 
   > Check whether a name exists across all 520 checked sources — status-only
   > usernames and package registries, 21 RDAP domain registries, 14 DNS
-  > namespaces and 34 rule-driven API and page sources — directly from Chrome.
+  > namespaces and 35 rule-driven API and page sources — directly from Chrome.
   > Enter one name and the extension queries each source from your browser,
   > then shows available, taken, unknown or invalid. No account and no Namecada
   > server: requests go straight to the sources with no cookies or referrer,
@@ -102,7 +102,7 @@ Dashboard fields:
 Permission justification:
 
 > Host permissions are used only to send the requests defined by the generated
-> status table (451 sources), the 34 declarative provider rules, the 21 RDAP
+> status table (450 sources), the 35 declarative provider rules, the 21 RDAP
 > registry bases and the Cloudflare DoH resolver for the 14 DNS namespaces,
 > and to follow redirects to the source's canonical host. Per-name hosts (for
 > example `*.blogspot.com`, `*.substack.com`) are wildcarded because the
@@ -156,7 +156,7 @@ Listing fields:
 
   > Check whether a name exists across all 520 checked sources — status-only
   > usernames and package registries, 21 RDAP domain registries, 14 DNS
-  > namespaces and 34 rule-driven API and page sources — directly from Firefox.
+  > namespaces and 35 rule-driven API and page sources — directly from Firefox.
   > Enter one name and the extension queries each source from your browser,
   > then shows available, taken, unknown or invalid. No account and no Namecada
   > server: requests go straight to the sources with no cookies or referrer,

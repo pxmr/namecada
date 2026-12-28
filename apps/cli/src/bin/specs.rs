@@ -7,7 +7,7 @@
 use std::error::Error;
 
 use namecada::{run_or_exit, Flags};
-use namecada_core::status_specs;
+use namecada_core::{status_specs, web_specs};
 use serde_json::json;
 
 fn main() {
@@ -19,6 +19,18 @@ fn run() -> Result<(), Box<dyn Error>> {
     let flags = Flags::parse(&args, &[("out", true)])?;
 
     let specs: Vec<_> = status_specs()
+        .iter()
+        .map(|spec| {
+            json!({
+                "id": spec.id,
+                "request": spec.request,
+                "available": spec.codes.available,
+                "taken": spec.codes.taken,
+                "accept": spec.accept,
+            })
+        })
+        .collect();
+    let web: Vec<_> = web_specs()
         .iter()
         .map(|spec| {
             json!({
@@ -49,7 +61,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             })
         })
         .collect();
-    let document = json!({ "specs": specs, "rdap": rdap, "dns": dns });
+    let document = json!({ "specs": specs, "web": web, "rdap": rdap, "dns": dns });
     let json = serde_json::to_string_pretty(&document)? + "\n";
     match flags.value("out") {
         Some(path) => std::fs::write(path, json)?,

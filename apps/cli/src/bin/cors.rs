@@ -20,7 +20,9 @@ use std::time::Duration;
 
 use namecada::{load_manifest, run_or_exit, Flags};
 use namecada_core::provider::{Error, HttpRequest, HttpResponse, Transport};
-use namecada_core::{dns_hosts, live_providers_with, HttpTransport, Provider};
+use namecada_core::{
+    build_web_provider, dns_hosts, live_providers_with, web_specs, HttpTransport, Provider,
+};
 use serde::Serialize;
 use url::Url;
 
@@ -127,7 +129,18 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         origin: args.origin.clone(),
     });
 
-    let mut providers: Vec<Arc<dyn Provider>> = live_providers_with(&manifest, transport)?;
+    let mut providers: Vec<Arc<dyn Provider>> =
+        live_providers_with(&manifest, Arc::clone(&transport))?;
+    // A source with a browser-only variant is audited through that variant:
+    // it is the request the static web checker actually makes.
+    for spec in web_specs() {
+        providers.retain(|provider| provider.id() != spec.id);
+        providers.push(Arc::new(build_web_provider(
+            &manifest,
+            spec.id,
+            Arc::clone(&transport),
+        )?));
+    }
     if let Some(only) = &args.only {
         providers.retain(|provider| only.iter().any(|id| id == provider.id()));
     }

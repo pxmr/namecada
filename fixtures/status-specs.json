@@ -655,17 +655,6 @@
       ]
     },
     {
-      "accept": "application/json",
-      "available": [
-        404
-      ],
-      "id": "x",
-      "request": "https://x.com/%s",
-      "taken": [
-        200
-      ]
-    },
-    {
       "accept": "text/html",
       "available": [
         404
@@ -5129,6 +5118,19 @@
       ],
       "id": "google-ai-developers",
       "request": "https://discuss.ai.google.dev/u/%s.json",
+      "taken": [
+        200
+      ]
+    }
+  ],
+  "web": [
+    {
+      "accept": "application/json",
+      "available": [
+        404
+      ],
+      "id": "x",
+      "request": "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s",
       "taken": [
         200
       ]

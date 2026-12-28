@@ -688,6 +688,51 @@ mod tests {
         );
     }
 
+    #[test]
+    fn x_reads_the_signup_availability_check() {
+        let url = "https://api.twitter.com/i/users/username_available.json?username=acema";
+        let outcome = |body: &str| single_response("x", "acema", "GET", url, 200, body).status;
+        assert_eq!(
+            outcome(r#"{"valid":true,"reason":"available"}"#),
+            Status::Available
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"taken"}"#),
+            Status::Taken
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"is_banned_word"}"#),
+            Status::Taken
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"contains_banned_word"}"#),
+            Status::Taken
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"invalid_username"}"#),
+            Status::Invalid
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"improper_format"}"#),
+            Status::Invalid
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"custom_message"}"#),
+            Status::Invalid
+        );
+        assert_eq!(
+            outcome(r#"{"valid":false,"reason":"something_new"}"#),
+            Status::Unknown
+        );
+        let limited = single_response("x", "acema", "GET", url, 429, r#"{"error":"rate"}"#);
+        assert_eq!(limited.status, Status::Unknown);
+        assert_eq!(limited.detail, "rate limited");
+        assert_eq!(
+            single_response("x", "acema", "GET", url, 200, "<html>challenge</html>").status,
+            Status::Unknown
+        );
+    }
+
     fn page_body(title: &str) -> String {
         format!("<html><head><title>{title}</title></head></html>")
     }
@@ -864,7 +909,7 @@ mod tests {
             .map(|spec| spec.id)
             .filter(|id| !id.starts_with("domain."))
             .collect();
-        assert_eq!(custom.len(), 34);
+        assert_eq!(custom.len(), 35);
         for id in &custom {
             assert!(rules.contains(*id), "{id} has no rule spec");
         }

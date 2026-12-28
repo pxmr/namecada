@@ -203,10 +203,10 @@
 		{
 			"sourceId": "x",
 			"h1": "X (Twitter) username availability checker",
-			"summary": "Check whether an X username is free using the public profile URL. X no longer uses the twitter.com host for canonical profiles.",
-			"rules": "X usernames are up to 15 characters of letters, digits and underscores, case-insensitive, and are often claimed quickly. Namecada validates the underscore character class and lowercases the label.",
-			"method": "Namecada requests x.com/{name}. HTTP 200 is taken; HTTP 404 is available. twitter.com redirects to x.com, so the canonical host is used directly.",
-			"caveats": "X reserves some names, suspends accounts and changes logged-out access rules. A taken handle may be inactive but still unavailable; a 404 can be affected by regional blocking or rate limits. Check x.com/signup before committing. CORS is open for this endpoint, so the web checker can read it."
+			"summary": "Check whether an X username can be claimed using X's signup availability endpoint. The browser checker uses X's oEmbed profile check because signup has no CORS.",
+			"rules": "X usernames are 5–15 characters of letters, digits and underscores, case-insensitive; names can also be reserved or withheld even when no profile exists. Namecada validates the underscore character class and lowercases the label.",
+			"method": "The app requests api.twitter.com/i/users/username_available.json for the username: valid:true is available; reason taken, is_banned_word or contains_banned_word is taken (cannot be claimed); invalid_username, improper_format or custom_message is invalid; 429 and other responses become unknown. In the browser, Namecada requests publish.twitter.com/oembed for the profile and reports 200 taken / 404 free, which only shows whether a profile exists.",
+			"caveats": "“Taken” in the app includes reserved or banned words, not only existing accounts; the browser oEmbed check only detects a profile, so reserved names without one can read free there. The signup endpoint is undocumented, can change or rate-limit, and its msg/desc text is localized; Namecada branches on valid and reason. Confirm in X's signup before committing. The oEmbed endpoint is CORS-open so the web checker can read it; the app uses the signup endpoint instead."
 		},
 		{
 			"sourceId": "discord",
@@ -357,7 +357,7 @@
 		"instagram": "Open instagram.com/{name}/ and compare it with a random name; every name answers 200, so judge the page body/title. Confirm the handle in Instagram’s own signup.",
 		"tiktok": "Open tiktok.com/@{name} or TikTok’s oEmbed response; the profile page is an always-200 shell, so confirm the handle in the app’s signup.",
 		"youtube": "Open youtube.com/@{name}; then confirm the handle in YouTube Studio/signup because reserved or held handles may still be unavailable.",
-		"x": "Open x.com/{name} and then x.com/signup; a 404 profile is only a lead because reservations, suspensions and logged-out rules can differ.",
+		"x": "Open x.com/signup with the exact spelling; the profile-based browser check only shows whether a profile exists, not whether X will allow the name to be claimed.",
 		"twitch": "Open twitch.tv/{name}; if a consent or bot page appears, treat it as unknown and check in Twitch’s settings/signup.",
 		"discord": "Use Discord’s signup/registration flow or client username check; profiles are ID-addressed, so there is no public /{name} profile page. Reserved names also read as taken.",
 		"gitlab": "Open gitlab.com and check both a user profile and the top-level group path; nested groups and project paths are additional namespaces.",

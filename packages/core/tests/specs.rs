@@ -14,6 +14,16 @@ fn status_specs_fixture_is_current() {
                 "accept": spec.accept,
             }))
             .collect::<Vec<_>>(),
+        "web": namecada_core::web_specs()
+            .iter()
+            .map(|spec| serde_json::json!({
+                "id": spec.id,
+                "request": spec.request,
+                "available": spec.codes.available,
+                "taken": spec.codes.taken,
+                "accept": spec.accept,
+            }))
+            .collect::<Vec<_>>(),
         "rdap": namecada_core::adapters::rdap_bases()
             .iter()
             .map(|(tld, base)| serde_json::json!({

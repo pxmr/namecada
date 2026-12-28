@@ -53,7 +53,11 @@ const CHARS: Record<string, RegExp> = {
 const inventoryRows = inventory as unknown as { checked: string[] };
 const corsRows = cors as unknown as CorsRow[];
 const manifestSources = (manifest as unknown as { sources: SourceFixture[] }).sources;
-const specsTable = table as unknown as { rdap?: RdapRow[]; specs: StatusSpec[] };
+const specsTable = table as unknown as {
+	rdap?: RdapRow[];
+	specs: StatusSpec[];
+	web?: StatusSpec[];
+};
 
 const checked = inventoryRows.checked.length;
 const readable = new Set<string>(
@@ -85,7 +89,9 @@ for (const row of specsTable.rdap ?? []) {
 	});
 }
 
-for (const spec of specsTable.specs ?? []) {
+// Web specs are browser-only variants for sources whose app provider cannot
+// cross the CORS boundary (X's signup JSON uses the oEmbed profile check here).
+for (const spec of [...(specsTable.specs ?? []), ...(specsTable.web ?? [])]) {
 	if (!readable.has(spec.id) || seen.has(spec.id)) continue;
 	const source = byId.get(spec.id);
 	if (!source) continue;

@@ -62,9 +62,12 @@ function readJson<T>(name: string): T {
 export function catalogue(): Catalogue {
 	const { sources } = readJson<{ sources: SourceFixture[] }>('sources.json');
 	const checked = new Set<string>(readJson<{ checked: string[] }>('inventory.json').checked);
-	const table = readJson<{ specs?: StatusSpec[]; rdap?: RdapSpec[]; dns?: DnsSpec[] }>(
-		'status-specs.json'
-	);
+	const table = readJson<{
+		specs?: StatusSpec[];
+		web?: StatusSpec[];
+		rdap?: RdapSpec[];
+		dns?: DnsSpec[];
+	}>('status-specs.json');
 	const specs = new Map<string, StatusSpec>((table.specs ?? []).map((spec) => [spec.id, spec]));
 	const rdap = new Map<string, RdapSpec>((table.rdap ?? []).map((row) => [row.id, row]));
 	const corsRows = readJson<CorsRow[]>('cors.json');
@@ -113,7 +116,9 @@ export function catalogue(): Catalogue {
 
 function readableCount(): number {
 	const { sources } = readJson<{ sources: SourceFixture[] }>('sources.json');
-	const table = readJson<{ specs?: StatusSpec[]; rdap?: RdapSpec[] }>('status-specs.json');
+	const table = readJson<{ specs?: StatusSpec[]; web?: StatusSpec[]; rdap?: RdapSpec[] }>(
+		'status-specs.json'
+	);
 	const sourceIds = new Set<string>(sources.map((source) => source.id));
 	const readable = new Set<string>(
 		readJson<CorsRow[]>('cors.json')
@@ -127,7 +132,7 @@ function readableCount(): number {
 		seen.add(row.id);
 		web += 1;
 	}
-	for (const spec of table.specs ?? []) {
+	for (const spec of [...(table.specs ?? []), ...(table.web ?? [])]) {
 		if (!readable.has(spec.id) || !sourceIds.has(spec.id) || seen.has(spec.id)) continue;
 		seen.add(spec.id);
 		web += 1;

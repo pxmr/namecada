@@ -189,10 +189,10 @@ async function validateDir(target: 'chrome' | 'firefox'): Promise<Manifest> {
 	const rdap = data.sources.filter((row) => row.kind === 'rdap').length;
 	const dns = data.sources.filter((row) => row.kind === 'dns').length;
 	const rule = data.sources.filter((row) => row.kind === 'rule').length;
-	require(status === 451, `${label}: status count ${status} is not 451`);
+	require(status === 450, `${label}: status count ${status} is not 450`);
 	require(rdap === 21, `${label}: RDAP count ${rdap} is not 21`);
 	require(dns === 14, `${label}: DNS count ${dns} is not 14`);
-	require(rule === 34, `${label}: rule count ${rule} is not 34`);
+	require(rule === 35, `${label}: rule count ${rule} is not 35`);
 	require(data.sources.length === 520, `${label}: source rows are not 520`);
 
 	const table = readJson<{

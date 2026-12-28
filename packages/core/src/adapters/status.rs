@@ -69,6 +69,25 @@ pub fn status_specs() -> &'static [StatusSpec] {
     SPECS
 }
 
+/// web_specs returns browser-only status variants for sources whose core
+/// provider uses a request that browsers cannot read. The static site checker
+/// executes these when the CORS audit says readable; the core and extension
+/// keep the source's main provider.
+pub fn web_specs() -> &'static [StatusSpec] {
+    WEB_SPECS
+}
+
+static WEB_SPECS: &[StatusSpec] = &[spec_with(
+    // X's signup availability JSON sends no CORS headers. The public oEmbed
+    // endpoint is browser-readable, but only proves a profile exists: reserved
+    // or banned names without a profile can read free here, so the core signup
+    // rule remains the claimability check.
+    "x",
+    "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s",
+    DEFAULT_CODES,
+    DEFAULT_ACCEPT,
+)];
+
 static SPECS: &[StatusSpec] = &[
     spec("npm", "https://registry.npmjs.org/%s"),
     spec("pypi", "https://pypi.org/pypi/%s/json"),
@@ -186,7 +205,6 @@ static SPECS: &[StatusSpec] = &[
     spec("skills", "https://www.skills.sh/%s"),
     spec("behance", "https://www.behance.net/%s"),
     spec("replicate", "https://replicate.com/%s"),
-    spec("x", "https://x.com/%s"),
     // A profile is server-rendered HTML: 200 taken, 404 free. Cloudflare
     // answers 403/429 under load, which reads unknown and is never cached.
     spec_with("opensea", "https://opensea.io/%s", DEFAULT_CODES, HTML_ACCEPT),
@@ -1929,6 +1947,29 @@ pub fn build_status_provider(
         .find(|spec| spec.id == id)
         .copied()
         .ok_or_else(|| Error::NotFound(format!("status spec {id}")))?;
+    provider_for_spec(manifest, id, spec, transport)
+}
+
+/// build_web_provider builds the browser-only status variant for id.
+pub fn build_web_provider(
+    manifest: &Manifest,
+    id: &str,
+    transport: Arc<dyn Transport>,
+) -> Result<StatusProvider, Error> {
+    let spec = web_specs()
+        .iter()
+        .find(|spec| spec.id == id)
+        .copied()
+        .ok_or_else(|| Error::NotFound(format!("web spec {id}")))?;
+    provider_for_spec(manifest, id, spec, transport)
+}
+
+fn provider_for_spec(
+    manifest: &Manifest,
+    id: &str,
+    spec: StatusSpec,
+    transport: Arc<dyn Transport>,
+) -> Result<StatusProvider, Error> {
     let source = manifest
         .source(id)
         .ok_or_else(|| Error::NotFound(format!("manifest source {id}")))?
@@ -1986,6 +2027,21 @@ mod tests {
         let manifest = Manifest::embedded().expect("manifest");
         build_status_provider(&manifest, id, Arc::new(ReplayTransport::new(&fixture)))
             .expect("provider")
+    }
+
+    #[test]
+    fn x_has_a_browser_only_web_spec() {
+        assert!(status_specs().iter().all(|spec| spec.id != "x"));
+        let web = web_specs()
+            .iter()
+            .find(|spec| spec.id == "x")
+            .expect("x web spec");
+        assert_eq!(
+            web.request,
+            "https://publish.twitter.com/oembed?omit_script=1&url=https://twitter.com/%s"
+        );
+        assert_eq!(web.codes.available, &[404]);
+        assert_eq!(web.codes.taken, &[200]);
     }
 
     #[test]
