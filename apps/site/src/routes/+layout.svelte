@@ -4,6 +4,7 @@
 	import { browser } from '$app/env';
 	import Brand from '#lib/Brand.svelte';
 	import { CATEGORIES } from '#lib/categories';
+	import { HANDLE_GROUPS } from '#lib/handle-groups';
 	import SearchForm from '#lib/SearchForm.svelte';
 	import '../app.css';
 	import type { Snippet } from 'svelte';
@@ -15,9 +16,17 @@
 	const onHome = $derived(page.url.pathname === '/');
 	const showSearch = $derived(onCheck);
 	const query = $derived(browser ? (page.url.searchParams.get('q') ?? '') : '');
-	const rawCategory = $derived(browser ? (page.url.searchParams.get('category') ?? 'all') : 'all');
+	const rawCategory = $derived(
+		browser ? (page.url.searchParams.get('category') ?? 'popular') : 'popular'
+	);
 	const category = $derived(
-		CATEGORIES.some((item) => item.id === rawCategory) ? rawCategory : 'all'
+		CATEGORIES.some((item) => item.id === rawCategory) ? rawCategory : 'popular'
+	);
+	const rawGroup = $derived(browser ? (page.url.searchParams.get('group') ?? 'all') : 'all');
+	const handleGroup = $derived(
+		category === 'handles' && HANDLE_GROUPS.some((item) => item.id === rawGroup)
+			? rawGroup
+			: 'all'
 	);
 
 	$effect(() => {
@@ -28,7 +37,8 @@
 	function categoryHref(id: string): string {
 		const params = new URLSearchParams();
 		if (query) params.set('q', query);
-		if (id !== 'all') params.set('category', id);
+		if (id !== 'popular') params.set('category', id);
+		if (id === 'handles' && handleGroup !== 'all') params.set('group', handleGroup);
 		const search = params.toString();
 		return search ? `/check?${search}` : '/check';
 	}
@@ -47,6 +57,7 @@
 					clearable
 					value={onCheck ? query : ''}
 					{category}
+					group={handleGroup}
 				/>
 				<nav class="header-categories" aria-label="Filter by category">
 					{#each CATEGORIES as item (item.id)}

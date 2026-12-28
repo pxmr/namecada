@@ -58,4 +58,8 @@ export function categoryOf(source: { id: string; platform: string }): CategoryId
 	return PACKAGES.has(source.id) ? 'packages' : 'handles';
 }
 
-export const CATEGORIES = [{ id: 'all', label: 'All' }, ...CATEGORY_META];
+export const CATEGORIES = [
+	{ id: 'popular', label: 'Popular' },
+	...CATEGORY_META,
+	{ id: 'all', label: 'All' }
+];

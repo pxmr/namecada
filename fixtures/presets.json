@@ -2,21 +2,21 @@
 	"presets": [
 		{
 			"id": "essentials",
-			"name": "Essentials",
+			"name": "Popular",
 			"sources": [
 				"domain.com",
 				"github",
 				"x",
 				"instagram",
-				"facebook",
-				"linkedin",
 				"linkedin-company",
 				"youtube",
+				"wikipedia",
 				"tiktok",
 				"snapchat",
 				"pinterest",
-				"reddit",
-				"telegram"
+				"twitch",
+				"telegram",
+				"ok-ru"
 			]
 		}
 	]

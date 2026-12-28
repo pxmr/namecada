@@ -87,7 +87,7 @@ export function download(data: SiteData): SitePage {
 			${downloadItem(
 				'apple',
 				'iOS',
-				'Native iPhone app; coming soon to the App Store.',
+				'Native iPhone app.',
 				actions([downloadButton('', 'Download', false, false)])
 			)}
 		</ul>
@@ -175,10 +175,6 @@ export function download(data: SiteData): SitePage {
 		</section>`
 				: ''
 		}
-		<section class="download-section">
-			<h2>What it checks</h2>
-			<p>${data.checked} sources across domains, usernames, package registries and Web3 names, checked on your device; the web checker covers ${data.web} browser-readable sources. See the <a href="/sources">source catalogue</a>.</p>
-		</section>
 	</div>
 </main>`
 	};

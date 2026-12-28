@@ -8,6 +8,7 @@
 
 import cors from '../../../../fixtures/cors.json';
 import inventory from '../../../../fixtures/inventory.json';
+import presets from '../../../../fixtures/presets.json';
 import manifest from '../../../../fixtures/sources.json';
 import table from '../../../../fixtures/status-specs.json';
 import { checkRule } from './browser-rules';
@@ -53,6 +54,13 @@ export interface ScanRow {
 	status: Verdict;
 	detail: string;
 	url: string;
+}
+
+export interface AppOnlySource {
+	id: string;
+	platformName: string;
+	category: CategoryId;
+	reason: string;
 }
 
 const CONCURRENCY = 8;
@@ -143,6 +151,47 @@ export const SOURCES: { id: string; platformName: string; category: CategoryId }
 		category
 	})
 );
+
+function appOnlyReason(cors: CorsRow | undefined): string {
+	switch (cors?.verdict) {
+		case 'blocked':
+			return 'CORS blocked in browsers';
+		case 'preflight':
+			return 'browser preflight not supported';
+		case 'doh':
+			return 'DNS lookup needs the app';
+		case 'error':
+			return 'not readable from a browser';
+		default:
+			return 'not available in the browser';
+	}
+}
+
+const checkedIds = new Set(inventoryRows.checked);
+const browserIds = new Set(checks.map(({ source }) => source.id));
+const corsById = new Map(corsRows.map((row) => [row.id, row]));
+const presetFile = presets as unknown as {
+	presets: { id: string; name: string; sources: string[] }[];
+};
+const popularPreset =
+	presetFile.presets.find((preset) => preset.id === 'essentials') ?? presetFile.presets[0];
+export const POPULAR_IDS: ReadonlySet<string> = new Set(
+	(popularPreset?.sources ?? []).filter((id) => checkedIds.has(id))
+);
+export const POPULAR_TOTAL = POPULAR_IDS.size;
+
+// Checked sources that the browser cannot run. Keep them visible as app-only
+// rows instead of dropping them from the report.
+export const APP_ONLY_SOURCES: AppOnlySource[] = manifestSources
+	.filter((source) => checkedIds.has(source.id) && !browserIds.has(source.id))
+	.map((source) => ({
+		id: source.id,
+		platformName: source.id === 'hex-user' ? 'Hex (user)' : source.platformName,
+		category: category(source),
+		reason: appOnlyReason(corsById.get(source.id))
+	}));
+
+export const APP_ONLY_TOTAL = APP_ONLY_SOURCES.length;
 export const CATEGORIES = [
 	{ id: 'all', label: 'All', count: categoryCount('all') },
 	{ id: 'domains', label: 'Domains', count: categoryCount('domains') },
@@ -162,10 +211,15 @@ export async function scan(
 	label: string,
 	{
 		signal,
-		onResult
-	}: { signal?: AbortSignal; onResult?: (row: ScanRow, done: number) => void } = {}
+		onResult,
+		ids
+	}: {
+		signal?: AbortSignal;
+		onResult?: (row: ScanRow, done: number) => void;
+		ids?: ReadonlySet<string>;
+	} = {}
 ): Promise<{ done: number }> {
-	const queue = [...checks];
+	const queue = ids ? checks.filter((check) => ids.has(check.source.id)) : [...checks];
 	let done = 0;
 
 	const worker = async (): Promise<void> => {

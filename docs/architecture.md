@@ -129,8 +129,9 @@ provider: the list is *what to report*, the status is *what the app could
 check*, and the two differ. A selected source without a provider simply reports
 "not checked".
 
-`fixtures/presets.json` holds the default list (`essentials`); a request that
-omits the list falls back to it. The list is too long for a query string at
+`fixtures/presets.json` holds the shared popular list (`essentials`); a request
+that omits the list falls back to it, and the web checker uses the same preset
+for its default `Popular` filter. The list is too long for a query string at
 catalogue size, so the client sends it in the body of `POST /v1/check`
 (`{"name": "...", "sources": ["npm", ...]}`); `GET` still works for a quick
 manual check. Ids without a provider are kept in the selection but start no

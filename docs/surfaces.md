@@ -52,10 +52,15 @@ checker at `/check/` runs the status table, RDAP domains, the two browser-only
 status variants and the 12 CORS-readable declarative rule providers: 112 of the
 520 checked sources (77 status + 21 domains + 2 browser variants + 12 rules).
 The blocked rows are the wildcard hosts and bot-walled sites the app exists
-for. The extension is different: host permissions bypass CORS, and the tables
-are data, so one generic executor covers every source without restating a rule
-in another language. The extension in `apps/extension` checks all 520 sources
-via generated status/RDAP/DNS tables and shared declarative rules.
+for. The page keeps the remaining 408 checked sources in the results list with
+a `Needs app` status and app/extension links instead of dropping them from the
+report, and defaults the source filter to the shared `Popular` preset
+(`essentials`) used by the app. It scans only the selected source scope on
+demand, then fetches newly selected categories or groups lazily. The
+extension is different: host permissions bypass CORS, and the tables are data,
+so one generic executor covers every source without restating a rule in another
+language. The extension in `apps/extension` checks all 520 sources via
+generated status/RDAP/DNS tables and shared declarative rules.
 
 ## Requirements, not per-surface source lists
 

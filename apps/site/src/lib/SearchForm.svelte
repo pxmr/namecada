@@ -5,10 +5,17 @@
 		value?: string;
 		compact?: boolean;
 		category?: string;
+		group?: string;
 		clearable?: boolean;
 	}
 
-	let { value = '', compact = false, category = 'all', clearable = false }: Props = $props();
+	let {
+		value = '',
+		compact = false,
+		category = 'popular',
+		group = 'all',
+		clearable = false
+	}: Props = $props();
 
 	let input = $state<HTMLInputElement | undefined>();
 	let current = $state('');
@@ -25,7 +32,8 @@
 		event.preventDefault();
 		const query = current.trim();
 		const params = new URLSearchParams({ q: query });
-		if (category && category !== 'all') params.set('category', category);
+		if (category && category !== 'popular') params.set('category', category);
+		if (category === 'handles' && group && group !== 'all') params.set('group', group);
 		if (typeof window !== 'undefined' && window.umami?.track) {
 			window.umami.track('check_submitted');
 		}
@@ -47,8 +55,11 @@
 	onsubmit={submit}
 >
 	<label class="sr-only" for="search-name">Name to check</label>
-	{#if category && category !== 'all'}
+	{#if category && category !== 'popular'}
 		<input type="hidden" name="category" value={category} />
+	{/if}
+	{#if category === 'handles' && group && group !== 'all'}
+		<input type="hidden" name="group" value={group} />
 	{/if}
 	<input
 		bind:this={input}

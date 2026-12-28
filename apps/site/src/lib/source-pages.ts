@@ -2,6 +2,7 @@ import { sourcePagesByCategory } from './source-pages-index';
 import { SOURCE_COPY, MANUAL_CHECKS } from './source-copy';
 import { catalogue } from './data';
 import { categoryOf, CATEGORY_META } from './categories';
+import { handleGroupLabel } from './handle-groups';
 import { esc } from './layout';
 import { UPDATED, CONTENT_UPDATED } from './constants';
 import { organization, website, breadcrumbs, webPage, graph } from './schema';
@@ -33,13 +34,13 @@ function reachLabel(verdict: string | null) {
 		case 'readable':
 			return 'Readable from the browser checker';
 		case 'blocked':
-			return 'Needs the app (CORS blocked in browsers)';
+			return 'Needs the app or extension (CORS blocked in browsers)';
 		case 'preflight':
-			return 'Needs the app (browser preflight not supported)';
+			return 'Needs the app or extension (browser preflight not supported)';
 		case 'doh':
-			return 'DNS lookup (app uses the system resolver)';
+			return 'Needs the app or extension (DNS lookup)';
 		case 'error':
-			return 'Needs the app (audit transport error)';
+			return 'Needs the app or extension (audit transport error)';
 		default:
 			return 'Not audited';
 	}
@@ -86,7 +87,10 @@ export function sourcePage(slug: string): SitePage | null {
 
 	const factRows = [
 		['Platform', row.platformName],
-		['Category', meta.label],
+		[
+			'Category',
+			category === 'handles' ? `${meta.label} · ${handleGroupLabel(row.id)}` : meta.label
+		],
 		['Source id', row.id],
 		['Cost', paidLabel(row.paid)],
 		['Length', limitsLabel(row)],
