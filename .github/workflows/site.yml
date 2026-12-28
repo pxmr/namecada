@@ -3,7 +3,11 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: ['apps/site/**', 'fixtures/**', '.github/workflows/site.yml']
+    paths:
+      - 'apps/site/**'
+      - '!apps/site/compose.yaml'
+      - 'fixtures/**'
+      - '.github/workflows/site.yml'
   workflow_dispatch:
 
 permissions:
@@ -38,3 +42,63 @@ jobs:
           tags: |
             ghcr.io/pxmr/namecada-site:latest
             ghcr.io/pxmr/namecada-site:sha-${{ github.sha }}
+
+  pin:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Update pinned site image
+        env:
+          OWNER: ${{ github.repository_owner }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tag="sha-${SHA}"
+          digest=$(docker buildx imagetools inspect "ghcr.io/${OWNER}/namecada-site:${tag}" --format '{{.Manifest.Digest}}')
+          python3 - "$digest" "$tag" "$OWNER" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          digest, tag, owner = sys.argv[1:]
+          path = pathlib.Path("apps/site/compose.yaml")
+          text = path.read_text()
+          pattern = r"(ghcr\.io/" + re.escape(owner) + r"/namecada-site:)[^@}\s]+@sha256:[0-9a-f]+"
+          text, count = re.subn(pattern, lambda m: f"{m.group(1)}{tag}@{digest}", text)
+          if count != 1:
+              raise SystemExit(f"expected one namecada-site pin, replaced {count}")
+          path.write_text(text)
+          PY
+          docker compose -f apps/site/compose.yaml config -q
+      - name: Open digest pin PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+          TAG: sha-${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "compose pin is already current"
+            exit 0
+          fi
+          branch="chore/pin-site-image-${SHA::12}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add apps/site/compose.yaml
+          git commit -m "chore(deploy): pin site image to ${SHA::12}"
+          git push --force origin "$branch"
+          if gh pr list --head "$branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "pin PR already open"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "chore(deploy): pin site image to ${SHA::12}" \
+              --body "Pins namecada-site to the immutable commit tag ${TAG} and digest built from ${SHA}."
+          fi
